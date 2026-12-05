@@ -1,0 +1,377 @@
+{
+  "commands": {
+    "NoDoubleActiveReservation": {
+      "bitwidth": 5,
+      "maxprefix": -1,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "NoDoubleActiveReservation",
+      "overall": 5,
+      "source": "check NoDoubleActiveReservation for 5 but 5 Int",
+      "type": "check"
+    },
+    "FixedHistory": {
+      "bitwidth": 5,
+      "expects": 1,
+      "maxprefix": -1,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "FixedHistory",
+      "overall": 5,
+      "scopes": [
+        "exactly 1 Reader",
+        "exactly 1 Librarian",
+        "exactly 1 LibraryCard",
+        "exactly 1 Catalogue",
+        "exactly 1 Edition",
+        "exactly 1 Copy",
+        "exactly 2 Reservation",
+        "exactly 2 Notification"
+      ],
+      "solution": [
+        {
+          "duration": 17,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$HistoryOfSameCopy_r1": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "lab08_model_static/Reservation$1"
+                    ]
+                  ]
+                },
+                "$HistoryOfSameCopy_r2": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "lab08_model_static/Reservation$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "lab08_model_static/ACTIVE$0": {},
+                "lab08_model_static/AVAILABLE$0": {},
+                "lab08_model_static/CANCELLED$0": {},
+                "lab08_model_static/Catalogue$0": {
+                  "editions": []
+                },
+                "lab08_model_static/Copy$0": {
+                  "edition": [
+                    [
+                      "lab08_model_static/Edition$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "lab08_model_static/RESERVED$0"
+                    ]
+                  ]
+                },
+                "lab08_model_static/EXPIRED$0": {},
+                "lab08_model_static/Edition$0": {},
+                "lab08_model_static/FULFILLED$0": {},
+                "lab08_model_static/LOANED$0": {},
+                "lab08_model_static/Librarian$0": {},
+                "lab08_model_static/LibraryCard$0": {},
+                "lab08_model_static/Notification$0": {
+                  "state": [
+                    [
+                      "lab08_model_static/SENT$0"
+                    ]
+                  ]
+                },
+                "lab08_model_static/Notification$1": {
+                  "state": [
+                    [
+                      "lab08_model_static/SENT$0"
+                    ]
+                  ]
+                },
+                "lab08_model_static/PENDING$0": {},
+                "lab08_model_static/RESERVED$0": {},
+                "lab08_model_static/RETRY$0": {},
+                "lab08_model_static/Reader$0": {
+                  "card": [
+                    [
+                      "lab08_model_static/LibraryCard$0"
+                    ]
+                  ]
+                },
+                "lab08_model_static/Reservation$0": {
+                  "reader": [
+                    [
+                      "lab08_model_static/Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "lab08_model_static/Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "lab08_model_static/EXPIRED$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "lab08_model_static/Notification$1"
+                    ]
+                  ]
+                },
+                "lab08_model_static/Reservation$1": {
+                  "reader": [
+                    [
+                      "lab08_model_static/Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "lab08_model_static/Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "lab08_model_static/ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "lab08_model_static/Notification$0"
+                    ]
+                  ]
+                },
+                "lab08_model_static/SENT$0": {},
+                "lab08_model_static/WITHDRAWN$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:58:33.649535123",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489913649
+        }
+      ],
+      "source": "run FixedHistory { HistoryOfSameCopy } for 5 but 5 Int,\n  exactly 1 Reader, exactly 1 Librarian, exactly 1 LibraryCard,\n  exactly 1 Catalogue, exactly 1 Edition, exactly 1 Copy,\n  exactly 2 Reservation, exactly 2 Notification",
+      "type": "run"
+    }
+  },
+  "coreMinimization": 2,
+  "inferPartialInstance": true,
+  "noOverflow": true,
+  "repeat": 1,
+  "sigs": {
+    "univ": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "univ",
+      "type": "{univ}"
+    },
+    "Int": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "Int",
+      "type": "{Int}"
+    },
+    "seq/Int": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "seq/Int",
+      "type": "{seq/Int}"
+    },
+    "String": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "String",
+      "type": "{String}"
+    },
+    "none": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "none",
+      "type": "{none}"
+    },
+    "lab08_model_static/Person": {
+      "cardinality": "none",
+      "name": "lab08_model_static/Person",
+      "type": "{lab08_model_static/Person}"
+    },
+    "lab08_model_static/Reader": {
+      "cardinality": "set",
+      "fields": {
+        "card": {
+          "arity": 2,
+          "name": "card",
+          "type": "{lab08_model_static/Reader->lab08_model_static/LibraryCard}"
+        }
+      },
+      "name": "lab08_model_static/Reader",
+      "type": "{lab08_model_static/Reader}"
+    },
+    "lab08_model_static/Librarian": {
+      "cardinality": "set",
+      "name": "lab08_model_static/Librarian",
+      "type": "{lab08_model_static/Librarian}"
+    },
+    "lab08_model_static/LibraryCard": {
+      "cardinality": "set",
+      "name": "lab08_model_static/LibraryCard",
+      "type": "{lab08_model_static/LibraryCard}"
+    },
+    "lab08_model_static/Catalogue": {
+      "cardinality": "set",
+      "fields": {
+        "editions": {
+          "arity": 2,
+          "name": "editions",
+          "type": "{lab08_model_static/Catalogue->lab08_model_static/Edition}"
+        }
+      },
+      "name": "lab08_model_static/Catalogue",
+      "type": "{lab08_model_static/Catalogue}"
+    },
+    "lab08_model_static/Edition": {
+      "cardinality": "set",
+      "name": "lab08_model_static/Edition",
+      "type": "{lab08_model_static/Edition}"
+    },
+    "lab08_model_static/CopyState": {
+      "cardinality": "none",
+      "name": "lab08_model_static/CopyState",
+      "type": "{lab08_model_static/CopyState}"
+    },
+    "lab08_model_static/AVAILABLE": {
+      "cardinality": "one",
+      "name": "lab08_model_static/AVAILABLE",
+      "type": "{lab08_model_static/AVAILABLE}"
+    },
+    "lab08_model_static/RESERVED": {
+      "cardinality": "one",
+      "name": "lab08_model_static/RESERVED",
+      "type": "{lab08_model_static/RESERVED}"
+    },
+    "lab08_model_static/LOANED": {
+      "cardinality": "one",
+      "name": "lab08_model_static/LOANED",
+      "type": "{lab08_model_static/LOANED}"
+    },
+    "lab08_model_static/WITHDRAWN": {
+      "cardinality": "one",
+      "name": "lab08_model_static/WITHDRAWN",
+      "type": "{lab08_model_static/WITHDRAWN}"
+    },
+    "lab08_model_static/Copy": {
+      "cardinality": "set",
+      "fields": {
+        "edition": {
+          "arity": 2,
+          "name": "edition",
+          "type": "{lab08_model_static/Copy->lab08_model_static/Edition}"
+        },
+        "state": {
+          "arity": 2,
+          "name": "state",
+          "type": "{lab08_model_static/Copy->lab08_model_static/CopyState}"
+        }
+      },
+      "name": "lab08_model_static/Copy",
+      "type": "{lab08_model_static/Copy}"
+    },
+    "lab08_model_static/ReservationState": {
+      "cardinality": "none",
+      "name": "lab08_model_static/ReservationState",
+      "type": "{lab08_model_static/ReservationState}"
+    },
+    "lab08_model_static/ACTIVE": {
+      "cardinality": "one",
+      "name": "lab08_model_static/ACTIVE",
+      "type": "{lab08_model_static/ACTIVE}"
+    },
+    "lab08_model_static/CANCELLED": {
+      "cardinality": "one",
+      "name": "lab08_model_static/CANCELLED",
+      "type": "{lab08_model_static/CANCELLED}"
+    },
+    "lab08_model_static/EXPIRED": {
+      "cardinality": "one",
+      "name": "lab08_model_static/EXPIRED",
+      "type": "{lab08_model_static/EXPIRED}"
+    },
+    "lab08_model_static/FULFILLED": {
+      "cardinality": "one",
+      "name": "lab08_model_static/FULFILLED",
+      "type": "{lab08_model_static/FULFILLED}"
+    },
+    "lab08_model_static/Reservation": {
+      "cardinality": "set",
+      "fields": {
+        "reader": {
+          "arity": 2,
+          "name": "reader",
+          "type": "{lab08_model_static/Reservation->lab08_model_static/Reader}"
+        },
+        "copy": {
+          "arity": 2,
+          "name": "copy",
+          "type": "{lab08_model_static/Reservation->lab08_model_static/Copy}"
+        },
+        "state": {
+          "arity": 2,
+          "name": "state",
+          "type": "{lab08_model_static/Reservation->lab08_model_static/ReservationState}"
+        },
+        "notice": {
+          "arity": 2,
+          "name": "notice",
+          "type": "{lab08_model_static/Reservation->lab08_model_static/Notification}"
+        }
+      },
+      "name": "lab08_model_static/Reservation",
+      "type": "{lab08_model_static/Reservation}"
+    },
+    "lab08_model_static/MessageState": {
+      "cardinality": "none",
+      "name": "lab08_model_static/MessageState",
+      "type": "{lab08_model_static/MessageState}"
+    },
+    "lab08_model_static/PENDING": {
+      "cardinality": "one",
+      "name": "lab08_model_static/PENDING",
+      "type": "{lab08_model_static/PENDING}"
+    },
+    "lab08_model_static/RETRY": {
+      "cardinality": "one",
+      "name": "lab08_model_static/RETRY",
+      "type": "{lab08_model_static/RETRY}"
+    },
+    "lab08_model_static/SENT": {
+      "cardinality": "one",
+      "name": "lab08_model_static/SENT",
+      "type": "{lab08_model_static/SENT}"
+    },
+    "lab08_model_static/Notification": {
+      "cardinality": "set",
+      "fields": {
+        "state": {
+          "arity": 2,
+          "name": "state",
+          "type": "{lab08_model_static/Notification->lab08_model_static/MessageState}"
+        }
+      },
+      "name": "lab08_model_static/Notification",
+      "type": "{lab08_model_static/Notification}"
+    }
+  },
+  "solver": "glucose",
+  "symmetry": 20,
+  "timestamp": 1796489913383,
+  "unrolls": -1
+}

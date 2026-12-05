@@ -1,0 +1,1317 @@
+{
+  "commands": {
+    "ReservationWithNotification": {
+      "bitwidth": 5,
+      "expects": 1,
+      "maxprefix": -1,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "ReservationWithNotification",
+      "overall": 4,
+      "scopes": [
+        "exactly 1 Reader",
+        "exactly 1 Librarian",
+        "exactly 1 LibraryCard",
+        "exactly 1 Catalogue",
+        "exactly 1 Edition",
+        "exactly 1 Copy",
+        "exactly 1 Reservation",
+        "exactly 1 Notification"
+      ],
+      "solution": [
+        {
+          "duration": 89,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$ReservationWithNotification_r": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Reservation$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "2": {},
+                "3": {},
+                "ACTIVE$0": {},
+                "AVAILABLE$0": {},
+                "CANCELLED$0": {},
+                "Catalogue$0": {
+                  "editions": []
+                },
+                "Copy$0": {
+                  "edition": [
+                    [
+                      "Edition$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "RESERVED$0"
+                    ]
+                  ]
+                },
+                "EXPIRED$0": {},
+                "Edition$0": {},
+                "FULFILLED$0": {},
+                "LOANED$0": {},
+                "Librarian$0": {},
+                "LibraryCard$0": {},
+                "Notification$0": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "PENDING$0": {},
+                "RESERVED$0": {},
+                "RETRY$0": {},
+                "Reader$0": {
+                  "card": [
+                    [
+                      "LibraryCard$0"
+                    ]
+                  ]
+                },
+                "Reservation$0": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "SENT$0": {},
+                "WITHDRAWN$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:58:32.610239901",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489912609
+        },
+        {
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$ReservationWithNotification_r": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Reservation$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "2": {},
+                "3": {},
+                "ACTIVE$0": {},
+                "AVAILABLE$0": {},
+                "CANCELLED$0": {},
+                "Catalogue$0": {
+                  "editions": [
+                    [
+                      "Edition$0"
+                    ]
+                  ]
+                },
+                "Copy$0": {
+                  "edition": [
+                    [
+                      "Edition$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "RESERVED$0"
+                    ]
+                  ]
+                },
+                "EXPIRED$0": {},
+                "Edition$0": {},
+                "FULFILLED$0": {},
+                "LOANED$0": {},
+                "Librarian$0": {},
+                "LibraryCard$0": {},
+                "Notification$0": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "PENDING$0": {},
+                "RESERVED$0": {},
+                "RETRY$0": {},
+                "Reader$0": {
+                  "card": [
+                    [
+                      "LibraryCard$0"
+                    ]
+                  ]
+                },
+                "Reservation$0": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "SENT$0": {},
+                "WITHDRAWN$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:58:32.628682633",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489912628
+        },
+        {
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$ReservationWithNotification_r": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Reservation$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "2": {},
+                "3": {},
+                "ACTIVE$0": {},
+                "AVAILABLE$0": {},
+                "CANCELLED$0": {},
+                "Catalogue$0": {
+                  "editions": [
+                    [
+                      "Edition$0"
+                    ]
+                  ]
+                },
+                "Copy$0": {
+                  "edition": [
+                    [
+                      "Edition$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "RESERVED$0"
+                    ]
+                  ]
+                },
+                "EXPIRED$0": {},
+                "Edition$0": {},
+                "FULFILLED$0": {},
+                "LOANED$0": {},
+                "Librarian$0": {},
+                "LibraryCard$0": {},
+                "Notification$0": {
+                  "state": [
+                    [
+                      "RETRY$0"
+                    ]
+                  ]
+                },
+                "PENDING$0": {},
+                "RESERVED$0": {},
+                "RETRY$0": {},
+                "Reader$0": {
+                  "card": [
+                    [
+                      "LibraryCard$0"
+                    ]
+                  ]
+                },
+                "Reservation$0": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "SENT$0": {},
+                "WITHDRAWN$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:58:32.637614172",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489912637
+        }
+      ],
+      "source": "run ReservationWithNotification for 4 but 5 Int,\n  exactly 1 Reader, exactly 1 Librarian, exactly 1 LibraryCard,\n  exactly 1 Catalogue, exactly 1 Edition, exactly 1 Copy,\n  exactly 1 Reservation, exactly 1 Notification",
+      "type": "run"
+    },
+    "HistoryOfSameCopy": {
+      "bitwidth": 5,
+      "expects": 1,
+      "maxprefix": -1,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "HistoryOfSameCopy",
+      "overall": 5,
+      "scopes": [
+        "exactly 1 Reader",
+        "exactly 1 Librarian",
+        "exactly 1 LibraryCard",
+        "exactly 1 Catalogue",
+        "exactly 1 Edition",
+        "exactly 1 Copy",
+        "exactly 2 Reservation",
+        "exactly 2 Notification"
+      ],
+      "solution": [
+        {
+          "duration": 22,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$HistoryOfSameCopy_r1": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Reservation$1"
+                    ]
+                  ]
+                },
+                "$HistoryOfSameCopy_r2": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Reservation$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "ACTIVE$0": {},
+                "AVAILABLE$0": {},
+                "CANCELLED$0": {},
+                "Catalogue$0": {
+                  "editions": []
+                },
+                "Copy$0": {
+                  "edition": [
+                    [
+                      "Edition$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "RESERVED$0"
+                    ]
+                  ]
+                },
+                "EXPIRED$0": {},
+                "Edition$0": {},
+                "FULFILLED$0": {},
+                "LOANED$0": {},
+                "Librarian$0": {},
+                "LibraryCard$0": {},
+                "Notification$0": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "Notification$1": {
+                  "state": [
+                    [
+                      "PENDING$0"
+                    ]
+                  ]
+                },
+                "PENDING$0": {},
+                "RESERVED$0": {},
+                "RETRY$0": {},
+                "Reader$0": {
+                  "card": [
+                    [
+                      "LibraryCard$0"
+                    ]
+                  ]
+                },
+                "Reservation$0": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "EXPIRED$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "SENT$0": {},
+                "WITHDRAWN$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:58:32.698317510",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489912698
+        },
+        {
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$HistoryOfSameCopy_r1": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Reservation$1"
+                    ]
+                  ]
+                },
+                "$HistoryOfSameCopy_r2": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Reservation$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "ACTIVE$0": {},
+                "AVAILABLE$0": {},
+                "CANCELLED$0": {},
+                "Catalogue$0": {
+                  "editions": []
+                },
+                "Copy$0": {
+                  "edition": [
+                    [
+                      "Edition$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "RESERVED$0"
+                    ]
+                  ]
+                },
+                "EXPIRED$0": {},
+                "Edition$0": {},
+                "FULFILLED$0": {},
+                "LOANED$0": {},
+                "Librarian$0": {},
+                "LibraryCard$0": {},
+                "Notification$0": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "Notification$1": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "PENDING$0": {},
+                "RESERVED$0": {},
+                "RETRY$0": {},
+                "Reader$0": {
+                  "card": [
+                    [
+                      "LibraryCard$0"
+                    ]
+                  ]
+                },
+                "Reservation$0": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "EXPIRED$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "SENT$0": {},
+                "WITHDRAWN$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:58:32.703953345",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489912703
+        },
+        {
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$HistoryOfSameCopy_r1": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Reservation$1"
+                    ]
+                  ]
+                },
+                "$HistoryOfSameCopy_r2": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Reservation$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "ACTIVE$0": {},
+                "AVAILABLE$0": {},
+                "CANCELLED$0": {},
+                "Catalogue$0": {
+                  "editions": [
+                    [
+                      "Edition$0"
+                    ]
+                  ]
+                },
+                "Copy$0": {
+                  "edition": [
+                    [
+                      "Edition$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "RESERVED$0"
+                    ]
+                  ]
+                },
+                "EXPIRED$0": {},
+                "Edition$0": {},
+                "FULFILLED$0": {},
+                "LOANED$0": {},
+                "Librarian$0": {},
+                "LibraryCard$0": {},
+                "Notification$0": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "Notification$1": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "PENDING$0": {},
+                "RESERVED$0": {},
+                "RETRY$0": {},
+                "Reader$0": {
+                  "card": [
+                    [
+                      "LibraryCard$0"
+                    ]
+                  ]
+                },
+                "Reservation$0": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "EXPIRED$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "SENT$0": {},
+                "WITHDRAWN$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:58:32.708432304",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489912708
+        }
+      ],
+      "source": "run HistoryOfSameCopy for 5 but 5 Int,\n  exactly 1 Reader, exactly 1 Librarian, exactly 1 LibraryCard,\n  exactly 1 Catalogue, exactly 1 Edition, exactly 1 Copy,\n  exactly 2 Reservation, exactly 2 Notification",
+      "type": "run"
+    },
+    "CardsAreNotShared": {
+      "bitwidth": 5,
+      "maxprefix": -1,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "CardsAreNotShared",
+      "overall": 5,
+      "source": "check CardsAreNotShared for 5 but 5 Int",
+      "type": "check"
+    },
+    "NotificationsAreNotShared": {
+      "bitwidth": 5,
+      "maxprefix": -1,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "NotificationsAreNotShared",
+      "overall": 5,
+      "source": "check NotificationsAreNotShared for 5 but 5 Int",
+      "type": "check"
+    },
+    "NoDoubleActiveReservation": {
+      "bitwidth": 5,
+      "expects": 1,
+      "maxprefix": -1,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "NoDoubleActiveReservation",
+      "overall": 5,
+      "solution": [
+        {
+          "duration": 34,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$NoDoubleActiveReservation_c": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Copy$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "ACTIVE$0": {},
+                "AVAILABLE$0": {},
+                "CANCELLED$0": {},
+                "Copy$0": {
+                  "edition": [
+                    [
+                      "Edition$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "RESERVED$0"
+                    ]
+                  ]
+                },
+                "EXPIRED$0": {},
+                "Edition$0": {},
+                "FULFILLED$0": {},
+                "LOANED$0": {},
+                "Notification$0": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "Notification$1": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "PENDING$0": {},
+                "Person$1": {
+                  "card": []
+                },
+                "RESERVED$0": {},
+                "RETRY$0": {},
+                "Reservation$0": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "SENT$0": {},
+                "WITHDRAWN$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:58:32.859182462",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489912859
+        },
+        {
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$NoDoubleActiveReservation_c": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Copy$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "ACTIVE$0": {},
+                "AVAILABLE$0": {},
+                "CANCELLED$0": {},
+                "Copy$0": {
+                  "edition": [
+                    [
+                      "Edition$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "RESERVED$0"
+                    ]
+                  ]
+                },
+                "EXPIRED$0": {},
+                "Edition$0": {},
+                "FULFILLED$0": {},
+                "LOANED$0": {},
+                "Notification$0": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "Notification$1": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "PENDING$0": {},
+                "Person$1": {
+                  "card": []
+                },
+                "Person$2": {},
+                "RESERVED$0": {},
+                "RETRY$0": {},
+                "Reservation$0": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "SENT$0": {},
+                "WITHDRAWN$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:58:32.865921862",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489912865
+        },
+        {
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$NoDoubleActiveReservation_c": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Copy$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "2": {},
+                "3": {},
+                "4": {},
+                "ACTIVE$0": {},
+                "AVAILABLE$0": {},
+                "CANCELLED$0": {},
+                "Copy$0": {
+                  "edition": [
+                    [
+                      "Edition$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "RESERVED$0"
+                    ]
+                  ]
+                },
+                "EXPIRED$0": {},
+                "Edition$0": {},
+                "FULFILLED$0": {},
+                "LOANED$0": {},
+                "Notification$0": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "Notification$1": {
+                  "state": [
+                    [
+                      "SENT$0"
+                    ]
+                  ]
+                },
+                "PENDING$0": {},
+                "Person$1": {
+                  "card": []
+                },
+                "Person$2": {},
+                "Person$3": {},
+                "RESERVED$0": {},
+                "RETRY$0": {},
+                "Reservation$0": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "reader": [
+                    [
+                      "Reader$0"
+                    ]
+                  ],
+                  "copy": [
+                    [
+                      "Copy$0"
+                    ]
+                  ],
+                  "state": [
+                    [
+                      "ACTIVE$0"
+                    ]
+                  ],
+                  "notice": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "SENT$0": {},
+                "WITHDRAWN$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:58:32.873968175",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489912873
+        }
+      ],
+      "source": "check NoDoubleActiveReservation for 5 but 5 Int",
+      "type": "check"
+    },
+    "StaffAlsoReader": {
+      "bitwidth": 5,
+      "maxprefix": -1,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "StaffAlsoReader",
+      "overall": 3,
+      "source": "run StaffAlsoReader { some Reader & Librarian } for 3 but 5 Int",
+      "type": "run"
+    }
+  },
+  "coreMinimization": 2,
+  "inferPartialInstance": true,
+  "noOverflow": true,
+  "repeat": 3,
+  "sigs": {
+    "univ": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "univ",
+      "type": "{univ}"
+    },
+    "Int": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "Int",
+      "type": "{Int}"
+    },
+    "seq/Int": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "seq/Int",
+      "type": "{seq/Int}"
+    },
+    "String": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "String",
+      "type": "{String}"
+    },
+    "none": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "none",
+      "type": "{none}"
+    },
+    "Person": {
+      "cardinality": "none",
+      "name": "Person",
+      "type": "{Person}"
+    },
+    "Reader": {
+      "cardinality": "set",
+      "fields": {
+        "card": {
+          "arity": 2,
+          "name": "card",
+          "type": "{Reader->LibraryCard}"
+        }
+      },
+      "name": "Reader",
+      "type": "{Reader}"
+    },
+    "Librarian": {
+      "cardinality": "set",
+      "name": "Librarian",
+      "type": "{Librarian}"
+    },
+    "LibraryCard": {
+      "cardinality": "set",
+      "name": "LibraryCard",
+      "type": "{LibraryCard}"
+    },
+    "Catalogue": {
+      "cardinality": "set",
+      "fields": {
+        "editions": {
+          "arity": 2,
+          "name": "editions",
+          "type": "{Catalogue->Edition}"
+        }
+      },
+      "name": "Catalogue",
+      "type": "{Catalogue}"
+    },
+    "Edition": {
+      "cardinality": "set",
+      "name": "Edition",
+      "type": "{Edition}"
+    },
+    "CopyState": {
+      "cardinality": "none",
+      "name": "CopyState",
+      "type": "{CopyState}"
+    },
+    "AVAILABLE": {
+      "cardinality": "one",
+      "name": "AVAILABLE",
+      "type": "{AVAILABLE}"
+    },
+    "RESERVED": {
+      "cardinality": "one",
+      "name": "RESERVED",
+      "type": "{RESERVED}"
+    },
+    "LOANED": {
+      "cardinality": "one",
+      "name": "LOANED",
+      "type": "{LOANED}"
+    },
+    "WITHDRAWN": {
+      "cardinality": "one",
+      "name": "WITHDRAWN",
+      "type": "{WITHDRAWN}"
+    },
+    "Copy": {
+      "cardinality": "set",
+      "fields": {
+        "edition": {
+          "arity": 2,
+          "name": "edition",
+          "type": "{Copy->Edition}"
+        },
+        "state": {
+          "arity": 2,
+          "name": "state",
+          "type": "{Copy->CopyState}"
+        }
+      },
+      "name": "Copy",
+      "type": "{Copy}"
+    },
+    "ReservationState": {
+      "cardinality": "none",
+      "name": "ReservationState",
+      "type": "{ReservationState}"
+    },
+    "ACTIVE": {
+      "cardinality": "one",
+      "name": "ACTIVE",
+      "type": "{ACTIVE}"
+    },
+    "CANCELLED": {
+      "cardinality": "one",
+      "name": "CANCELLED",
+      "type": "{CANCELLED}"
+    },
+    "EXPIRED": {
+      "cardinality": "one",
+      "name": "EXPIRED",
+      "type": "{EXPIRED}"
+    },
+    "FULFILLED": {
+      "cardinality": "one",
+      "name": "FULFILLED",
+      "type": "{FULFILLED}"
+    },
+    "Reservation": {
+      "cardinality": "set",
+      "fields": {
+        "reader": {
+          "arity": 2,
+          "name": "reader",
+          "type": "{Reservation->Reader}"
+        },
+        "copy": {
+          "arity": 2,
+          "name": "copy",
+          "type": "{Reservation->Copy}"
+        },
+        "state": {
+          "arity": 2,
+          "name": "state",
+          "type": "{Reservation->ReservationState}"
+        },
+        "notice": {
+          "arity": 2,
+          "name": "notice",
+          "type": "{Reservation->Notification}"
+        }
+      },
+      "name": "Reservation",
+      "type": "{Reservation}"
+    },
+    "MessageState": {
+      "cardinality": "none",
+      "name": "MessageState",
+      "type": "{MessageState}"
+    },
+    "PENDING": {
+      "cardinality": "one",
+      "name": "PENDING",
+      "type": "{PENDING}"
+    },
+    "RETRY": {
+      "cardinality": "one",
+      "name": "RETRY",
+      "type": "{RETRY}"
+    },
+    "SENT": {
+      "cardinality": "one",
+      "name": "SENT",
+      "type": "{SENT}"
+    },
+    "Notification": {
+      "cardinality": "set",
+      "fields": {
+        "state": {
+          "arity": 2,
+          "name": "state",
+          "type": "{Notification->MessageState}"
+        }
+      },
+      "name": "Notification",
+      "type": "{Notification}"
+    }
+  },
+  "solver": "glucose",
+  "symmetry": 20,
+  "timestamp": 1796489912412,
+  "unrolls": -1
+}

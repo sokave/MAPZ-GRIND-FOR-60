@@ -1,0 +1,1785 @@
+<alloy builddate="2025-01-09T08:17:18.350Z">
+
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="14" command="Run FullScenario for 2 but 4 int 14 steps expect 1" filename="" tracelength="11" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Queued" ID="4" parentID="5" one="yes">
+   <atom label="Queued$0"/>
+</sig>
+
+<sig label="this/Ready" ID="6" parentID="5" one="yes">
+   <atom label="Ready$0"/>
+</sig>
+
+<sig label="this/PrepPhase" ID="5" parentID="7" abstract="yes">
+</sig>
+
+<sig label="this/Paused" ID="8" parentID="7" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/WaitingResult" ID="9" parentID="7" one="yes">
+   <atom label="WaitingResult$0"/>
+</sig>
+
+<sig label="this/RetryWait" ID="10" parentID="7" one="yes">
+   <atom label="RetryWait$0"/>
+</sig>
+
+<sig label="this/Sent" ID="11" parentID="7" one="yes">
+   <atom label="Sent$0"/>
+</sig>
+
+<sig label="this/Phase" ID="7" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/PENDING" ID="12" parentID="13" one="yes">
+   <atom label="PENDING$0"/>
+</sig>
+
+<sig label="this/RETRY" ID="14" parentID="13" one="yes">
+   <atom label="RETRY$0"/>
+</sig>
+
+<sig label="this/SENT" ID="15" parentID="13" one="yes">
+   <atom label="SENT$0"/>
+</sig>
+
+<sig label="this/MessageState" ID="13" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Zero" ID="16" parentID="17" one="yes">
+   <atom label="Zero$0"/>
+</sig>
+
+<sig label="this/Positive" ID="18" parentID="17" one="yes">
+   <atom label="Positive$0"/>
+</sig>
+
+<sig label="this/AttemptClass" ID="17" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/NotDue" ID="19" parentID="20" one="yes">
+   <atom label="NotDue$0"/>
+</sig>
+
+<sig label="this/Due" ID="21" parentID="20" one="yes">
+   <atom label="Due$0"/>
+</sig>
+
+<sig label="this/DueState" ID="20" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Valid" ID="22" parentID="23" one="yes">
+   <atom label="Valid$0"/>
+</sig>
+
+<sig label="this/Invalid" ID="24" parentID="23" one="yes">
+   <atom label="Invalid$0"/>
+</sig>
+
+<sig label="this/Payload" ID="23" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Down" ID="25" parentID="26" one="yes">
+   <atom label="Down$0"/>
+</sig>
+
+<sig label="this/Up" ID="27" parentID="26" one="yes">
+   <atom label="Up$0"/>
+</sig>
+
+<sig label="this/Availability" ID="26" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Reservation" ID="28" parentID="2">
+   <atom label="Reservation$0"/>
+   <atom label="Reservation$1"/>
+</sig>
+
+<field label="noticeOf" ID="29" parentID="28" var="yes">
+   <types> <type ID="28"/> <type ID="30"/> </types>
+</field>
+
+<sig label="this/Notification" ID="30" parentID="2">
+   <atom label="Notification$0"/>
+   <atom label="Notification$1"/>
+</sig>
+
+<field label="payload" ID="31" parentID="30">
+   <tuple> <atom label="Notification$0"/> <atom label="Valid$0"/> </tuple>
+   <tuple> <atom label="Notification$1"/> <atom label="Valid$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="23"/> </types>
+</field>
+
+<field label="phase" ID="32" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="7"/> </types>
+</field>
+
+<field label="attempts" ID="33" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="17"/> </types>
+</field>
+
+<field label="retryAt" ID="34" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="20"/> </types>
+</field>
+
+<field label="resumeTo" ID="35" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="5"/> </types>
+</field>
+
+<sig label="this/Environment" ID="36" parentID="2" one="yes">
+   <atom label="Environment$0"/>
+</sig>
+
+<field label="gatewayUp" ID="37" parentID="36" var="yes">
+   <tuple> <atom label="Environment$0"/> <atom label="Down$0"/> </tuple>
+   <types> <type ID="36"/> <type ID="26"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<sig label="this/Registered" ID="38" var="yes">
+   <type ID="30"/>
+</sig>
+
+<skolem label="$FullScenario_n" ID="39">
+   <tuple> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="30"/> </types>
+</skolem>
+
+</instance>
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="14" command="Run FullScenario for 2 but 4 int 14 steps expect 1" filename="" tracelength="11" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Queued" ID="4" parentID="5" one="yes">
+   <atom label="Queued$0"/>
+</sig>
+
+<sig label="this/Ready" ID="6" parentID="5" one="yes">
+   <atom label="Ready$0"/>
+</sig>
+
+<sig label="this/PrepPhase" ID="5" parentID="7" abstract="yes">
+</sig>
+
+<sig label="this/Paused" ID="8" parentID="7" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/WaitingResult" ID="9" parentID="7" one="yes">
+   <atom label="WaitingResult$0"/>
+</sig>
+
+<sig label="this/RetryWait" ID="10" parentID="7" one="yes">
+   <atom label="RetryWait$0"/>
+</sig>
+
+<sig label="this/Sent" ID="11" parentID="7" one="yes">
+   <atom label="Sent$0"/>
+</sig>
+
+<sig label="this/Phase" ID="7" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/PENDING" ID="12" parentID="13" one="yes">
+   <atom label="PENDING$0"/>
+</sig>
+
+<sig label="this/RETRY" ID="14" parentID="13" one="yes">
+   <atom label="RETRY$0"/>
+</sig>
+
+<sig label="this/SENT" ID="15" parentID="13" one="yes">
+   <atom label="SENT$0"/>
+</sig>
+
+<sig label="this/MessageState" ID="13" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Zero" ID="16" parentID="17" one="yes">
+   <atom label="Zero$0"/>
+</sig>
+
+<sig label="this/Positive" ID="18" parentID="17" one="yes">
+   <atom label="Positive$0"/>
+</sig>
+
+<sig label="this/AttemptClass" ID="17" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/NotDue" ID="19" parentID="20" one="yes">
+   <atom label="NotDue$0"/>
+</sig>
+
+<sig label="this/Due" ID="21" parentID="20" one="yes">
+   <atom label="Due$0"/>
+</sig>
+
+<sig label="this/DueState" ID="20" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Valid" ID="22" parentID="23" one="yes">
+   <atom label="Valid$0"/>
+</sig>
+
+<sig label="this/Invalid" ID="24" parentID="23" one="yes">
+   <atom label="Invalid$0"/>
+</sig>
+
+<sig label="this/Payload" ID="23" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Down" ID="25" parentID="26" one="yes">
+   <atom label="Down$0"/>
+</sig>
+
+<sig label="this/Up" ID="27" parentID="26" one="yes">
+   <atom label="Up$0"/>
+</sig>
+
+<sig label="this/Availability" ID="26" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Reservation" ID="28" parentID="2">
+   <atom label="Reservation$0"/>
+   <atom label="Reservation$1"/>
+</sig>
+
+<field label="noticeOf" ID="29" parentID="28" var="yes">
+   <tuple> <atom label="Reservation$0"/> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="28"/> <type ID="30"/> </types>
+</field>
+
+<sig label="this/Notification" ID="30" parentID="2">
+   <atom label="Notification$0"/>
+   <atom label="Notification$1"/>
+</sig>
+
+<field label="payload" ID="31" parentID="30">
+   <tuple> <atom label="Notification$0"/> <atom label="Valid$0"/> </tuple>
+   <tuple> <atom label="Notification$1"/> <atom label="Valid$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="23"/> </types>
+</field>
+
+<field label="phase" ID="32" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Queued$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="7"/> </types>
+</field>
+
+<field label="attempts" ID="33" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Zero$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="17"/> </types>
+</field>
+
+<field label="retryAt" ID="34" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="20"/> </types>
+</field>
+
+<field label="resumeTo" ID="35" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="5"/> </types>
+</field>
+
+<sig label="this/Environment" ID="36" parentID="2" one="yes">
+   <atom label="Environment$0"/>
+</sig>
+
+<field label="gatewayUp" ID="37" parentID="36" var="yes">
+   <tuple> <atom label="Environment$0"/> <atom label="Down$0"/> </tuple>
+   <types> <type ID="36"/> <type ID="26"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<sig label="this/Registered" ID="38" var="yes">
+   <atom label="Notification$0"/>
+   <type ID="30"/>
+</sig>
+
+<skolem label="$FullScenario_n" ID="39">
+   <tuple> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="30"/> </types>
+</skolem>
+
+</instance>
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="14" command="Run FullScenario for 2 but 4 int 14 steps expect 1" filename="" tracelength="11" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Queued" ID="4" parentID="5" one="yes">
+   <atom label="Queued$0"/>
+</sig>
+
+<sig label="this/Ready" ID="6" parentID="5" one="yes">
+   <atom label="Ready$0"/>
+</sig>
+
+<sig label="this/PrepPhase" ID="5" parentID="7" abstract="yes">
+</sig>
+
+<sig label="this/Paused" ID="8" parentID="7" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/WaitingResult" ID="9" parentID="7" one="yes">
+   <atom label="WaitingResult$0"/>
+</sig>
+
+<sig label="this/RetryWait" ID="10" parentID="7" one="yes">
+   <atom label="RetryWait$0"/>
+</sig>
+
+<sig label="this/Sent" ID="11" parentID="7" one="yes">
+   <atom label="Sent$0"/>
+</sig>
+
+<sig label="this/Phase" ID="7" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/PENDING" ID="12" parentID="13" one="yes">
+   <atom label="PENDING$0"/>
+</sig>
+
+<sig label="this/RETRY" ID="14" parentID="13" one="yes">
+   <atom label="RETRY$0"/>
+</sig>
+
+<sig label="this/SENT" ID="15" parentID="13" one="yes">
+   <atom label="SENT$0"/>
+</sig>
+
+<sig label="this/MessageState" ID="13" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Zero" ID="16" parentID="17" one="yes">
+   <atom label="Zero$0"/>
+</sig>
+
+<sig label="this/Positive" ID="18" parentID="17" one="yes">
+   <atom label="Positive$0"/>
+</sig>
+
+<sig label="this/AttemptClass" ID="17" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/NotDue" ID="19" parentID="20" one="yes">
+   <atom label="NotDue$0"/>
+</sig>
+
+<sig label="this/Due" ID="21" parentID="20" one="yes">
+   <atom label="Due$0"/>
+</sig>
+
+<sig label="this/DueState" ID="20" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Valid" ID="22" parentID="23" one="yes">
+   <atom label="Valid$0"/>
+</sig>
+
+<sig label="this/Invalid" ID="24" parentID="23" one="yes">
+   <atom label="Invalid$0"/>
+</sig>
+
+<sig label="this/Payload" ID="23" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Down" ID="25" parentID="26" one="yes">
+   <atom label="Down$0"/>
+</sig>
+
+<sig label="this/Up" ID="27" parentID="26" one="yes">
+   <atom label="Up$0"/>
+</sig>
+
+<sig label="this/Availability" ID="26" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Reservation" ID="28" parentID="2">
+   <atom label="Reservation$0"/>
+   <atom label="Reservation$1"/>
+</sig>
+
+<field label="noticeOf" ID="29" parentID="28" var="yes">
+   <tuple> <atom label="Reservation$0"/> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="28"/> <type ID="30"/> </types>
+</field>
+
+<sig label="this/Notification" ID="30" parentID="2">
+   <atom label="Notification$0"/>
+   <atom label="Notification$1"/>
+</sig>
+
+<field label="payload" ID="31" parentID="30">
+   <tuple> <atom label="Notification$0"/> <atom label="Valid$0"/> </tuple>
+   <tuple> <atom label="Notification$1"/> <atom label="Valid$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="23"/> </types>
+</field>
+
+<field label="phase" ID="32" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Ready$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="7"/> </types>
+</field>
+
+<field label="attempts" ID="33" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Zero$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="17"/> </types>
+</field>
+
+<field label="retryAt" ID="34" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="20"/> </types>
+</field>
+
+<field label="resumeTo" ID="35" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="5"/> </types>
+</field>
+
+<sig label="this/Environment" ID="36" parentID="2" one="yes">
+   <atom label="Environment$0"/>
+</sig>
+
+<field label="gatewayUp" ID="37" parentID="36" var="yes">
+   <tuple> <atom label="Environment$0"/> <atom label="Down$0"/> </tuple>
+   <types> <type ID="36"/> <type ID="26"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<sig label="this/Registered" ID="38" var="yes">
+   <atom label="Notification$0"/>
+   <type ID="30"/>
+</sig>
+
+<skolem label="$FullScenario_n" ID="39">
+   <tuple> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="30"/> </types>
+</skolem>
+
+</instance>
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="14" command="Run FullScenario for 2 but 4 int 14 steps expect 1" filename="" tracelength="11" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Queued" ID="4" parentID="5" one="yes">
+   <atom label="Queued$0"/>
+</sig>
+
+<sig label="this/Ready" ID="6" parentID="5" one="yes">
+   <atom label="Ready$0"/>
+</sig>
+
+<sig label="this/PrepPhase" ID="5" parentID="7" abstract="yes">
+</sig>
+
+<sig label="this/Paused" ID="8" parentID="7" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/WaitingResult" ID="9" parentID="7" one="yes">
+   <atom label="WaitingResult$0"/>
+</sig>
+
+<sig label="this/RetryWait" ID="10" parentID="7" one="yes">
+   <atom label="RetryWait$0"/>
+</sig>
+
+<sig label="this/Sent" ID="11" parentID="7" one="yes">
+   <atom label="Sent$0"/>
+</sig>
+
+<sig label="this/Phase" ID="7" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/PENDING" ID="12" parentID="13" one="yes">
+   <atom label="PENDING$0"/>
+</sig>
+
+<sig label="this/RETRY" ID="14" parentID="13" one="yes">
+   <atom label="RETRY$0"/>
+</sig>
+
+<sig label="this/SENT" ID="15" parentID="13" one="yes">
+   <atom label="SENT$0"/>
+</sig>
+
+<sig label="this/MessageState" ID="13" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Zero" ID="16" parentID="17" one="yes">
+   <atom label="Zero$0"/>
+</sig>
+
+<sig label="this/Positive" ID="18" parentID="17" one="yes">
+   <atom label="Positive$0"/>
+</sig>
+
+<sig label="this/AttemptClass" ID="17" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/NotDue" ID="19" parentID="20" one="yes">
+   <atom label="NotDue$0"/>
+</sig>
+
+<sig label="this/Due" ID="21" parentID="20" one="yes">
+   <atom label="Due$0"/>
+</sig>
+
+<sig label="this/DueState" ID="20" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Valid" ID="22" parentID="23" one="yes">
+   <atom label="Valid$0"/>
+</sig>
+
+<sig label="this/Invalid" ID="24" parentID="23" one="yes">
+   <atom label="Invalid$0"/>
+</sig>
+
+<sig label="this/Payload" ID="23" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Down" ID="25" parentID="26" one="yes">
+   <atom label="Down$0"/>
+</sig>
+
+<sig label="this/Up" ID="27" parentID="26" one="yes">
+   <atom label="Up$0"/>
+</sig>
+
+<sig label="this/Availability" ID="26" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Reservation" ID="28" parentID="2">
+   <atom label="Reservation$0"/>
+   <atom label="Reservation$1"/>
+</sig>
+
+<field label="noticeOf" ID="29" parentID="28" var="yes">
+   <tuple> <atom label="Reservation$0"/> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="28"/> <type ID="30"/> </types>
+</field>
+
+<sig label="this/Notification" ID="30" parentID="2">
+   <atom label="Notification$0"/>
+   <atom label="Notification$1"/>
+</sig>
+
+<field label="payload" ID="31" parentID="30">
+   <tuple> <atom label="Notification$0"/> <atom label="Valid$0"/> </tuple>
+   <tuple> <atom label="Notification$1"/> <atom label="Valid$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="23"/> </types>
+</field>
+
+<field label="phase" ID="32" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Paused$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="7"/> </types>
+</field>
+
+<field label="attempts" ID="33" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Zero$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="17"/> </types>
+</field>
+
+<field label="retryAt" ID="34" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="20"/> </types>
+</field>
+
+<field label="resumeTo" ID="35" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Ready$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="5"/> </types>
+</field>
+
+<sig label="this/Environment" ID="36" parentID="2" one="yes">
+   <atom label="Environment$0"/>
+</sig>
+
+<field label="gatewayUp" ID="37" parentID="36" var="yes">
+   <tuple> <atom label="Environment$0"/> <atom label="Down$0"/> </tuple>
+   <types> <type ID="36"/> <type ID="26"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<sig label="this/Registered" ID="38" var="yes">
+   <atom label="Notification$0"/>
+   <type ID="30"/>
+</sig>
+
+<skolem label="$FullScenario_n" ID="39">
+   <tuple> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="30"/> </types>
+</skolem>
+
+</instance>
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="14" command="Run FullScenario for 2 but 4 int 14 steps expect 1" filename="" tracelength="11" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Queued" ID="4" parentID="5" one="yes">
+   <atom label="Queued$0"/>
+</sig>
+
+<sig label="this/Ready" ID="6" parentID="5" one="yes">
+   <atom label="Ready$0"/>
+</sig>
+
+<sig label="this/PrepPhase" ID="5" parentID="7" abstract="yes">
+</sig>
+
+<sig label="this/Paused" ID="8" parentID="7" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/WaitingResult" ID="9" parentID="7" one="yes">
+   <atom label="WaitingResult$0"/>
+</sig>
+
+<sig label="this/RetryWait" ID="10" parentID="7" one="yes">
+   <atom label="RetryWait$0"/>
+</sig>
+
+<sig label="this/Sent" ID="11" parentID="7" one="yes">
+   <atom label="Sent$0"/>
+</sig>
+
+<sig label="this/Phase" ID="7" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/PENDING" ID="12" parentID="13" one="yes">
+   <atom label="PENDING$0"/>
+</sig>
+
+<sig label="this/RETRY" ID="14" parentID="13" one="yes">
+   <atom label="RETRY$0"/>
+</sig>
+
+<sig label="this/SENT" ID="15" parentID="13" one="yes">
+   <atom label="SENT$0"/>
+</sig>
+
+<sig label="this/MessageState" ID="13" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Zero" ID="16" parentID="17" one="yes">
+   <atom label="Zero$0"/>
+</sig>
+
+<sig label="this/Positive" ID="18" parentID="17" one="yes">
+   <atom label="Positive$0"/>
+</sig>
+
+<sig label="this/AttemptClass" ID="17" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/NotDue" ID="19" parentID="20" one="yes">
+   <atom label="NotDue$0"/>
+</sig>
+
+<sig label="this/Due" ID="21" parentID="20" one="yes">
+   <atom label="Due$0"/>
+</sig>
+
+<sig label="this/DueState" ID="20" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Valid" ID="22" parentID="23" one="yes">
+   <atom label="Valid$0"/>
+</sig>
+
+<sig label="this/Invalid" ID="24" parentID="23" one="yes">
+   <atom label="Invalid$0"/>
+</sig>
+
+<sig label="this/Payload" ID="23" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Down" ID="25" parentID="26" one="yes">
+   <atom label="Down$0"/>
+</sig>
+
+<sig label="this/Up" ID="27" parentID="26" one="yes">
+   <atom label="Up$0"/>
+</sig>
+
+<sig label="this/Availability" ID="26" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Reservation" ID="28" parentID="2">
+   <atom label="Reservation$0"/>
+   <atom label="Reservation$1"/>
+</sig>
+
+<field label="noticeOf" ID="29" parentID="28" var="yes">
+   <tuple> <atom label="Reservation$0"/> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="28"/> <type ID="30"/> </types>
+</field>
+
+<sig label="this/Notification" ID="30" parentID="2">
+   <atom label="Notification$0"/>
+   <atom label="Notification$1"/>
+</sig>
+
+<field label="payload" ID="31" parentID="30">
+   <tuple> <atom label="Notification$0"/> <atom label="Valid$0"/> </tuple>
+   <tuple> <atom label="Notification$1"/> <atom label="Valid$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="23"/> </types>
+</field>
+
+<field label="phase" ID="32" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Ready$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="7"/> </types>
+</field>
+
+<field label="attempts" ID="33" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Zero$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="17"/> </types>
+</field>
+
+<field label="retryAt" ID="34" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="20"/> </types>
+</field>
+
+<field label="resumeTo" ID="35" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="5"/> </types>
+</field>
+
+<sig label="this/Environment" ID="36" parentID="2" one="yes">
+   <atom label="Environment$0"/>
+</sig>
+
+<field label="gatewayUp" ID="37" parentID="36" var="yes">
+   <tuple> <atom label="Environment$0"/> <atom label="Down$0"/> </tuple>
+   <types> <type ID="36"/> <type ID="26"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<sig label="this/Registered" ID="38" var="yes">
+   <atom label="Notification$0"/>
+   <type ID="30"/>
+</sig>
+
+<skolem label="$FullScenario_n" ID="39">
+   <tuple> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="30"/> </types>
+</skolem>
+
+</instance>
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="14" command="Run FullScenario for 2 but 4 int 14 steps expect 1" filename="" tracelength="11" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Queued" ID="4" parentID="5" one="yes">
+   <atom label="Queued$0"/>
+</sig>
+
+<sig label="this/Ready" ID="6" parentID="5" one="yes">
+   <atom label="Ready$0"/>
+</sig>
+
+<sig label="this/PrepPhase" ID="5" parentID="7" abstract="yes">
+</sig>
+
+<sig label="this/Paused" ID="8" parentID="7" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/WaitingResult" ID="9" parentID="7" one="yes">
+   <atom label="WaitingResult$0"/>
+</sig>
+
+<sig label="this/RetryWait" ID="10" parentID="7" one="yes">
+   <atom label="RetryWait$0"/>
+</sig>
+
+<sig label="this/Sent" ID="11" parentID="7" one="yes">
+   <atom label="Sent$0"/>
+</sig>
+
+<sig label="this/Phase" ID="7" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/PENDING" ID="12" parentID="13" one="yes">
+   <atom label="PENDING$0"/>
+</sig>
+
+<sig label="this/RETRY" ID="14" parentID="13" one="yes">
+   <atom label="RETRY$0"/>
+</sig>
+
+<sig label="this/SENT" ID="15" parentID="13" one="yes">
+   <atom label="SENT$0"/>
+</sig>
+
+<sig label="this/MessageState" ID="13" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Zero" ID="16" parentID="17" one="yes">
+   <atom label="Zero$0"/>
+</sig>
+
+<sig label="this/Positive" ID="18" parentID="17" one="yes">
+   <atom label="Positive$0"/>
+</sig>
+
+<sig label="this/AttemptClass" ID="17" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/NotDue" ID="19" parentID="20" one="yes">
+   <atom label="NotDue$0"/>
+</sig>
+
+<sig label="this/Due" ID="21" parentID="20" one="yes">
+   <atom label="Due$0"/>
+</sig>
+
+<sig label="this/DueState" ID="20" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Valid" ID="22" parentID="23" one="yes">
+   <atom label="Valid$0"/>
+</sig>
+
+<sig label="this/Invalid" ID="24" parentID="23" one="yes">
+   <atom label="Invalid$0"/>
+</sig>
+
+<sig label="this/Payload" ID="23" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Down" ID="25" parentID="26" one="yes">
+   <atom label="Down$0"/>
+</sig>
+
+<sig label="this/Up" ID="27" parentID="26" one="yes">
+   <atom label="Up$0"/>
+</sig>
+
+<sig label="this/Availability" ID="26" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Reservation" ID="28" parentID="2">
+   <atom label="Reservation$0"/>
+   <atom label="Reservation$1"/>
+</sig>
+
+<field label="noticeOf" ID="29" parentID="28" var="yes">
+   <tuple> <atom label="Reservation$0"/> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="28"/> <type ID="30"/> </types>
+</field>
+
+<sig label="this/Notification" ID="30" parentID="2">
+   <atom label="Notification$0"/>
+   <atom label="Notification$1"/>
+</sig>
+
+<field label="payload" ID="31" parentID="30">
+   <tuple> <atom label="Notification$0"/> <atom label="Valid$0"/> </tuple>
+   <tuple> <atom label="Notification$1"/> <atom label="Valid$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="23"/> </types>
+</field>
+
+<field label="phase" ID="32" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="WaitingResult$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="7"/> </types>
+</field>
+
+<field label="attempts" ID="33" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Positive$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="17"/> </types>
+</field>
+
+<field label="retryAt" ID="34" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="20"/> </types>
+</field>
+
+<field label="resumeTo" ID="35" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="5"/> </types>
+</field>
+
+<sig label="this/Environment" ID="36" parentID="2" one="yes">
+   <atom label="Environment$0"/>
+</sig>
+
+<field label="gatewayUp" ID="37" parentID="36" var="yes">
+   <tuple> <atom label="Environment$0"/> <atom label="Down$0"/> </tuple>
+   <types> <type ID="36"/> <type ID="26"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<sig label="this/Registered" ID="38" var="yes">
+   <atom label="Notification$0"/>
+   <type ID="30"/>
+</sig>
+
+<skolem label="$FullScenario_n" ID="39">
+   <tuple> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="30"/> </types>
+</skolem>
+
+</instance>
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="14" command="Run FullScenario for 2 but 4 int 14 steps expect 1" filename="" tracelength="11" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Queued" ID="4" parentID="5" one="yes">
+   <atom label="Queued$0"/>
+</sig>
+
+<sig label="this/Ready" ID="6" parentID="5" one="yes">
+   <atom label="Ready$0"/>
+</sig>
+
+<sig label="this/PrepPhase" ID="5" parentID="7" abstract="yes">
+</sig>
+
+<sig label="this/Paused" ID="8" parentID="7" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/WaitingResult" ID="9" parentID="7" one="yes">
+   <atom label="WaitingResult$0"/>
+</sig>
+
+<sig label="this/RetryWait" ID="10" parentID="7" one="yes">
+   <atom label="RetryWait$0"/>
+</sig>
+
+<sig label="this/Sent" ID="11" parentID="7" one="yes">
+   <atom label="Sent$0"/>
+</sig>
+
+<sig label="this/Phase" ID="7" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/PENDING" ID="12" parentID="13" one="yes">
+   <atom label="PENDING$0"/>
+</sig>
+
+<sig label="this/RETRY" ID="14" parentID="13" one="yes">
+   <atom label="RETRY$0"/>
+</sig>
+
+<sig label="this/SENT" ID="15" parentID="13" one="yes">
+   <atom label="SENT$0"/>
+</sig>
+
+<sig label="this/MessageState" ID="13" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Zero" ID="16" parentID="17" one="yes">
+   <atom label="Zero$0"/>
+</sig>
+
+<sig label="this/Positive" ID="18" parentID="17" one="yes">
+   <atom label="Positive$0"/>
+</sig>
+
+<sig label="this/AttemptClass" ID="17" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/NotDue" ID="19" parentID="20" one="yes">
+   <atom label="NotDue$0"/>
+</sig>
+
+<sig label="this/Due" ID="21" parentID="20" one="yes">
+   <atom label="Due$0"/>
+</sig>
+
+<sig label="this/DueState" ID="20" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Valid" ID="22" parentID="23" one="yes">
+   <atom label="Valid$0"/>
+</sig>
+
+<sig label="this/Invalid" ID="24" parentID="23" one="yes">
+   <atom label="Invalid$0"/>
+</sig>
+
+<sig label="this/Payload" ID="23" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Down" ID="25" parentID="26" one="yes">
+   <atom label="Down$0"/>
+</sig>
+
+<sig label="this/Up" ID="27" parentID="26" one="yes">
+   <atom label="Up$0"/>
+</sig>
+
+<sig label="this/Availability" ID="26" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Reservation" ID="28" parentID="2">
+   <atom label="Reservation$0"/>
+   <atom label="Reservation$1"/>
+</sig>
+
+<field label="noticeOf" ID="29" parentID="28" var="yes">
+   <tuple> <atom label="Reservation$0"/> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="28"/> <type ID="30"/> </types>
+</field>
+
+<sig label="this/Notification" ID="30" parentID="2">
+   <atom label="Notification$0"/>
+   <atom label="Notification$1"/>
+</sig>
+
+<field label="payload" ID="31" parentID="30">
+   <tuple> <atom label="Notification$0"/> <atom label="Valid$0"/> </tuple>
+   <tuple> <atom label="Notification$1"/> <atom label="Valid$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="23"/> </types>
+</field>
+
+<field label="phase" ID="32" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="RetryWait$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="7"/> </types>
+</field>
+
+<field label="attempts" ID="33" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Positive$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="17"/> </types>
+</field>
+
+<field label="retryAt" ID="34" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="NotDue$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="20"/> </types>
+</field>
+
+<field label="resumeTo" ID="35" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="5"/> </types>
+</field>
+
+<sig label="this/Environment" ID="36" parentID="2" one="yes">
+   <atom label="Environment$0"/>
+</sig>
+
+<field label="gatewayUp" ID="37" parentID="36" var="yes">
+   <tuple> <atom label="Environment$0"/> <atom label="Down$0"/> </tuple>
+   <types> <type ID="36"/> <type ID="26"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<sig label="this/Registered" ID="38" var="yes">
+   <atom label="Notification$0"/>
+   <type ID="30"/>
+</sig>
+
+<skolem label="$FullScenario_n" ID="39">
+   <tuple> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="30"/> </types>
+</skolem>
+
+</instance>
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="14" command="Run FullScenario for 2 but 4 int 14 steps expect 1" filename="" tracelength="11" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Queued" ID="4" parentID="5" one="yes">
+   <atom label="Queued$0"/>
+</sig>
+
+<sig label="this/Ready" ID="6" parentID="5" one="yes">
+   <atom label="Ready$0"/>
+</sig>
+
+<sig label="this/PrepPhase" ID="5" parentID="7" abstract="yes">
+</sig>
+
+<sig label="this/Paused" ID="8" parentID="7" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/WaitingResult" ID="9" parentID="7" one="yes">
+   <atom label="WaitingResult$0"/>
+</sig>
+
+<sig label="this/RetryWait" ID="10" parentID="7" one="yes">
+   <atom label="RetryWait$0"/>
+</sig>
+
+<sig label="this/Sent" ID="11" parentID="7" one="yes">
+   <atom label="Sent$0"/>
+</sig>
+
+<sig label="this/Phase" ID="7" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/PENDING" ID="12" parentID="13" one="yes">
+   <atom label="PENDING$0"/>
+</sig>
+
+<sig label="this/RETRY" ID="14" parentID="13" one="yes">
+   <atom label="RETRY$0"/>
+</sig>
+
+<sig label="this/SENT" ID="15" parentID="13" one="yes">
+   <atom label="SENT$0"/>
+</sig>
+
+<sig label="this/MessageState" ID="13" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Zero" ID="16" parentID="17" one="yes">
+   <atom label="Zero$0"/>
+</sig>
+
+<sig label="this/Positive" ID="18" parentID="17" one="yes">
+   <atom label="Positive$0"/>
+</sig>
+
+<sig label="this/AttemptClass" ID="17" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/NotDue" ID="19" parentID="20" one="yes">
+   <atom label="NotDue$0"/>
+</sig>
+
+<sig label="this/Due" ID="21" parentID="20" one="yes">
+   <atom label="Due$0"/>
+</sig>
+
+<sig label="this/DueState" ID="20" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Valid" ID="22" parentID="23" one="yes">
+   <atom label="Valid$0"/>
+</sig>
+
+<sig label="this/Invalid" ID="24" parentID="23" one="yes">
+   <atom label="Invalid$0"/>
+</sig>
+
+<sig label="this/Payload" ID="23" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Down" ID="25" parentID="26" one="yes">
+   <atom label="Down$0"/>
+</sig>
+
+<sig label="this/Up" ID="27" parentID="26" one="yes">
+   <atom label="Up$0"/>
+</sig>
+
+<sig label="this/Availability" ID="26" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Reservation" ID="28" parentID="2">
+   <atom label="Reservation$0"/>
+   <atom label="Reservation$1"/>
+</sig>
+
+<field label="noticeOf" ID="29" parentID="28" var="yes">
+   <tuple> <atom label="Reservation$0"/> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="28"/> <type ID="30"/> </types>
+</field>
+
+<sig label="this/Notification" ID="30" parentID="2">
+   <atom label="Notification$0"/>
+   <atom label="Notification$1"/>
+</sig>
+
+<field label="payload" ID="31" parentID="30">
+   <tuple> <atom label="Notification$0"/> <atom label="Valid$0"/> </tuple>
+   <tuple> <atom label="Notification$1"/> <atom label="Valid$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="23"/> </types>
+</field>
+
+<field label="phase" ID="32" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="RetryWait$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="7"/> </types>
+</field>
+
+<field label="attempts" ID="33" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Positive$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="17"/> </types>
+</field>
+
+<field label="retryAt" ID="34" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Due$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="20"/> </types>
+</field>
+
+<field label="resumeTo" ID="35" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="5"/> </types>
+</field>
+
+<sig label="this/Environment" ID="36" parentID="2" one="yes">
+   <atom label="Environment$0"/>
+</sig>
+
+<field label="gatewayUp" ID="37" parentID="36" var="yes">
+   <tuple> <atom label="Environment$0"/> <atom label="Down$0"/> </tuple>
+   <types> <type ID="36"/> <type ID="26"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<sig label="this/Registered" ID="38" var="yes">
+   <atom label="Notification$0"/>
+   <type ID="30"/>
+</sig>
+
+<skolem label="$FullScenario_n" ID="39">
+   <tuple> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="30"/> </types>
+</skolem>
+
+</instance>
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="14" command="Run FullScenario for 2 but 4 int 14 steps expect 1" filename="" tracelength="11" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Queued" ID="4" parentID="5" one="yes">
+   <atom label="Queued$0"/>
+</sig>
+
+<sig label="this/Ready" ID="6" parentID="5" one="yes">
+   <atom label="Ready$0"/>
+</sig>
+
+<sig label="this/PrepPhase" ID="5" parentID="7" abstract="yes">
+</sig>
+
+<sig label="this/Paused" ID="8" parentID="7" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/WaitingResult" ID="9" parentID="7" one="yes">
+   <atom label="WaitingResult$0"/>
+</sig>
+
+<sig label="this/RetryWait" ID="10" parentID="7" one="yes">
+   <atom label="RetryWait$0"/>
+</sig>
+
+<sig label="this/Sent" ID="11" parentID="7" one="yes">
+   <atom label="Sent$0"/>
+</sig>
+
+<sig label="this/Phase" ID="7" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/PENDING" ID="12" parentID="13" one="yes">
+   <atom label="PENDING$0"/>
+</sig>
+
+<sig label="this/RETRY" ID="14" parentID="13" one="yes">
+   <atom label="RETRY$0"/>
+</sig>
+
+<sig label="this/SENT" ID="15" parentID="13" one="yes">
+   <atom label="SENT$0"/>
+</sig>
+
+<sig label="this/MessageState" ID="13" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Zero" ID="16" parentID="17" one="yes">
+   <atom label="Zero$0"/>
+</sig>
+
+<sig label="this/Positive" ID="18" parentID="17" one="yes">
+   <atom label="Positive$0"/>
+</sig>
+
+<sig label="this/AttemptClass" ID="17" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/NotDue" ID="19" parentID="20" one="yes">
+   <atom label="NotDue$0"/>
+</sig>
+
+<sig label="this/Due" ID="21" parentID="20" one="yes">
+   <atom label="Due$0"/>
+</sig>
+
+<sig label="this/DueState" ID="20" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Valid" ID="22" parentID="23" one="yes">
+   <atom label="Valid$0"/>
+</sig>
+
+<sig label="this/Invalid" ID="24" parentID="23" one="yes">
+   <atom label="Invalid$0"/>
+</sig>
+
+<sig label="this/Payload" ID="23" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Down" ID="25" parentID="26" one="yes">
+   <atom label="Down$0"/>
+</sig>
+
+<sig label="this/Up" ID="27" parentID="26" one="yes">
+   <atom label="Up$0"/>
+</sig>
+
+<sig label="this/Availability" ID="26" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Reservation" ID="28" parentID="2">
+   <atom label="Reservation$0"/>
+   <atom label="Reservation$1"/>
+</sig>
+
+<field label="noticeOf" ID="29" parentID="28" var="yes">
+   <tuple> <atom label="Reservation$0"/> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="28"/> <type ID="30"/> </types>
+</field>
+
+<sig label="this/Notification" ID="30" parentID="2">
+   <atom label="Notification$0"/>
+   <atom label="Notification$1"/>
+</sig>
+
+<field label="payload" ID="31" parentID="30">
+   <tuple> <atom label="Notification$0"/> <atom label="Valid$0"/> </tuple>
+   <tuple> <atom label="Notification$1"/> <atom label="Valid$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="23"/> </types>
+</field>
+
+<field label="phase" ID="32" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="WaitingResult$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="7"/> </types>
+</field>
+
+<field label="attempts" ID="33" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Positive$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="17"/> </types>
+</field>
+
+<field label="retryAt" ID="34" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="20"/> </types>
+</field>
+
+<field label="resumeTo" ID="35" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="5"/> </types>
+</field>
+
+<sig label="this/Environment" ID="36" parentID="2" one="yes">
+   <atom label="Environment$0"/>
+</sig>
+
+<field label="gatewayUp" ID="37" parentID="36" var="yes">
+   <tuple> <atom label="Environment$0"/> <atom label="Down$0"/> </tuple>
+   <types> <type ID="36"/> <type ID="26"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<sig label="this/Registered" ID="38" var="yes">
+   <atom label="Notification$0"/>
+   <type ID="30"/>
+</sig>
+
+<skolem label="$FullScenario_n" ID="39">
+   <tuple> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="30"/> </types>
+</skolem>
+
+</instance>
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="14" command="Run FullScenario for 2 but 4 int 14 steps expect 1" filename="" tracelength="11" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Queued" ID="4" parentID="5" one="yes">
+   <atom label="Queued$0"/>
+</sig>
+
+<sig label="this/Ready" ID="6" parentID="5" one="yes">
+   <atom label="Ready$0"/>
+</sig>
+
+<sig label="this/PrepPhase" ID="5" parentID="7" abstract="yes">
+</sig>
+
+<sig label="this/Paused" ID="8" parentID="7" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/WaitingResult" ID="9" parentID="7" one="yes">
+   <atom label="WaitingResult$0"/>
+</sig>
+
+<sig label="this/RetryWait" ID="10" parentID="7" one="yes">
+   <atom label="RetryWait$0"/>
+</sig>
+
+<sig label="this/Sent" ID="11" parentID="7" one="yes">
+   <atom label="Sent$0"/>
+</sig>
+
+<sig label="this/Phase" ID="7" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/PENDING" ID="12" parentID="13" one="yes">
+   <atom label="PENDING$0"/>
+</sig>
+
+<sig label="this/RETRY" ID="14" parentID="13" one="yes">
+   <atom label="RETRY$0"/>
+</sig>
+
+<sig label="this/SENT" ID="15" parentID="13" one="yes">
+   <atom label="SENT$0"/>
+</sig>
+
+<sig label="this/MessageState" ID="13" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Zero" ID="16" parentID="17" one="yes">
+   <atom label="Zero$0"/>
+</sig>
+
+<sig label="this/Positive" ID="18" parentID="17" one="yes">
+   <atom label="Positive$0"/>
+</sig>
+
+<sig label="this/AttemptClass" ID="17" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/NotDue" ID="19" parentID="20" one="yes">
+   <atom label="NotDue$0"/>
+</sig>
+
+<sig label="this/Due" ID="21" parentID="20" one="yes">
+   <atom label="Due$0"/>
+</sig>
+
+<sig label="this/DueState" ID="20" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Valid" ID="22" parentID="23" one="yes">
+   <atom label="Valid$0"/>
+</sig>
+
+<sig label="this/Invalid" ID="24" parentID="23" one="yes">
+   <atom label="Invalid$0"/>
+</sig>
+
+<sig label="this/Payload" ID="23" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Down" ID="25" parentID="26" one="yes">
+   <atom label="Down$0"/>
+</sig>
+
+<sig label="this/Up" ID="27" parentID="26" one="yes">
+   <atom label="Up$0"/>
+</sig>
+
+<sig label="this/Availability" ID="26" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Reservation" ID="28" parentID="2">
+   <atom label="Reservation$0"/>
+   <atom label="Reservation$1"/>
+</sig>
+
+<field label="noticeOf" ID="29" parentID="28" var="yes">
+   <tuple> <atom label="Reservation$0"/> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="28"/> <type ID="30"/> </types>
+</field>
+
+<sig label="this/Notification" ID="30" parentID="2">
+   <atom label="Notification$0"/>
+   <atom label="Notification$1"/>
+</sig>
+
+<field label="payload" ID="31" parentID="30">
+   <tuple> <atom label="Notification$0"/> <atom label="Valid$0"/> </tuple>
+   <tuple> <atom label="Notification$1"/> <atom label="Valid$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="23"/> </types>
+</field>
+
+<field label="phase" ID="32" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="WaitingResult$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="7"/> </types>
+</field>
+
+<field label="attempts" ID="33" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Positive$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="17"/> </types>
+</field>
+
+<field label="retryAt" ID="34" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="20"/> </types>
+</field>
+
+<field label="resumeTo" ID="35" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="5"/> </types>
+</field>
+
+<sig label="this/Environment" ID="36" parentID="2" one="yes">
+   <atom label="Environment$0"/>
+</sig>
+
+<field label="gatewayUp" ID="37" parentID="36" var="yes">
+   <tuple> <atom label="Environment$0"/> <atom label="Up$0"/> </tuple>
+   <types> <type ID="36"/> <type ID="26"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<sig label="this/Registered" ID="38" var="yes">
+   <atom label="Notification$0"/>
+   <type ID="30"/>
+</sig>
+
+<skolem label="$FullScenario_n" ID="39">
+   <tuple> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="30"/> </types>
+</skolem>
+
+</instance>
+<instance bitwidth="4" maxseq="2" mintrace="1" maxtrace="14" command="Run FullScenario for 2 but 4 int 14 steps expect 1" filename="" tracelength="11" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Queued" ID="4" parentID="5" one="yes">
+   <atom label="Queued$0"/>
+</sig>
+
+<sig label="this/Ready" ID="6" parentID="5" one="yes">
+   <atom label="Ready$0"/>
+</sig>
+
+<sig label="this/PrepPhase" ID="5" parentID="7" abstract="yes">
+</sig>
+
+<sig label="this/Paused" ID="8" parentID="7" one="yes">
+   <atom label="Paused$0"/>
+</sig>
+
+<sig label="this/WaitingResult" ID="9" parentID="7" one="yes">
+   <atom label="WaitingResult$0"/>
+</sig>
+
+<sig label="this/RetryWait" ID="10" parentID="7" one="yes">
+   <atom label="RetryWait$0"/>
+</sig>
+
+<sig label="this/Sent" ID="11" parentID="7" one="yes">
+   <atom label="Sent$0"/>
+</sig>
+
+<sig label="this/Phase" ID="7" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/PENDING" ID="12" parentID="13" one="yes">
+   <atom label="PENDING$0"/>
+</sig>
+
+<sig label="this/RETRY" ID="14" parentID="13" one="yes">
+   <atom label="RETRY$0"/>
+</sig>
+
+<sig label="this/SENT" ID="15" parentID="13" one="yes">
+   <atom label="SENT$0"/>
+</sig>
+
+<sig label="this/MessageState" ID="13" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Zero" ID="16" parentID="17" one="yes">
+   <atom label="Zero$0"/>
+</sig>
+
+<sig label="this/Positive" ID="18" parentID="17" one="yes">
+   <atom label="Positive$0"/>
+</sig>
+
+<sig label="this/AttemptClass" ID="17" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/NotDue" ID="19" parentID="20" one="yes">
+   <atom label="NotDue$0"/>
+</sig>
+
+<sig label="this/Due" ID="21" parentID="20" one="yes">
+   <atom label="Due$0"/>
+</sig>
+
+<sig label="this/DueState" ID="20" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Valid" ID="22" parentID="23" one="yes">
+   <atom label="Valid$0"/>
+</sig>
+
+<sig label="this/Invalid" ID="24" parentID="23" one="yes">
+   <atom label="Invalid$0"/>
+</sig>
+
+<sig label="this/Payload" ID="23" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Down" ID="25" parentID="26" one="yes">
+   <atom label="Down$0"/>
+</sig>
+
+<sig label="this/Up" ID="27" parentID="26" one="yes">
+   <atom label="Up$0"/>
+</sig>
+
+<sig label="this/Availability" ID="26" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Reservation" ID="28" parentID="2">
+   <atom label="Reservation$0"/>
+   <atom label="Reservation$1"/>
+</sig>
+
+<field label="noticeOf" ID="29" parentID="28" var="yes">
+   <tuple> <atom label="Reservation$0"/> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="28"/> <type ID="30"/> </types>
+</field>
+
+<sig label="this/Notification" ID="30" parentID="2">
+   <atom label="Notification$0"/>
+   <atom label="Notification$1"/>
+</sig>
+
+<field label="payload" ID="31" parentID="30">
+   <tuple> <atom label="Notification$0"/> <atom label="Valid$0"/> </tuple>
+   <tuple> <atom label="Notification$1"/> <atom label="Valid$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="23"/> </types>
+</field>
+
+<field label="phase" ID="32" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Sent$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="7"/> </types>
+</field>
+
+<field label="attempts" ID="33" parentID="30" var="yes">
+   <tuple> <atom label="Notification$0"/> <atom label="Positive$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="17"/> </types>
+</field>
+
+<field label="retryAt" ID="34" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="20"/> </types>
+</field>
+
+<field label="resumeTo" ID="35" parentID="30" var="yes">
+   <types> <type ID="30"/> <type ID="5"/> </types>
+</field>
+
+<sig label="this/Environment" ID="36" parentID="2" one="yes">
+   <atom label="Environment$0"/>
+</sig>
+
+<field label="gatewayUp" ID="37" parentID="36" var="yes">
+   <tuple> <atom label="Environment$0"/> <atom label="Up$0"/> </tuple>
+   <types> <type ID="36"/> <type ID="26"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<sig label="this/Registered" ID="38" var="yes">
+   <atom label="Notification$0"/>
+   <type ID="30"/>
+</sig>
+
+<skolem label="$FullScenario_n" ID="39">
+   <tuple> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="30"/> </types>
+</skolem>
+
+</instance>
+
+</alloy>

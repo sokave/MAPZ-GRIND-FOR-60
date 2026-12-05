@@ -1,0 +1,9 @@
+c last restart ## conflicts  :  1 20 
+c last restart ## conflicts  :  0 17 
+
+00. check NoDoubleActiveReservation     0       UNSAT
+01. run   FixedHistory             0    1/1     SAT
+Warning
+  0. line 98, column 35 (98,35), filename=/workspace/scratch/fa06b485adf9/output/lab08/lab08_model_static.als & is irrelevant because the two subexpressions are always disjoint.
+Left type = {lab08_model_static/Reader}
+Right type = {lab08_model_static/Librarian}

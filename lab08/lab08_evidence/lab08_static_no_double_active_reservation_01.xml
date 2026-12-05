@@ -1,0 +1,160 @@
+<alloy builddate="2025-01-09T08:17:18.350Z">
+
+<instance bitwidth="5" maxseq="5" mintrace="-1" maxtrace="-1" command="Check NoDoubleActiveReservation for 5 but 5 int expect 1" filename="" tracelength="1" looplength="1">
+
+<sig label="seq/Int" ID="0" parentID="1" builtin="yes">
+</sig>
+
+<sig label="Int" ID="1" parentID="2" builtin="yes">
+</sig>
+
+<sig label="String" ID="3" parentID="2" builtin="yes">
+</sig>
+
+<sig label="this/Reader" ID="4" parentID="5">
+   <atom label="Reader$0"/>
+</sig>
+
+<field label="card" ID="6" parentID="4">
+   <types> <type ID="4"/> <type ID="7"/> </types>
+</field>
+
+<sig label="this/Librarian" ID="8" parentID="5">
+   <atom label="Librarian$0"/>
+</sig>
+
+<sig label="this/Person" ID="5" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/LibraryCard" ID="7" parentID="2">
+</sig>
+
+<sig label="this/Catalogue" ID="9" parentID="2">
+</sig>
+
+<field label="editions" ID="10" parentID="9">
+   <types> <type ID="9"/> <type ID="11"/> </types>
+</field>
+
+<sig label="this/Edition" ID="11" parentID="2">
+   <atom label="Edition$0"/>
+</sig>
+
+<sig label="this/AVAILABLE" ID="12" parentID="13" one="yes">
+   <atom label="AVAILABLE$0"/>
+</sig>
+
+<sig label="this/RESERVED" ID="14" parentID="13" one="yes">
+   <atom label="RESERVED$0"/>
+</sig>
+
+<sig label="this/LOANED" ID="15" parentID="13" one="yes">
+   <atom label="LOANED$0"/>
+</sig>
+
+<sig label="this/WITHDRAWN" ID="16" parentID="13" one="yes">
+   <atom label="WITHDRAWN$0"/>
+</sig>
+
+<sig label="this/CopyState" ID="13" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Copy" ID="17" parentID="2">
+   <atom label="Copy$0"/>
+</sig>
+
+<field label="edition" ID="18" parentID="17">
+   <tuple> <atom label="Copy$0"/> <atom label="Edition$0"/> </tuple>
+   <types> <type ID="17"/> <type ID="11"/> </types>
+</field>
+
+<field label="state" ID="19" parentID="17">
+   <tuple> <atom label="Copy$0"/> <atom label="RESERVED$0"/> </tuple>
+   <types> <type ID="17"/> <type ID="13"/> </types>
+</field>
+
+<sig label="this/ACTIVE" ID="20" parentID="21" one="yes">
+   <atom label="ACTIVE$0"/>
+</sig>
+
+<sig label="this/CANCELLED" ID="22" parentID="21" one="yes">
+   <atom label="CANCELLED$0"/>
+</sig>
+
+<sig label="this/EXPIRED" ID="23" parentID="21" one="yes">
+   <atom label="EXPIRED$0"/>
+</sig>
+
+<sig label="this/FULFILLED" ID="24" parentID="21" one="yes">
+   <atom label="FULFILLED$0"/>
+</sig>
+
+<sig label="this/ReservationState" ID="21" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Reservation" ID="25" parentID="2">
+   <atom label="Reservation$0"/>
+   <atom label="Reservation$1"/>
+</sig>
+
+<field label="reader" ID="26" parentID="25">
+   <tuple> <atom label="Reservation$0"/> <atom label="Reader$0"/> </tuple>
+   <tuple> <atom label="Reservation$1"/> <atom label="Reader$0"/> </tuple>
+   <types> <type ID="25"/> <type ID="4"/> </types>
+</field>
+
+<field label="copy" ID="27" parentID="25">
+   <tuple> <atom label="Reservation$0"/> <atom label="Copy$0"/> </tuple>
+   <tuple> <atom label="Reservation$1"/> <atom label="Copy$0"/> </tuple>
+   <types> <type ID="25"/> <type ID="17"/> </types>
+</field>
+
+<field label="state" ID="28" parentID="25">
+   <tuple> <atom label="Reservation$0"/> <atom label="ACTIVE$0"/> </tuple>
+   <tuple> <atom label="Reservation$1"/> <atom label="ACTIVE$0"/> </tuple>
+   <types> <type ID="25"/> <type ID="21"/> </types>
+</field>
+
+<field label="notice" ID="29" parentID="25">
+   <tuple> <atom label="Reservation$0"/> <atom label="Notification$1"/> </tuple>
+   <tuple> <atom label="Reservation$1"/> <atom label="Notification$0"/> </tuple>
+   <types> <type ID="25"/> <type ID="30"/> </types>
+</field>
+
+<sig label="this/PENDING" ID="31" parentID="32" one="yes">
+   <atom label="PENDING$0"/>
+</sig>
+
+<sig label="this/RETRY" ID="33" parentID="32" one="yes">
+   <atom label="RETRY$0"/>
+</sig>
+
+<sig label="this/SENT" ID="34" parentID="32" one="yes">
+   <atom label="SENT$0"/>
+</sig>
+
+<sig label="this/MessageState" ID="32" parentID="2" abstract="yes">
+</sig>
+
+<sig label="this/Notification" ID="30" parentID="2">
+   <atom label="Notification$0"/>
+   <atom label="Notification$1"/>
+</sig>
+
+<field label="state" ID="35" parentID="30">
+   <tuple> <atom label="Notification$0"/> <atom label="SENT$0"/> </tuple>
+   <tuple> <atom label="Notification$1"/> <atom label="SENT$0"/> </tuple>
+   <types> <type ID="30"/> <type ID="32"/> </types>
+</field>
+
+<sig label="univ" ID="2" builtin="yes">
+</sig>
+
+<skolem label="$NoDoubleActiveReservation_c" ID="36">
+   <tuple> <atom label="Copy$0"/> </tuple>
+   <types> <type ID="17"/> </types>
+</skolem>
+
+</instance>
+
+</alloy>

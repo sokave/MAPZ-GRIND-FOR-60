@@ -1,0 +1,86 @@
+c last restart ## conflicts  :  2 222 
+c last restart ## conflicts  :  1 362 
+c last restart ## conflicts  :  1 282 
+c last restart ## conflicts  :  4 343 
+c last restart ## conflicts  :  3 481 
+c last restart ## conflicts  :  1 406 
+c last restart ## conflicts  :  9 410 
+c last restart ## conflicts  :  7 300 
+c last restart ## conflicts  :  1 259 
+c last restart ## conflicts  :  1 259 
+c last restart ## conflicts  :  1 268 
+c last restart ## conflicts  :  32 411 
+c last restart ## conflicts  :  3 380 
+c last restart ## conflicts  :  40 554 
+c last restart ## conflicts  :  1 555 
+c last restart ## conflicts  :  1 570 
+c last restart ## conflicts  :  109 555 
+c last restart ## conflicts  :  3 528 
+c last restart ## conflicts  :  46 542 
+c last restart ## conflicts  :  2 539 
+c last restart ## conflicts  :  120 682 
+c last restart ## conflicts  :  3 649 
+c last restart ## conflicts  :  157 663 
+c last restart ## conflicts  :  5 656 
+c last restart ## conflicts  :  36 667 
+c last restart ## conflicts  :  1 649 
+c last restart ## conflicts  :  32 656 
+c last restart ## conflicts  :  1 647 
+c last restart ## conflicts  :  19 657 
+c last restart ## conflicts  :  1 324 
+c last restart ## conflicts  :  0 442 
+c last restart ## conflicts  :  2 413 
+c last restart ## conflicts  :  1 421 
+c last restart ## conflicts  :  7 429 
+c last restart ## conflicts  :  1 593 
+c last restart ## conflicts  :  4 562 
+c last restart ## conflicts  :  1 558 
+c last restart ## conflicts  :  1 545 
+c last restart ## conflicts  :  330 1161 
+c last restart ## conflicts  :  1 1226 
+c last restart ## conflicts  :  189 1175 
+c last restart ## conflicts  :  1 1170 
+c last restart ## conflicts  :  61 1137 
+c last restart ## conflicts  :  316 1163 
+c last restart ## conflicts  :  621 1121 
+c last restart ## conflicts  :  1 1110 
+c last restart ## conflicts  :  2 1139 
+c last restart ## conflicts  :  1 1147 
+c last restart ## conflicts  :  163 1110 
+c last restart ## conflicts  :  1 1119 
+c last restart ## conflicts  :  0 85 
+c last restart ## conflicts  :  2 147 
+c last restart ## conflicts  :  1 143 
+c last restart ## conflicts  :  148 279 
+c last restart ## conflicts  :  28 339 
+c last restart ## conflicts  :  10 324 
+c last restart ## conflicts  :  251 310 
+c last restart ## conflicts  :  10 320 
+c last restart ## conflicts  :  2 322 
+c last restart ## conflicts  :  6 320 
+c last restart ## conflicts  :  138 580 
+c last restart ## conflicts  :  4 586 
+c last restart ## conflicts  :  3 545 
+c last restart ## conflicts  :  1 534 
+c last restart ## conflicts  :  35 534 
+c last restart ## conflicts  :  7 523 
+c last restart ## conflicts  :  16 504 
+
+00. check Safety                   0       UNSAT
+01. run   ReachQueued              0    1/1     SAT
+02. run   ReachReady               0    1/1     SAT
+03. run   ReachPaused              0    1/1     SAT
+04. run   ReachWaitingResult       0    1/1     SAT
+05. run   ReachRetryWait           0    1/1     SAT
+06. run   ReachSent                0    1/1     SAT
+07. run   RestoreQueued            0    1/1     SAT
+08. run   RestoreReady             0    1/1     SAT
+09. run   FullScenario             0    1/1     SAT
+10. check SentIsTerminal           0       UNSAT
+11. check RetryRespectsDeadline     0       UNSAT
+12. check HistoryIsRestored        0       UNSAT
+13. check ReservationPersists      0       UNSAT
+14. check DeliveryWithoutAssumptions     0    1/1     SAT
+15. check DeliveryWithWorkers      0    1/1     SAT
+16. check DeliveryAfterRecovery     0       UNSAT
+17. run   FairSuccessfulRun        0    1/1     SAT

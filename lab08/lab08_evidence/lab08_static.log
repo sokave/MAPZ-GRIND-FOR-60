@@ -1,0 +1,23 @@
+c last restart ## conflicts  :  0 4 
+c last restart ## conflicts  :  0 3 
+c last restart ## conflicts  :  1 4 
+c last restart ## conflicts  :  0 3 
+c last restart ## conflicts  :  1 19 
+c last restart ## conflicts  :  1 17 
+c last restart ## conflicts  :  0 18 
+c last restart ## conflicts  :  1 18 
+c last restart ## conflicts  :  0 503 
+c last restart ## conflicts  :  0 502 
+c last restart ## conflicts  :  0 495 
+c last restart ## conflicts  :  0 488 
+
+00. run   ReservationWithNotification     0    1    2    3/3     SAT
+01. run   HistoryOfSameCopy        0    1    2    3/3     SAT
+02. check CardsAreNotShared        0       UNSAT
+03. check NotificationsAreNotShared     0       UNSAT
+04. check NoDoubleActiveReservation     0    1    2    3/3     SAT
+05. run   StaffAlsoReader          0       UNSAT
+Warning
+  0. line 98, column 35 (98,35), filename=/workspace/scratch/fa06b485adf9/output/lab08/lab08_model_static.als & is irrelevant because the two subexpressions are always disjoint.
+Left type = {this/Reader}
+Right type = {this/Librarian}

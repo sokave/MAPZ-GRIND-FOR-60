@@ -1,0 +1,3804 @@
+{
+  "commands": {
+    "Safety": {
+      "bitwidth": 4,
+      "maxprefix": 12,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "Safety",
+      "overall": 2,
+      "source": "check Safety for 2 but 4 Int, 12 steps",
+      "type": "check"
+    },
+    "ReachQueued": {
+      "bitwidth": 4,
+      "expects": 1,
+      "maxprefix": 8,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "ReachQueued",
+      "overall": 2,
+      "solution": [
+        {
+          "duration": 23,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$ReachQueued_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Invalid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachQueued_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 1,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:59:02.420672965",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489942420
+        }
+      ],
+      "source": "run ReachQueued { eventually some n: Notification | n.phase = Queued } for 2 but 4 Int, 8 steps",
+      "type": "run"
+    },
+    "ReachReady": {
+      "bitwidth": 4,
+      "expects": 1,
+      "maxprefix": 8,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "ReachReady",
+      "overall": 2,
+      "solution": [
+        {
+          "duration": 45,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$ReachReady_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachReady_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 1,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachReady_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 2,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:59:02.566822412",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489942566
+        }
+      ],
+      "source": "run ReachReady { eventually some n: Notification | n.phase = Ready } for 2 but 4 Int, 8 steps",
+      "type": "run"
+    },
+    "ReachPaused": {
+      "bitwidth": 4,
+      "expects": 1,
+      "maxprefix": 8,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "ReachPaused",
+      "overall": 2,
+      "solution": [
+        {
+          "duration": 37,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$ReachPaused_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachPaused_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 1,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachPaused_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 2,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:59:02.673861477",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489942673
+        }
+      ],
+      "source": "run ReachPaused { eventually some n: Notification | n.phase = Paused } for 2 but 4 Int, 8 steps",
+      "type": "run"
+    },
+    "ReachWaitingResult": {
+      "bitwidth": 4,
+      "expects": 1,
+      "maxprefix": 8,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "ReachWaitingResult",
+      "overall": 2,
+      "solution": [
+        {
+          "duration": 58,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$ReachWaitingResult_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Invalid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachWaitingResult_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 1,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Invalid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachWaitingResult_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 2,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Invalid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachWaitingResult_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 3,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Invalid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:59:02.766920859",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489942766
+        }
+      ],
+      "source": "run ReachWaitingResult { eventually some n: Notification | n.phase = WaitingResult } for 2 but 4 Int, 8 steps",
+      "type": "run"
+    },
+    "ReachRetryWait": {
+      "bitwidth": 4,
+      "expects": 1,
+      "maxprefix": 8,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "ReachRetryWait",
+      "overall": 2,
+      "solution": [
+        {
+          "duration": 109,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$ReachRetryWait_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachRetryWait_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 1,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachRetryWait_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 2,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachRetryWait_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 3,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachRetryWait_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 4,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:59:02.960227659",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489942960
+        }
+      ],
+      "source": "run ReachRetryWait { eventually some n: Notification | n.phase = RetryWait } for 2 but 4 Int, 8 steps",
+      "type": "run"
+    },
+    "ReachSent": {
+      "bitwidth": 4,
+      "expects": 1,
+      "maxprefix": 8,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "ReachSent",
+      "overall": 2,
+      "solution": [
+        {
+          "duration": 159,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$ReachSent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachSent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 1,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Up$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachSent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 2,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Up$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachSent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 3,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Up$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachSent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 4,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Up$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$ReachSent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 5,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Up$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:59:03.225961020",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489943225
+        }
+      ],
+      "source": "run ReachSent { eventually some n: Notification | n.phase = Sent } for 2 but 4 Int, 8 steps",
+      "type": "run"
+    },
+    "RestoreQueued": {
+      "bitwidth": 4,
+      "expects": 1,
+      "maxprefix": 8,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "RestoreQueued",
+      "overall": 2,
+      "solution": [
+        {
+          "duration": 38,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$RestoreQueued_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$RestoreQueued_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 1,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$RestoreQueued_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 2,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:59:03.334950433",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489943334
+        }
+      ],
+      "source": "run RestoreQueued {\n  some n: Notification | eventually (\n    n.phase = Paused and n.resumeTo = Queued and n.phase' = Queued)\n} for 2 but 4 Int, 8 steps",
+      "type": "run"
+    },
+    "RestoreReady": {
+      "bitwidth": 4,
+      "expects": 1,
+      "maxprefix": 8,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "RestoreReady",
+      "overall": 2,
+      "solution": [
+        {
+          "duration": 78,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$RestoreReady_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$RestoreReady_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 1,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$RestoreReady_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 2,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$RestoreReady_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 3,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:59:03.489728183",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489943489
+        }
+      ],
+      "source": "run RestoreReady {\n  some n: Notification | eventually (\n    n.phase = Paused and n.resumeTo = Ready and n.phase' = Ready)\n} for 2 but 4 Int, 8 steps",
+      "type": "run"
+    },
+    "FullScenario": {
+      "bitwidth": 4,
+      "expects": 1,
+      "maxprefix": 14,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "FullScenario",
+      "overall": 2,
+      "solution": [
+        {
+          "duration": 1078,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$FullScenario_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FullScenario_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 1,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FullScenario_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 2,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FullScenario_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 3,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FullScenario_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 4,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FullScenario_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 5,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FullScenario_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 6,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FullScenario_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 7,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FullScenario_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 8,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FullScenario_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 9,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Up$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FullScenario_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 10,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Up$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:59:04.644579635",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489944644
+        }
+      ],
+      "source": "run FullScenario for 2 but 4 Int, 14 steps",
+      "type": "run"
+    },
+    "SentIsTerminal": {
+      "bitwidth": 4,
+      "maxprefix": 10,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "SentIsTerminal",
+      "overall": 2,
+      "source": "check SentIsTerminal for 2 but 4 Int, 10 steps",
+      "type": "check"
+    },
+    "RetryRespectsDeadline": {
+      "bitwidth": 4,
+      "maxprefix": 10,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "RetryRespectsDeadline",
+      "overall": 2,
+      "source": "check RetryRespectsDeadline for 2 but 4 Int, 10 steps",
+      "type": "check"
+    },
+    "HistoryIsRestored": {
+      "bitwidth": 4,
+      "maxprefix": 10,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "HistoryIsRestored",
+      "overall": 2,
+      "source": "check HistoryIsRestored for 2 but 4 Int, 10 steps",
+      "type": "check"
+    },
+    "ReservationPersists": {
+      "bitwidth": 4,
+      "maxprefix": 10,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "ReservationPersists",
+      "overall": 2,
+      "source": "check ReservationPersists for 2 but 4 Int, 10 steps",
+      "type": "check"
+    },
+    "DeliveryWithoutAssumptions": {
+      "bitwidth": 4,
+      "expects": 1,
+      "maxprefix": 8,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "DeliveryWithoutAssumptions",
+      "overall": 1,
+      "solution": [
+        {
+          "duration": 10,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$EventuallySent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$EventuallySent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 1,
+              "values": {
+                "0": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:59:07.262440939",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489947262
+        }
+      ],
+      "source": "check DeliveryWithoutAssumptions for 1 but 4 Int, 8 steps",
+      "type": "check"
+    },
+    "DeliveryWithWorkers": {
+      "bitwidth": 4,
+      "expects": 1,
+      "maxprefix": 10,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "DeliveryWithWorkers",
+      "overall": 1,
+      "solution": [
+        {
+          "duration": 86,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$EventuallySent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$EventuallySent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 1,
+              "values": {
+                "0": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$EventuallySent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 2,
+              "values": {
+                "0": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$EventuallySent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 3,
+              "values": {
+                "0": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$EventuallySent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 4,
+              "values": {
+                "0": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$EventuallySent_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                }
+              },
+              "state": 5,
+              "values": {
+                "0": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": [
+                    [
+                      "Notification$0"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:59:07.378110371",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489947378
+        }
+      ],
+      "source": "check DeliveryWithWorkers for 1 but 4 Int, 10 steps",
+      "type": "check"
+    },
+    "DeliveryAfterRecovery": {
+      "bitwidth": 4,
+      "maxprefix": 12,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "DeliveryAfterRecovery",
+      "overall": 2,
+      "source": "check DeliveryAfterRecovery for 2 but 4 Int, 12 steps",
+      "type": "check"
+    },
+    "FairSuccessfulRun": {
+      "bitwidth": 4,
+      "expects": 1,
+      "maxprefix": 12,
+      "maxseq": -1,
+      "minprefix": -1,
+      "name": "FairSuccessfulRun",
+      "overall": 2,
+      "solution": [
+        {
+          "duration": 174,
+          "incremental": true,
+          "instances": [
+            {
+              "skolems": {
+                "$FairSuccessfulRun_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Down$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FairSuccessfulRun_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 1,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Up$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "Reservation$1": {
+                  "noticeOf": []
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FairSuccessfulRun_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 2,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Up$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "Reservation$1": {
+                  "noticeOf": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FairSuccessfulRun_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 3,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Up$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "Reservation$1": {
+                  "noticeOf": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FairSuccessfulRun_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 4,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Up$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "Reservation$1": {
+                  "noticeOf": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            },
+            {
+              "skolems": {
+                "$FairSuccessfulRun_n": {
+                  "arity": 1,
+                  "data": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                }
+              },
+              "state": 5,
+              "values": {
+                "0": {},
+                "1": {},
+                "Down$0": {},
+                "Due$0": {},
+                "Environment$0": {
+                  "gatewayUp": [
+                    [
+                      "Up$0"
+                    ]
+                  ]
+                },
+                "Invalid$0": {},
+                "NotDue$0": {},
+                "Notification$0": {
+                  "phase": [],
+                  "retryAt": [],
+                  "resumeTo": [],
+                  "payload": [
+                    [
+                      "Valid$0"
+                    ]
+                  ],
+                  "attempts": []
+                },
+                "Notification$1": {},
+                "PENDING$0": {},
+                "Paused$0": {},
+                "Positive$0": {},
+                "Queued$0": {},
+                "RETRY$0": {},
+                "Ready$0": {},
+                "Reservation$0": {
+                  "noticeOf": []
+                },
+                "Reservation$1": {
+                  "noticeOf": [
+                    [
+                      "Notification$1"
+                    ]
+                  ]
+                },
+                "RetryWait$0": {},
+                "SENT$0": {},
+                "Sent$0": {},
+                "Up$0": {},
+                "Valid$0": {},
+                "WaitingResult$0": {},
+                "Zero$0": {}
+              }
+            }
+          ],
+          "localtime": "2026-12-05T16:59:11.192583163",
+          "timezone": "Etc/UTC",
+          "utctime": 1796489951192
+        }
+      ],
+      "source": "run FairSuccessfulRun {\n  WorkerFairness and ServiceRecovers and\n  eventually (some n: Registered | n.payload = Valid and n.phase = Sent)\n} for 2 but 4 Int, 12 steps",
+      "type": "run"
+    }
+  },
+  "coreMinimization": 2,
+  "inferPartialInstance": true,
+  "noOverflow": true,
+  "repeat": 1,
+  "sigs": {
+    "univ": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "univ",
+      "type": "{univ}"
+    },
+    "Int": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "Int",
+      "type": "{Int}"
+    },
+    "seq/Int": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "seq/Int",
+      "type": "{seq/Int}"
+    },
+    "String": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "String",
+      "type": "{String}"
+    },
+    "none": {
+      "builtin": true,
+      "cardinality": "set",
+      "name": "none",
+      "type": "{none}"
+    },
+    "Phase": {
+      "cardinality": "none",
+      "name": "Phase",
+      "type": "{Phase}"
+    },
+    "PrepPhase": {
+      "cardinality": "none",
+      "name": "PrepPhase",
+      "type": "{PrepPhase}"
+    },
+    "Queued": {
+      "cardinality": "one",
+      "name": "Queued",
+      "type": "{Queued}"
+    },
+    "Ready": {
+      "cardinality": "one",
+      "name": "Ready",
+      "type": "{Ready}"
+    },
+    "Paused": {
+      "cardinality": "one",
+      "name": "Paused",
+      "type": "{Paused}"
+    },
+    "WaitingResult": {
+      "cardinality": "one",
+      "name": "WaitingResult",
+      "type": "{WaitingResult}"
+    },
+    "RetryWait": {
+      "cardinality": "one",
+      "name": "RetryWait",
+      "type": "{RetryWait}"
+    },
+    "Sent": {
+      "cardinality": "one",
+      "name": "Sent",
+      "type": "{Sent}"
+    },
+    "MessageState": {
+      "cardinality": "none",
+      "name": "MessageState",
+      "type": "{MessageState}"
+    },
+    "PENDING": {
+      "cardinality": "one",
+      "name": "PENDING",
+      "type": "{PENDING}"
+    },
+    "RETRY": {
+      "cardinality": "one",
+      "name": "RETRY",
+      "type": "{RETRY}"
+    },
+    "SENT": {
+      "cardinality": "one",
+      "name": "SENT",
+      "type": "{SENT}"
+    },
+    "AttemptClass": {
+      "cardinality": "none",
+      "name": "AttemptClass",
+      "type": "{AttemptClass}"
+    },
+    "Zero": {
+      "cardinality": "one",
+      "name": "Zero",
+      "type": "{Zero}"
+    },
+    "Positive": {
+      "cardinality": "one",
+      "name": "Positive",
+      "type": "{Positive}"
+    },
+    "DueState": {
+      "cardinality": "none",
+      "name": "DueState",
+      "type": "{DueState}"
+    },
+    "NotDue": {
+      "cardinality": "one",
+      "name": "NotDue",
+      "type": "{NotDue}"
+    },
+    "Due": {
+      "cardinality": "one",
+      "name": "Due",
+      "type": "{Due}"
+    },
+    "Payload": {
+      "cardinality": "none",
+      "name": "Payload",
+      "type": "{Payload}"
+    },
+    "Valid": {
+      "cardinality": "one",
+      "name": "Valid",
+      "type": "{Valid}"
+    },
+    "Invalid": {
+      "cardinality": "one",
+      "name": "Invalid",
+      "type": "{Invalid}"
+    },
+    "Availability": {
+      "cardinality": "none",
+      "name": "Availability",
+      "type": "{Availability}"
+    },
+    "Down": {
+      "cardinality": "one",
+      "name": "Down",
+      "type": "{Down}"
+    },
+    "Up": {
+      "cardinality": "one",
+      "name": "Up",
+      "type": "{Up}"
+    },
+    "Reservation": {
+      "cardinality": "set",
+      "fields": {
+        "noticeOf": {
+          "arity": 2,
+          "name": "noticeOf",
+          "type": "{Reservation->Notification}",
+          "var": true
+        }
+      },
+      "name": "Reservation",
+      "type": "{Reservation}"
+    },
+    "Notification": {
+      "cardinality": "set",
+      "fields": {
+        "payload": {
+          "arity": 2,
+          "name": "payload",
+          "type": "{Notification->Payload}"
+        },
+        "phase": {
+          "arity": 2,
+          "name": "phase",
+          "type": "{Notification->Phase}",
+          "var": true
+        },
+        "attempts": {
+          "arity": 2,
+          "name": "attempts",
+          "type": "{Notification->AttemptClass}",
+          "var": true
+        },
+        "retryAt": {
+          "arity": 2,
+          "name": "retryAt",
+          "type": "{Notification->DueState}",
+          "var": true
+        },
+        "resumeTo": {
+          "arity": 2,
+          "name": "resumeTo",
+          "type": "{Notification->PrepPhase}",
+          "var": true
+        }
+      },
+      "name": "Notification",
+      "type": "{Notification}"
+    },
+    "Registered": {
+      "cardinality": "set",
+      "name": "Registered",
+      "type": "{Notification}"
+    },
+    "Environment": {
+      "cardinality": "one",
+      "fields": {
+        "gatewayUp": {
+          "arity": 2,
+          "name": "gatewayUp",
+          "type": "{Environment->Availability}",
+          "var": true
+        }
+      },
+      "name": "Environment",
+      "type": "{Environment}"
+    }
+  },
+  "solver": "glucose",
+  "symmetry": 20,
+  "timestamp": 1796489914124,
+  "unrolls": -1
+}
