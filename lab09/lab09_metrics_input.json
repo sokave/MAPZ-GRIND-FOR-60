@@ -1,0 +1,441 @@
+{
+  "source_note": "Власні ЛР2 (класи), ЛР4 (UC03), ЛР5 (сповіщення), ЛР6 (послідовності).",
+  "classes": {
+    "Person": {
+      "kind": "abstract",
+      "methods": [
+        "contacts(): String",
+        "updateEmail(mail: String): Void"
+      ]
+    },
+    "Reader": {
+      "parent": "Person",
+      "methods": [
+        "eligible(on: Date): Boolean",
+        "reserve(c: Copy): Reservation",
+        "download(e: Edition): Bytes"
+      ]
+    },
+    "Librarian": {
+      "parent": "Person",
+      "methods": [
+        "issue(r: Reader, c: Copy): Loan",
+        "acceptReturn(l: Loan): Void"
+      ]
+    },
+    "Administrator": {
+      "parent": "Person",
+      "methods": [
+        "updatePerson(p: Person): Void",
+        "setRoles(p: Person, rs: Set<Role>): Void",
+        "block(r: Reader, value: Boolean): Void"
+      ]
+    },
+    "LibraryCard": {
+      "methods": [
+        "isValid(on: Date): Boolean",
+        "block(): Void"
+      ]
+    },
+    "Catalogue": {
+      "methods": [
+        "search(q: String): List<Edition>",
+        "add(e: Edition): Void",
+        "update(e: Edition): Void"
+      ]
+    },
+    "Edition": {
+      "methods": [
+        "describe(): String",
+        "download(): Bytes"
+      ]
+    },
+    "Copy": {
+      "methods": [
+        "isAvailable(): Boolean",
+        "setState(s: CopyState): Void"
+      ]
+    },
+    "Reservation": {
+      "methods": [
+        "confirm(): Boolean",
+        "cancel(): Void",
+        "expire(now: DateTime): Void"
+      ]
+    },
+    "Loan": {
+      "implements": [
+        "Renewable"
+      ],
+      "methods": [
+        "canRenew(on: Date): Boolean",
+        "renew(days: Integer): Boolean",
+        "close(on: Date): Void"
+      ]
+    },
+    "Notification": {
+      "methods": [
+        "send(): Boolean",
+        "scheduleRetry(at: DateTime): Void"
+      ]
+    },
+    "Renewable": {
+      "kind": "interface",
+      "methods": [
+        "canRenew(on: Date): Boolean",
+        "renew(days: Integer): Boolean"
+      ]
+    }
+  },
+  "associations": [
+    [
+      "Reader",
+      "LibraryCard"
+    ],
+    [
+      "Catalogue",
+      "Edition"
+    ],
+    [
+      "Edition",
+      "Copy"
+    ],
+    [
+      "Reader",
+      "Reservation"
+    ],
+    [
+      "Copy",
+      "Reservation"
+    ],
+    [
+      "Reader",
+      "Loan"
+    ],
+    [
+      "Copy",
+      "Loan"
+    ],
+    [
+      "Librarian",
+      "Loan"
+    ],
+    [
+      "Reservation",
+      "Loan"
+    ],
+    [
+      "Reservation",
+      "Notification"
+    ]
+  ],
+  "rfc": {
+    "Notification": {
+      "own_methods": [
+        "send",
+        "scheduleRetry",
+        "prepare",
+        "recordResult",
+        "pause",
+        "resume",
+        "dispatch",
+        "snapshot"
+      ],
+      "remote_methods": [
+        "DeliveryAttempt.create",
+        "MessageGateway.submit"
+      ],
+      "source_messages": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C07",
+        "A02",
+        "A03",
+        "A04",
+        "A06"
+      ]
+    },
+    "Reservation": {
+      "own_methods": [
+        "confirm",
+        "cancel",
+        "expire",
+        "snapshot"
+      ],
+      "remote_methods": [],
+      "source_messages": [
+        "B03",
+        "B04"
+      ]
+    }
+  },
+  "activity": {
+    "nodes": [
+      "Start",
+      "M0",
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05",
+      "A06",
+      "A07",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "M1",
+      "F1",
+      "J1",
+      "End"
+    ],
+    "edges": [
+      [
+        "Start",
+        "M0"
+      ],
+      [
+        "M0",
+        "A01"
+      ],
+      [
+        "A01",
+        "A02"
+      ],
+      [
+        "A02",
+        "A03"
+      ],
+      [
+        "A03",
+        "A04"
+      ],
+      [
+        "A04",
+        "D1"
+      ],
+      [
+        "D1",
+        "A06"
+      ],
+      [
+        "D1",
+        "M1"
+      ],
+      [
+        "M1",
+        "A05"
+      ],
+      [
+        "A05",
+        "End"
+      ],
+      [
+        "A06",
+        "D2"
+      ],
+      [
+        "D2",
+        "A07"
+      ],
+      [
+        "D2",
+        "M1"
+      ],
+      [
+        "A07",
+        "A08"
+      ],
+      [
+        "A08",
+        "D3"
+      ],
+      [
+        "D3",
+        "A09"
+      ],
+      [
+        "D3",
+        "End"
+      ],
+      [
+        "A09",
+        "D4"
+      ],
+      [
+        "D4",
+        "F1"
+      ],
+      [
+        "D4",
+        "A10"
+      ],
+      [
+        "D4",
+        "A12"
+      ],
+      [
+        "D4",
+        "A13"
+      ],
+      [
+        "A10",
+        "A11"
+      ],
+      [
+        "A11",
+        "D5"
+      ],
+      [
+        "D5",
+        "M0"
+      ],
+      [
+        "D5",
+        "End"
+      ],
+      [
+        "A12",
+        "End"
+      ],
+      [
+        "A13",
+        "End"
+      ],
+      [
+        "F1",
+        "A14"
+      ],
+      [
+        "F1",
+        "A16"
+      ],
+      [
+        "A14",
+        "A15"
+      ],
+      [
+        "A15",
+        "J1"
+      ],
+      [
+        "A16",
+        "A17"
+      ],
+      [
+        "A17",
+        "J1"
+      ],
+      [
+        "J1",
+        "A18"
+      ],
+      [
+        "A18",
+        "End"
+      ]
+    ],
+    "forks": [
+      "F1"
+    ],
+    "normalization": "Control-flow only; A/B/C connectors collapsed; E0/E1/E2/E3 merged into End; data pins and object flows excluded."
+  },
+  "state": {
+    "nodes": [
+      "Start",
+      "Queued",
+      "Ready",
+      "PausedQueued",
+      "PausedReady",
+      "WaitingResult",
+      "RetryWait",
+      "Sent",
+      "End"
+    ],
+    "edges": [
+      [
+        "Start",
+        "Queued"
+      ],
+      [
+        "Queued",
+        "Ready"
+      ],
+      [
+        "Ready",
+        "WaitingResult"
+      ],
+      [
+        "Queued",
+        "PausedQueued"
+      ],
+      [
+        "Ready",
+        "PausedReady"
+      ],
+      [
+        "PausedQueued",
+        "Queued"
+      ],
+      [
+        "PausedReady",
+        "Ready"
+      ],
+      [
+        "WaitingResult",
+        "Sent"
+      ],
+      [
+        "WaitingResult",
+        "RetryWait"
+      ],
+      [
+        "WaitingResult",
+        "WaitingResult"
+      ],
+      [
+        "RetryWait",
+        "RetryWait"
+      ],
+      [
+        "RetryWait",
+        "WaitingResult"
+      ],
+      [
+        "Sent",
+        "End"
+      ]
+    ],
+    "edge_labels": [
+      "T01: initial/default Queued",
+      "T02: prepare",
+      "T03: send",
+      "T04: pause from Queued",
+      "T04: pause from Ready",
+      "T05: resume Queued history",
+      "T05: resume Ready history",
+      "T07: current success",
+      "T08: current failure",
+      "T09: stale callback",
+      "T10: reschedule",
+      "T11: retry due",
+      "T12: completion"
+    ],
+    "forks": [],
+    "normalization": "Paused split by remembered substate. Initial/default H entry selects Queued. Internal transitions T09/T10 are self-loops."
+  }
+}

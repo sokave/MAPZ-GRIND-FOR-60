@@ -1,0 +1,482 @@
+{
+  "classes": {
+    "Person": {
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 3,
+      "CBO": 1,
+      "neighbours": [
+        "Administrator"
+      ]
+    },
+    "Reader": {
+      "WMC": 3,
+      "DIT": 1,
+      "NOC": 0,
+      "CBO": 7,
+      "neighbours": [
+        "Administrator",
+        "Copy",
+        "Edition",
+        "Librarian",
+        "LibraryCard",
+        "Loan",
+        "Reservation"
+      ]
+    },
+    "Librarian": {
+      "WMC": 2,
+      "DIT": 1,
+      "NOC": 0,
+      "CBO": 3,
+      "neighbours": [
+        "Copy",
+        "Loan",
+        "Reader"
+      ]
+    },
+    "Administrator": {
+      "WMC": 3,
+      "DIT": 1,
+      "NOC": 0,
+      "CBO": 2,
+      "neighbours": [
+        "Person",
+        "Reader"
+      ]
+    },
+    "LibraryCard": {
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 1,
+      "neighbours": [
+        "Reader"
+      ]
+    },
+    "Catalogue": {
+      "WMC": 3,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 1,
+      "neighbours": [
+        "Edition"
+      ]
+    },
+    "Edition": {
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 3,
+      "neighbours": [
+        "Catalogue",
+        "Copy",
+        "Reader"
+      ]
+    },
+    "Copy": {
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 5,
+      "neighbours": [
+        "Edition",
+        "Librarian",
+        "Loan",
+        "Reader",
+        "Reservation"
+      ]
+    },
+    "Reservation": {
+      "WMC": 3,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 4,
+      "neighbours": [
+        "Copy",
+        "Loan",
+        "Notification",
+        "Reader"
+      ]
+    },
+    "Loan": {
+      "WMC": 3,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 4,
+      "neighbours": [
+        "Copy",
+        "Librarian",
+        "Reader",
+        "Reservation"
+      ]
+    },
+    "Notification": {
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 0,
+      "CBO": 1,
+      "neighbours": [
+        "Reservation"
+      ]
+    },
+    "Renewable": {
+      "WMC": 2,
+      "DIT": 0,
+      "NOC": 1,
+      "CBO": 0,
+      "neighbours": []
+    }
+  },
+  "class_edges": [
+    [
+      "Administrator",
+      "Person"
+    ],
+    [
+      "Administrator",
+      "Reader"
+    ],
+    [
+      "Catalogue",
+      "Edition"
+    ],
+    [
+      "Copy",
+      "Edition"
+    ],
+    [
+      "Copy",
+      "Librarian"
+    ],
+    [
+      "Copy",
+      "Loan"
+    ],
+    [
+      "Copy",
+      "Reader"
+    ],
+    [
+      "Copy",
+      "Reservation"
+    ],
+    [
+      "Edition",
+      "Reader"
+    ],
+    [
+      "Librarian",
+      "Loan"
+    ],
+    [
+      "Librarian",
+      "Reader"
+    ],
+    [
+      "LibraryCard",
+      "Reader"
+    ],
+    [
+      "Loan",
+      "Reader"
+    ],
+    [
+      "Loan",
+      "Reservation"
+    ],
+    [
+      "Notification",
+      "Reservation"
+    ],
+    [
+      "Reader",
+      "Reservation"
+    ]
+  ],
+  "signature_dependencies": {
+    "Copy -- Reader": [
+      "reserve(c: Copy): Reservation"
+    ],
+    "Reader -- Reservation": [
+      "reserve(c: Copy): Reservation"
+    ],
+    "Edition -- Reader": [
+      "download(e: Edition): Bytes"
+    ],
+    "Copy -- Librarian": [
+      "issue(r: Reader, c: Copy): Loan"
+    ],
+    "Librarian -- Loan": [
+      "issue(r: Reader, c: Copy): Loan",
+      "acceptReturn(l: Loan): Void"
+    ],
+    "Librarian -- Reader": [
+      "issue(r: Reader, c: Copy): Loan"
+    ],
+    "Administrator -- Person": [
+      "updatePerson(p: Person): Void",
+      "setRoles(p: Person, rs: Set<Role>): Void"
+    ],
+    "Administrator -- Reader": [
+      "block(r: Reader, value: Boolean): Void"
+    ],
+    "Catalogue -- Edition": [
+      "search(q: String): List<Edition>",
+      "add(e: Edition): Void",
+      "update(e: Edition): Void"
+    ]
+  },
+  "wmc_total": 29,
+  "cbo_total": 32,
+  "rfc": {
+    "Notification": {
+      "M": 8,
+      "R": 2,
+      "RFC": 10,
+      "own_methods": [
+        "dispatch",
+        "pause",
+        "prepare",
+        "recordResult",
+        "resume",
+        "scheduleRetry",
+        "send",
+        "snapshot"
+      ],
+      "remote_methods": [
+        "DeliveryAttempt.create",
+        "MessageGateway.submit"
+      ]
+    },
+    "Reservation": {
+      "M": 4,
+      "R": 0,
+      "RFC": 4,
+      "own_methods": [
+        "cancel",
+        "confirm",
+        "expire",
+        "snapshot"
+      ],
+      "remote_methods": []
+    }
+  },
+  "activity": {
+    "N": 29,
+    "E": 36,
+    "P": 1,
+    "vg_graph": 9,
+    "d": 7,
+    "vg_decisions": 8,
+    "branching": {
+      "D1": 2,
+      "D2": 2,
+      "D3": 2,
+      "D4": 4,
+      "D5": 2,
+      "F1": 2
+    }
+  },
+  "state": {
+    "N": 9,
+    "E": 13,
+    "P": 1,
+    "vg_graph": 6,
+    "d": 5,
+    "vg_decisions": 6,
+    "branching": {
+      "Queued": 2,
+      "Ready": 2,
+      "RetryWait": 2,
+      "WaitingResult": 3
+    }
+  },
+  "stability": {
+    "modules": {
+      "Accounts": {
+        "Ca": 2,
+        "Ce": 2,
+        "I": 0.5,
+        "I_exact": "1/2",
+        "incoming": [
+          "Loans",
+          "PortalFacade"
+        ],
+        "outgoing": [
+          "DataAccess",
+          "DomainModel"
+        ]
+      },
+      "Catalogue": {
+        "Ca": 1,
+        "Ce": 2,
+        "I": 0.666667,
+        "I_exact": "2/3",
+        "incoming": [
+          "PortalFacade"
+        ],
+        "outgoing": [
+          "DataAccess",
+          "DomainModel"
+        ]
+      },
+      "DataAccess": {
+        "Ca": 4,
+        "Ce": 1,
+        "I": 0.2,
+        "I_exact": "1/5",
+        "incoming": [
+          "Accounts",
+          "Catalogue",
+          "Loans",
+          "Notifications"
+        ],
+        "outgoing": [
+          "DomainModel"
+        ]
+      },
+      "DomainModel": {
+        "Ca": 5,
+        "Ce": 0,
+        "I": 0.0,
+        "I_exact": "0",
+        "incoming": [
+          "Accounts",
+          "Catalogue",
+          "DataAccess",
+          "Loans",
+          "Notifications"
+        ],
+        "outgoing": []
+      },
+      "Loans": {
+        "Ca": 1,
+        "Ce": 4,
+        "I": 0.8,
+        "I_exact": "4/5",
+        "incoming": [
+          "PortalFacade"
+        ],
+        "outgoing": [
+          "Accounts",
+          "DataAccess",
+          "DomainModel",
+          "Notifications"
+        ]
+      },
+      "Notifications": {
+        "Ca": 1,
+        "Ce": 2,
+        "I": 0.666667,
+        "I_exact": "2/3",
+        "incoming": [
+          "Loans"
+        ],
+        "outgoing": [
+          "DataAccess",
+          "DomainModel"
+        ]
+      },
+      "PortalFacade": {
+        "Ca": 0,
+        "Ce": 3,
+        "I": 1.0,
+        "I_exact": "1",
+        "incoming": [],
+        "outgoing": [
+          "Accounts",
+          "Catalogue",
+          "Loans"
+        ]
+      }
+    },
+    "ADP": true,
+    "topological_order": [
+      "PortalFacade",
+      "Catalogue",
+      "Loans",
+      "Accounts",
+      "Notifications",
+      "DataAccess",
+      "DomainModel"
+    ],
+    "SDP_violations": [],
+    "edges": [
+      [
+        "PortalFacade",
+        "Catalogue"
+      ],
+      [
+        "PortalFacade",
+        "Accounts"
+      ],
+      [
+        "PortalFacade",
+        "Loans"
+      ],
+      [
+        "Catalogue",
+        "DataAccess"
+      ],
+      [
+        "Accounts",
+        "DataAccess"
+      ],
+      [
+        "Loans",
+        "Accounts"
+      ],
+      [
+        "Loans",
+        "Notifications"
+      ],
+      [
+        "Loans",
+        "DataAccess"
+      ],
+      [
+        "Notifications",
+        "DataAccess"
+      ],
+      [
+        "Catalogue",
+        "DomainModel"
+      ],
+      [
+        "Accounts",
+        "DomainModel"
+      ],
+      [
+        "Loans",
+        "DomainModel"
+      ],
+      [
+        "Notifications",
+        "DomainModel"
+      ],
+      [
+        "DataAccess",
+        "DomainModel"
+      ]
+    ]
+  },
+  "refinement": {
+    "Notification_WMC": [
+      2,
+      8
+    ],
+    "Reservation_WMC": [
+      3,
+      4
+    ],
+    "total_WMC": [
+      29,
+      36
+    ]
+  },
+  "plantuml": {
+    "rendered_diagrams": 3,
+    "errors": 0
+  }
+}
