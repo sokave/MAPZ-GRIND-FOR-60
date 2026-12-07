@@ -1,0 +1,695 @@
+{
+  "test_cases": 30,
+  "state_cases": 18,
+  "bpmn_cases": 12,
+  "passed_model_replays": 30,
+  "transitions": 12,
+  "basis_sequences": 6,
+  "basis_rank": 6,
+  "basis_required": 6,
+  "negative_cells_tested": 6,
+  "state_event_cells": 36,
+  "hidden_cells": 28,
+  "pools": 4,
+  "lanes": 2,
+  "tasks": 18,
+  "task_types": {
+    "serviceTask": 11,
+    "sendTask": 4,
+    "userTask": 2,
+    "receiveTask": 1
+  },
+  "xor_gateways": 10,
+  "xor_outgoing_covered": 20,
+  "xor_outgoing_total": 20,
+  "message_flows": 10,
+  "timer_definitions": 2,
+  "diagram_shapes": 47,
+  "diagram_edges": 55,
+  "results": [
+    {
+      "id": "TC-01",
+      "kind": "state",
+      "ok": true,
+      "transitions": [
+        "T01",
+        "T06",
+        "T02",
+        "T03",
+        "T07",
+        "T12"
+      ],
+      "final": {
+        "phase": "Sent",
+        "attempts": 1,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": false,
+        "finished": true,
+        "payload": true
+      },
+      "accepted": true
+    },
+    {
+      "id": "TC-02",
+      "kind": "state",
+      "ok": true,
+      "transitions": [
+        "T01",
+        "T06",
+        "T02",
+        "T03",
+        "T08",
+        "T11",
+        "T07",
+        "T12"
+      ],
+      "final": {
+        "phase": "Sent",
+        "attempts": 2,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": false,
+        "finished": true,
+        "payload": true
+      },
+      "accepted": true
+    },
+    {
+      "id": "TC-03",
+      "kind": "state",
+      "ok": true,
+      "transitions": [
+        "T01",
+        "T06",
+        "T04",
+        "T05",
+        "T02",
+        "T03",
+        "T07",
+        "T12"
+      ],
+      "final": {
+        "phase": "Sent",
+        "attempts": 1,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": false,
+        "finished": true,
+        "payload": true
+      },
+      "accepted": true
+    },
+    {
+      "id": "TC-04",
+      "kind": "state",
+      "ok": true,
+      "transitions": [
+        "T01",
+        "T06",
+        "T02",
+        "T04",
+        "T05",
+        "T03",
+        "T07",
+        "T12"
+      ],
+      "final": {
+        "phase": "Sent",
+        "attempts": 1,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": false,
+        "finished": true,
+        "payload": true
+      },
+      "accepted": true
+    },
+    {
+      "id": "TC-05",
+      "kind": "state",
+      "ok": true,
+      "transitions": [
+        "T01",
+        "T06",
+        "T02",
+        "T03",
+        "T08",
+        "T11",
+        "T09",
+        "T07",
+        "T12"
+      ],
+      "final": {
+        "phase": "Sent",
+        "attempts": 2,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": false,
+        "finished": true,
+        "payload": true
+      },
+      "accepted": true
+    },
+    {
+      "id": "TC-06",
+      "kind": "state",
+      "ok": true,
+      "transitions": [
+        "T01",
+        "T06",
+        "T02",
+        "T03",
+        "T08",
+        "T10",
+        "T11",
+        "T07",
+        "T12"
+      ],
+      "final": {
+        "phase": "Sent",
+        "attempts": 2,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": false,
+        "finished": true,
+        "payload": true
+      },
+      "accepted": true
+    },
+    {
+      "id": "TC-07",
+      "kind": "state",
+      "ok": true,
+      "transitions": [],
+      "final": {
+        "phase": "RetryWait",
+        "attempts": 1,
+        "retryAt": 105,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": false,
+        "finished": false,
+        "payload": true
+      },
+      "accepted": false
+    },
+    {
+      "id": "TC-08",
+      "kind": "state",
+      "ok": true,
+      "transitions": [
+        "T11"
+      ],
+      "final": {
+        "phase": "WaitingResult",
+        "attempts": 2,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": true,
+        "finished": false,
+        "payload": true
+      },
+      "accepted": true
+    },
+    {
+      "id": "TC-09",
+      "kind": "state",
+      "ok": true,
+      "transitions": [
+        "T11"
+      ],
+      "final": {
+        "phase": "WaitingResult",
+        "attempts": 2,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": true,
+        "finished": false,
+        "payload": true
+      },
+      "accepted": true
+    },
+    {
+      "id": "TC-10",
+      "kind": "state",
+      "ok": true,
+      "transitions": [],
+      "final": {
+        "phase": "WaitingResult",
+        "attempts": 1,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": true,
+        "finished": false,
+        "payload": true
+      },
+      "accepted": false
+    },
+    {
+      "id": "TC-11",
+      "kind": "state",
+      "ok": true,
+      "transitions": [],
+      "final": {
+        "phase": "WaitingResult",
+        "attempts": 1,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": true,
+        "finished": false,
+        "payload": true
+      },
+      "accepted": false
+    },
+    {
+      "id": "TC-12",
+      "kind": "state",
+      "ok": true,
+      "transitions": [],
+      "final": {
+        "phase": "Paused",
+        "attempts": 0,
+        "retryAt": null,
+        "resumeTo": "Ready",
+        "prepared": true,
+        "awaiting": false,
+        "finished": false,
+        "payload": true
+      },
+      "accepted": false
+    },
+    {
+      "id": "TC-13",
+      "kind": "state",
+      "ok": true,
+      "transitions": [],
+      "final": {
+        "phase": "Ready",
+        "attempts": 0,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": false,
+        "finished": false,
+        "payload": true
+      },
+      "accepted": false
+    },
+    {
+      "id": "TC-14",
+      "kind": "state",
+      "ok": true,
+      "transitions": [],
+      "final": {
+        "phase": "Sent",
+        "attempts": 1,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": false,
+        "finished": true,
+        "payload": true
+      },
+      "accepted": false
+    },
+    {
+      "id": "TC-15",
+      "kind": "state",
+      "ok": true,
+      "transitions": [],
+      "final": {
+        "phase": "Queued",
+        "attempts": 0,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": false,
+        "awaiting": false,
+        "finished": false,
+        "payload": false
+      },
+      "accepted": false
+    },
+    {
+      "id": "TC-16",
+      "kind": "state",
+      "ok": true,
+      "transitions": [],
+      "final": {
+        "phase": "Ready",
+        "attempts": 0,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": false,
+        "finished": false,
+        "payload": true
+      },
+      "accepted": false
+    },
+    {
+      "id": "TC-17",
+      "kind": "state",
+      "ok": true,
+      "transitions": [],
+      "final": {
+        "phase": "RetryWait",
+        "attempts": 1,
+        "retryAt": 105,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": false,
+        "finished": false,
+        "payload": true
+      },
+      "accepted": false
+    },
+    {
+      "id": "TC-18",
+      "kind": "state",
+      "ok": true,
+      "transitions": [
+        "T01",
+        "T06",
+        "T02",
+        "T03",
+        "T08",
+        "T11",
+        "T08",
+        "T11",
+        "T08",
+        "T11",
+        "T07",
+        "T12"
+      ],
+      "final": {
+        "phase": "Sent",
+        "attempts": 4,
+        "retryAt": null,
+        "resumeTo": null,
+        "prepared": true,
+        "awaiting": false,
+        "finished": true,
+        "payload": true
+      },
+      "accepted": true
+    },
+    {
+      "id": "SC-01",
+      "kind": "bpmn",
+      "ok": true,
+      "outcome": {
+        "booking": "SAVED",
+        "worker": "SENT",
+        "reserved": true,
+        "mainAttempts": 1,
+        "workerTries": 1
+      },
+      "gateway_flows": [
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_yes",
+        "f_commit_saved",
+        "w_ready_yes",
+        "w_result_yes"
+      ],
+      "timer_paths": []
+    },
+    {
+      "id": "SC-02",
+      "kind": "bpmn",
+      "ok": true,
+      "outcome": {
+        "booking": "REFUSED",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "gateway_flows": [
+        "f_entry",
+        "f_eligible_no"
+      ],
+      "timer_paths": []
+    },
+    {
+      "id": "SC-03",
+      "kind": "bpmn",
+      "ok": true,
+      "outcome": {
+        "booking": "REFUSED",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "gateway_flows": [
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_no"
+      ],
+      "timer_paths": []
+    },
+    {
+      "id": "SC-04",
+      "kind": "bpmn",
+      "ok": true,
+      "outcome": {
+        "booking": "CANCELLED",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "gateway_flows": [
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_no"
+      ],
+      "timer_paths": []
+    },
+    {
+      "id": "SC-05",
+      "kind": "bpmn",
+      "ok": true,
+      "outcome": {
+        "booking": "SAVED",
+        "worker": "SENT",
+        "reserved": true,
+        "mainAttempts": 2,
+        "workerTries": 2
+      },
+      "gateway_flows": [
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_yes",
+        "f_commit_conflict",
+        "f_retry_yes",
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_yes",
+        "f_commit_saved",
+        "w_ready_yes",
+        "w_result_no",
+        "w_failure_merge",
+        "w_budget_yes",
+        "w_result_yes"
+      ],
+      "timer_paths": [
+        "retry_timer"
+      ]
+    },
+    {
+      "id": "SC-06",
+      "kind": "bpmn",
+      "ok": true,
+      "outcome": {
+        "booking": "CANCELLED",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "gateway_flows": [
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_yes",
+        "f_commit_conflict",
+        "f_retry_no"
+      ],
+      "timer_paths": []
+    },
+    {
+      "id": "SC-07",
+      "kind": "bpmn",
+      "ok": true,
+      "outcome": {
+        "booking": "DENIED",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "gateway_flows": [
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_yes",
+        "f_commit_denied"
+      ],
+      "timer_paths": []
+    },
+    {
+      "id": "SC-08",
+      "kind": "bpmn",
+      "ok": true,
+      "outcome": {
+        "booking": "ERROR",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "gateway_flows": [
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_yes",
+        "f_commit_error"
+      ],
+      "timer_paths": []
+    },
+    {
+      "id": "SC-09",
+      "kind": "bpmn",
+      "ok": true,
+      "outcome": {
+        "booking": "CANCELLED",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 3,
+        "workerTries": 0
+      },
+      "gateway_flows": [
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_yes",
+        "f_commit_conflict",
+        "f_retry_yes",
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_yes",
+        "f_commit_conflict",
+        "f_retry_yes",
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_yes",
+        "f_commit_conflict",
+        "f_retry_no"
+      ],
+      "timer_paths": []
+    },
+    {
+      "id": "SC-10",
+      "kind": "bpmn",
+      "ok": true,
+      "outcome": {
+        "booking": "SAVED",
+        "worker": "SENT",
+        "reserved": true,
+        "mainAttempts": 1,
+        "workerTries": 2
+      },
+      "gateway_flows": [
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_yes",
+        "f_commit_saved",
+        "w_ready_yes",
+        "w_failure_merge",
+        "w_budget_yes",
+        "w_result_yes"
+      ],
+      "timer_paths": [
+        "w_timeout",
+        "retry_timer"
+      ]
+    },
+    {
+      "id": "SC-11",
+      "kind": "bpmn",
+      "ok": true,
+      "outcome": {
+        "booking": "SAVED",
+        "worker": "DEFERRED",
+        "reserved": true,
+        "mainAttempts": 1,
+        "workerTries": 3
+      },
+      "gateway_flows": [
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_yes",
+        "f_commit_saved",
+        "w_ready_yes",
+        "w_result_no",
+        "w_failure_merge",
+        "w_budget_yes",
+        "w_result_no",
+        "w_failure_merge",
+        "w_budget_yes",
+        "w_result_no",
+        "w_failure_merge",
+        "w_budget_no"
+      ],
+      "timer_paths": [
+        "retry_timer",
+        "retry_timer"
+      ]
+    },
+    {
+      "id": "SC-12",
+      "kind": "bpmn",
+      "ok": true,
+      "outcome": {
+        "booking": "SAVED",
+        "worker": "NOT_READY",
+        "reserved": true,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "gateway_flows": [
+        "f_entry",
+        "f_eligible_yes",
+        "f_available_yes",
+        "f_confirm_yes",
+        "f_commit_saved",
+        "w_ready_no"
+      ],
+      "timer_paths": []
+    }
+  ],
+  "scope": "Reference-model replay and document checks; not production application execution.",
+  "official_bpmn_xsd": "PASS",
+  "plantuml": "PASS"
+}

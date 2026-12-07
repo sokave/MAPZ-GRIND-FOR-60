@@ -1,0 +1,43 @@
+@startuml
+title Сповіщення бібліотеки — нумеровані переходи T01–T12
+skinparam defaultFontName DejaVu Sans
+hide empty description
+state "Підготовка" as Preparation {
+  [*] --> H
+  state H <<history>>
+  state "У черзі" as Queued
+  state "Готове до спроби" as Ready
+  H --> Queued : T06 [історії немає]
+  Queued : entry / prepared = false
+  Ready : entry / prepared = true
+  Queued --> Ready : T02 prepare() [validPayload] / true
+}
+state "Призупинене" as Paused
+state "Очікує відповіді" as WaitingResult
+state "Очікує повтору" as RetryWait
+state "Прийнято сервісом" as Sent
+[*] --> Preparation : T01 register() / attempts = 0
+Preparation --> Paused : T04 pause() / зберегти підстан
+Paused --> H : T05 resume()
+Ready --> WaitingResult : T03 send() / true
+WaitingResult : entry / state = PENDING; attempts++
+WaitingResult : entry / retryAt = null; awaiting = true; dispatch(id, attempts)
+WaitingResult : exit / awaiting = false
+WaitingResult : T09 recordResult(a, ok) [a != attempts] / ignore
+WaitingResult --> Sent : T07 recordResult(a, ok) [a = attempts and ok]
+WaitingResult --> RetryWait : T08 recordResult(a, ok) [a = attempts and not ok]\n/ retryAt = now + 5 хв
+RetryWait : entry / state = RETRY
+RetryWait : T10 scheduleRetry(at) [at > now] / retryAt = at
+RetryWait --> WaitingResult : T11 send() [now >= retryAt] / true
+Sent : entry / state = SENT
+Sent --> [*] : T12 завершення; запис зберігається
+note bottom of Preparation
+  Перший вхід уточнено через H без історії: T01, потім T06.
+  Це зберігає початковий Queued і робить T06 явним для тестування.
+  Після pause/resume H відновлює Queued або Ready без T06.
+end note
+note bottom of RetryWait
+  Час у тестах вимірюється цілими хвилинами.
+  Події без переходу відхиляються без зміни даних.
+end note
+@enduml
