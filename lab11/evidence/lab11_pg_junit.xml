@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="ua.ztu.mapz.library.JdbcIntegrationTest" time="3.915" tests="14" errors="0" failures="0" skipped="0">
+    <testcase name="editors" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.825" />
+    <testcase name="concurrent" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.182" />
+    <testcase name="analyticsWholePeriod" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.514" />
+    <testcase name="cancellation" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.403" />
+    <testcase name="persistedTimeout" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.324" />
+    <testcase name="releaseExpired" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.272" />
+    <testcase name="rollback" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.087" />
+    <testcase name="quota" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.104" />
+    <testcase name="atomicPair" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.079" />
+    <testcase name="calendarWindow" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.252" />
+    <testcase name="fullLoanFlow" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.171" />
+    <testcase name="persistentHistory" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.085" />
+    <testcase name="persistentWorker" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.096" />
+    <testcase name="seedAndAnalytics" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.479" />
+  </testsuite>
+</testsuites>

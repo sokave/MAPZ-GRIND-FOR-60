@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": [
+    "health",
+    "seeded catalogue, copies and readers",
+    "create reader, edition and copies",
+    "atomic reservation + notification",
+    "worker and current callback persisted",
+    "issue owned reservation, renew once and return",
+    "cancel without deleting reservation history",
+    "reader eligibility, blocking and role update",
+    "edit edition and authorized electronic download",
+    "rejected demo-role operation and invalid roles",
+    "live statistics, audit and 1:1 persisted pair"
+  ],
+  "created": {
+    "reader": "15c69086-62df-40b3-8c15-e9c686b92014",
+    "edition": "73c11265-2280-4ef3-8b45-b047fe9876a1",
+    "loan": "5b9130be-4c24-4f54-be0c-93e280913f14",
+    "notification": "6064a873-5a50-4d6a-8e50-73c425631494"
+  },
+  "database": "H2 file / demo profile, Java 21",
+  "restart_persistence": "PASS"
+}

@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+title Університетська бібліотека — C4: контейнери
+Person(visitor, "Відвідувач", "Переглядає каталог")
+Person(reader, "Читач", "Керує своїми операціями")
+Person(staff, "Бібліотекар / адміністратор", "Обслуговування фонду й облікових записів")
+System_Boundary(library, "Система університетської бібліотеки") {
+  Container(web, "Вебпортал", "HTML, CSS, JavaScript; Nginx", "Єдиний інтерфейс із доступом за ролями")
+  Container(api, "Library API", "Java 21, Spring Boot", "Модульний моноліт; права, каталог, книговидача; атомарне збереження резерву і сповіщення")
+  Container(worker, "Воркер сповіщень", "Java 21, Spring Scheduler", "Фоновий процес того самого артефакту; підготовка, повтори, тайм-аут, перевірка номера спроби")
+  ContainerDb(db, "База бібліотеки", "PostgreSQL", "Каталог, читачі, резерви, позички; збережені Notification як вихідна черга")
+}
+System_Ext(gateway, "Сервіс сповіщень", "MessageGateway; приймання підтверджень")
+Rel(visitor, web, "Користується каталогом", "HTTPS")
+Rel(reader, web, "Керує власними операціями", "HTTPS")
+Rel(staff, web, "Працює відповідно до ролі", "HTTPS")
+Rel(web, api, "Викликає операції бібліотеки", "HTTPS / REST / JSON")
+Rel(api, db, "Читає дані; зберігає резерв і повідомлення в одній транзакції", "PostgreSQL / TLS")
+Rel(worker, db, "Забирає належні до обробки повідомлення; зберігає результат спроби", "PostgreSQL / TLS")
+Rel(worker, gateway, "Передає id, номер спроби та вміст; отримує результат", "HTTPS / JSON / callback")
+SHOW_LEGEND()
+@enduml

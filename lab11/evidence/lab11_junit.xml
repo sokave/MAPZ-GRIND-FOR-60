@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testsuite name="ua.ztu.mapz.library.BpmnScenarioTest" time="0.364" tests="12" errors="0" failures="0" skipped="0">
+    <testcase name="sc01" classname="ua.ztu.mapz.library.BpmnScenarioTest" time="0.331" />
+    <testcase name="sc02" classname="ua.ztu.mapz.library.BpmnScenarioTest" time="0.005" />
+    <testcase name="sc03" classname="ua.ztu.mapz.library.BpmnScenarioTest" time="0.004" />
+    <testcase name="sc04" classname="ua.ztu.mapz.library.BpmnScenarioTest" time="0.003" />
+    <testcase name="sc05" classname="ua.ztu.mapz.library.BpmnScenarioTest" time="0.002" />
+    <testcase name="sc06" classname="ua.ztu.mapz.library.BpmnScenarioTest" time="0.002" />
+    <testcase name="sc07" classname="ua.ztu.mapz.library.BpmnScenarioTest" time="0.002" />
+    <testcase name="sc08" classname="ua.ztu.mapz.library.BpmnScenarioTest" time="0.001" />
+    <testcase name="sc09" classname="ua.ztu.mapz.library.BpmnScenarioTest" time="0.002" />
+    <testcase name="sc10" classname="ua.ztu.mapz.library.BpmnScenarioTest" time="0.002" />
+    <testcase name="sc11" classname="ua.ztu.mapz.library.BpmnScenarioTest" time="0.002" />
+    <testcase name="sc12" classname="ua.ztu.mapz.library.BpmnScenarioTest" time="0.001" />
+  </testsuite>
+  <testsuite name="ua.ztu.mapz.library.DomainInvariantsTest" time="0.025" tests="16" errors="0" failures="0" skipped="0">
+    <testcase name="reservationQuota" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.002" />
+    <testcase name="historyDomain" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.001" />
+    <testcase name="expiryBoundary" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.001" />
+    <testcase name="dueDomain" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.001" />
+    <testcase name="firstCallbackOnly" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.001" />
+    <testcase name="eligibility" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.002" />
+    <testcase name="administrator" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.001" />
+    <testcase name="reservedOwner" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.001" />
+    <testcase name="uniqueCopy" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.001" />
+    <testcase name="durablePair" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.001" />
+    <testcase name="renewal" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.0" />
+    <testcase name="download" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.001" />
+    <testcase name="catalogue" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.002" />
+    <testcase name="cardOwnership" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.001" />
+    <testcase name="loanQuota" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.001" />
+    <testcase name="nextWorkerInvocation" classname="ua.ztu.mapz.library.DomainInvariantsTest" time="0.001" />
+  </testsuite>
+  <testsuite name="ua.ztu.mapz.library.HttpApiTest" time="3.064" tests="5" errors="0" failures="0" skipped="0">
+    <testcase name="loanLifecycle" classname="ua.ztu.mapz.library.HttpApiTest" time="0.294" />
+    <testcase name="noticeCommands" classname="ua.ztu.mapz.library.HttpApiTest" time="0.16" />
+    <testcase name="readerScope" classname="ua.ztu.mapz.library.HttpApiTest" time="0.047" />
+    <testcase name="analyticsPeriod" classname="ua.ztu.mapz.library.HttpApiTest" time="0.055" />
+    <testcase name="visitor" classname="ua.ztu.mapz.library.HttpApiTest" time="0.035" />
+  </testsuite>
+  <testsuite name="ua.ztu.mapz.library.JdbcIntegrationTest" time="1.473" tests="14" errors="0" failures="0" skipped="0">
+    <testcase name="editors" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.949" />
+    <testcase name="concurrent" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.033" />
+    <testcase name="analyticsWholePeriod" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.105" />
+    <testcase name="cancellation" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.054" />
+    <testcase name="persistedTimeout" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.02" />
+    <testcase name="releaseExpired" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.049" />
+    <testcase name="rollback" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.012" />
+    <testcase name="quota" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.015" />
+    <testcase name="atomicPair" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.01" />
+    <testcase name="calendarWindow" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.041" />
+    <testcase name="fullLoanFlow" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.036" />
+    <testcase name="persistentHistory" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.011" />
+    <testcase name="persistentWorker" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.019" />
+    <testcase name="seedAndAnalytics" classname="ua.ztu.mapz.library.JdbcIntegrationTest" time="0.067" />
+  </testsuite>
+  <testsuite name="ua.ztu.mapz.library.NotificationModelTest" time="0.082" tests="47" errors="0" failures="0" skipped="0">
+    <testcase name="hiddenCount" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc01" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.002" />
+    <testcase name="tc02" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.002" />
+    <testcase name="tc03" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.002" />
+    <testcase name="tc04" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.002" />
+    <testcase name="tc05" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.005" />
+    <testcase name="tc06" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc07" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc08" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc09" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc10" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc11" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc12" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc13" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc14" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc15" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc16" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc17" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="tc18" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[1]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.005" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[2]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[3]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[4]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[5]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[6]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[7]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[8]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[9]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[10]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[11]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[12]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[13]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[14]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[15]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[16]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[17]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[18]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[19]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[20]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[21]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[22]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[23]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[24]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.002" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[25]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.001" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[26]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[27]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+    <testcase name="everyHiddenPathPreservesState(NotificationPhase, NotificationEvent)[28]" classname="ua.ztu.mapz.library.NotificationModelTest" time="0.0" />
+  </testsuite>
+</testsuites>

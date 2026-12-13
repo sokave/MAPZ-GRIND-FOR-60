@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "checks": [
+    "health",
+    "seeded catalogue, copies and readers",
+    "create reader, edition and copies",
+    "atomic reservation + notification",
+    "worker and current callback persisted",
+    "issue owned reservation, renew once and return",
+    "cancel without deleting reservation history",
+    "reader eligibility, blocking and role update",
+    "edit edition and authorized electronic download",
+    "rejected demo-role operation and invalid roles",
+    "live statistics, audit and 1:1 persisted pair"
+  ],
+  "created": {
+    "reader": "7b98bddd-cabd-4027-9455-1cd10a2430c0",
+    "edition": "a819a564-9706-423b-bbbc-8a6b0c1ffa40",
+    "loan": "bf3344bb-7d43-4af6-b4d5-414d296b7214",
+    "notification": "acadc919-9033-4cdb-94f8-0ce0fbd5722e"
+  },
+  "database": "PostgreSQL in deployment / native validation",
+  "restart_persistence": "PASS"
+}

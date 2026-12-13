@@ -1,0 +1,140 @@
+@startuml
+title Класи бібліотеки — модель №2 з уточненнями №5–11
+skinparam classAttributeIconSize 0
+abstract class Person {
+  #id: UUID
+  #fullName: String
+  #email: String
+  #roles: Set<Role>
+  --
+  +contacts(): String
+  +updateEmail(mail: String): void
+}
+class Reader {
+  -joinedOn: Date
+  -blocked: Boolean
+  -reservationLimit: Integer = 3
+  -loanLimit: Integer = 5
+  --
+  +eligible(on: Date): Boolean
+  +reserve(c: Copy): Reservation
+  +download(e: Edition): Bytes
+}
+class Librarian {
+  -staffCode: String
+  -desk: String
+  -active: Boolean
+  --
+  +issue(r: Reader, c: Copy): Loan
+  +acceptReturn(l: Loan): void
+}
+class Administrator {
+  -login: String
+  -accessLevel: Integer
+  -active: Boolean
+  --
+  +updatePerson(p: Person): void
+  +setRoles(p: Person, rs: Set<Role>): void
+  +block(r: Reader, value: Boolean): void
+}
+class LibraryCard {
+  -number: String
+  -validUntil: Date
+  -status: CardStatus
+  --
+  +isValid(on: Date): Boolean
+  +block(): void
+}
+class Catalogue {
+  -id: UUID
+  -title: String
+  -updatedAt: DateTime
+  --
+  +search(q: String): List<Edition>
+  +add(e: Edition): void
+  +update(e: Edition): void
+}
+class Edition {
+  -id: UUID
+  -title: String
+  -author: String
+  -keywords: Set<String>
+  -fileUrl: URI [0..1]
+  -downloadAllowed: Boolean
+  --
+  +describe(): String
+  +download(): Bytes
+}
+class Copy {
+  -inventoryNo: String
+  -state: CopyState
+  -location: String
+  -circulating: Boolean
+  --
+  +isAvailable(): Boolean
+  +setState(s: CopyState): void
+}
+class Reservation {
+  -id: UUID
+  -createdAt: DateTime
+  -expiresAt: DateTime
+  -state: ReservationState
+  --
+  +confirm(): Boolean
+  +cancel(): void
+  +expire(now: DateTime): void
+  ~fulfill(loan: Loan): void
+}
+class Loan {
+  -id: UUID
+  -issuedOn: Date
+  -dueOn: Date
+  -returnedOn: Date [0..1]
+  -renewals: Integer = 0
+  --
+  +canRenew(on: Date): Boolean
+  +renew(days: Integer): Boolean
+  +close(on: Date): void
+}
+class Notification {
+  -id: UUID
+  -recipient: String
+  -text: String
+  /state: MessageState
+  -phase: NotificationPhase
+  -resumeTo: NotificationPhase [0..1]
+  -prepared: Boolean
+  -awaiting: Boolean
+  -finished: Boolean
+  -clock: Clock
+  -attempts: long = 0
+  -retryAt: DateTime [0..1]
+  --
+  +prepare(): Boolean
+  +pause(): void
+  +resume(): void
+  +recordResult(attempt: long, ok: Boolean): void
+  +snapshot(): Snapshot
+  +send(): Boolean
+  +scheduleRetry(at: DateTime): void
+}
+interface Renewable {
+  --
+  +canRenew(on: Date): Boolean
+  +renew(days: Integer): Boolean
+}
+Person <|-- Reader
+Person <|-- Librarian
+Person <|-- Administrator
+Renewable <|.. Loan
+Reader "1" *-- "0..1" LibraryCard
+Catalogue "0..1" o-- "0..*" Edition
+Edition "1" -- "0..*" Copy
+Reader "1" -- "0..*" Reservation
+Copy "1" -- "0..*" Reservation
+Reservation "1" -- "1" Notification
+Reader "1" -- "0..*" Loan
+Copy "1" -- "0..*" Loan
+Librarian "1" -- "0..*" Loan
+Reservation "0..1" -- "0..1" Loan
+@enduml

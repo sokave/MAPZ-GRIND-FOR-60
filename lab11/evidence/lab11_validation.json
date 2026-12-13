@@ -1,0 +1,47 @@
+{
+  "junit": {
+    "BpmnScenarioTest": 12,
+    "DomainInvariantsTest": 16,
+    "HttpApiTest": 5,
+    "JdbcIntegrationTest": 14,
+    "NotificationModelTest": 47
+  },
+  "passed": 94,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "postgresql_repeated": {
+    "JdbcIntegrationTest": 14
+  },
+  "coverage": {
+    "INSTRUCTION": {
+      "covered": 6610,
+      "total": 7420
+    },
+    "BRANCH": {
+      "covered": 426,
+      "total": 567
+    },
+    "LINE": {
+      "covered": 502,
+      "total": 546
+    },
+    "COMPLEXITY": {
+      "covered": 409,
+      "total": 586
+    },
+    "METHOD": {
+      "covered": 250,
+      "total": 298
+    },
+    "CLASS": {
+      "covered": 40,
+      "total": 40
+    }
+  },
+  "plantuml_rendered": 7,
+  "lab10_inputs_unchanged": true,
+  "ci_coverage_output": "Line coverage 91.94%",
+  "compose": "YAML parsed only",
+  "gitlab_pipeline": "NOT_RUN"
+}

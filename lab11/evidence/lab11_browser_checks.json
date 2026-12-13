@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "pages": [
+    "dashboard",
+    "catalogue",
+    "reservations",
+    "loans",
+    "readers",
+    "fund",
+    "notifications",
+    "analytics",
+    "audit",
+    "help"
+  ],
+  "checks": [
+    "10 pages loaded",
+    "catalogue search",
+    "empty state and reset",
+    "book detail dialog",
+    "reader form persists",
+    "CSV download",
+    "reader personal dashboard and reservation",
+    "visitor role controls",
+    "390px layout",
+    "no unhandled JavaScript errors"
+  ],
+  "unhandled_errors": []
+}

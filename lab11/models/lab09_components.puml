@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+title Library API — C4: компоненти та статичні залежності
+Container_Boundary(api, "Library API — модулі library-api.jar") {
+  Component(PortalFacade, "Вхідні контролери", "Java / REST", "Маршрутизація запитів і відображення DTO")
+  Component(Catalogue, "Каталог", "Java-пакет", "Пошук, бібліографічні дані, дозволені файли")
+  Component(Accounts, "Облікові записи", "Java-пакет", "Ролі, квитки, право читача")
+  Component(Loans, "Книговидача", "Java-пакет", "Бронювання, видача, повернення, продовження")
+  Component(Notifications, "Сповіщення", "Java-пакет", "Реєстрація повідомлення і протокол його обробки; код повторно використовує воркер")
+  Component(DataAccess, "Доступ до даних", "Java / JDBC", "Транзакції та збереження предметних об'єктів")
+  Component(DomainModel, "Предметна модель", "Java-пакет", "Класи й інтерфейс ЛР2; інваріанти та контракти ЛР5–8")
+}
+ContainerDb(db, "База бібліотеки", "PostgreSQL", "Постійні дані")
+Rel(PortalFacade, Catalogue, "Викликає пошук та операції каталогу")
+Rel(PortalFacade, Accounts, "Перевіряє сеанс і права")
+Rel(PortalFacade, Loans, "Передає команди обслуговування")
+Rel(Catalogue, DataAccess, "Читає й оновлює каталог")
+Rel(Accounts, DataAccess, "Читає й змінює облікові записи")
+Rel(Loans, Accounts, "Перевіряє право читача")
+Rel(Loans, Notifications, "Реєструє підтвердження в тій самій транзакції")
+Rel(Loans, DataAccess, "Фіксує резерви, видачі та повернення")
+Rel(Notifications, DataAccess, "Зберігає чергу й стан спроб")
+Rel(Catalogue, DomainModel, "Використовує типи каталогу")
+Rel(Accounts, DomainModel, "Використовує типи осіб і квитка")
+Rel(Loans, DomainModel, "Використовує типи бронювань і позичок")
+Rel(Notifications, DomainModel, "Використовує Notification та його стани")
+Rel(DataAccess, DomainModel, "Відображає предметні об'єкти в записи")
+Rel(DataAccess, db, "Виконує транзакції", "SQL / TLS")
+SHOW_LEGEND()
+@enduml

@@ -1,0 +1,1093 @@
+{
+  "clock_unit": "minute",
+  "retry_delay": 5,
+  "basis_required": 6,
+  "flat_edges": [
+    [
+      "Start",
+      "Queued"
+    ],
+    [
+      "Queued",
+      "Ready"
+    ],
+    [
+      "Ready",
+      "WaitingResult"
+    ],
+    [
+      "Queued",
+      "PausedQueued"
+    ],
+    [
+      "Ready",
+      "PausedReady"
+    ],
+    [
+      "PausedQueued",
+      "Queued"
+    ],
+    [
+      "PausedReady",
+      "Ready"
+    ],
+    [
+      "WaitingResult",
+      "Sent"
+    ],
+    [
+      "WaitingResult",
+      "RetryWait"
+    ],
+    [
+      "WaitingResult",
+      "WaitingResult"
+    ],
+    [
+      "RetryWait",
+      "RetryWait"
+    ],
+    [
+      "RetryWait",
+      "WaitingResult"
+    ],
+    [
+      "Sent",
+      "End"
+    ]
+  ],
+  "state_cases": [
+    {
+      "id": "TC-01",
+      "name": "Успіх першої спроби",
+      "kind": "Базовий шлях",
+      "precondition": "Повідомлення ще не зареєстровано.",
+      "setup": [],
+      "actions": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": true,
+          "now": 101
+        }
+      ],
+      "expected": {
+        "phase": "Sent",
+        "attempts": 1,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": true,
+        "accepted": true
+      },
+      "transitions": [
+        "T01",
+        "T06",
+        "T02",
+        "T03",
+        "T07",
+        "T12"
+      ],
+      "basis": true,
+      "target": null
+    },
+    {
+      "id": "TC-02",
+      "name": "Повтор після відмови",
+      "kind": "Базовий шлях",
+      "precondition": "Повідомлення ще не зареєстровано.",
+      "setup": [],
+      "actions": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": false,
+          "now": 100
+        },
+        {
+          "event": "send",
+          "now": 105
+        },
+        {
+          "event": "recordResult",
+          "a": 2,
+          "ok": true,
+          "now": 106
+        }
+      ],
+      "expected": {
+        "phase": "Sent",
+        "attempts": 2,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": true,
+        "accepted": true
+      },
+      "transitions": [
+        "T01",
+        "T06",
+        "T02",
+        "T03",
+        "T08",
+        "T11",
+        "T07",
+        "T12"
+      ],
+      "basis": true,
+      "target": null
+    },
+    {
+      "id": "TC-03",
+      "name": "Пауза в Queued і відновлення",
+      "kind": "Базовий шлях",
+      "precondition": "Історії підготовки ще немає.",
+      "setup": [],
+      "actions": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "pause"
+        },
+        {
+          "event": "resume"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": true,
+          "now": 101
+        }
+      ],
+      "expected": {
+        "phase": "Sent",
+        "attempts": 1,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": true,
+        "accepted": true
+      },
+      "transitions": [
+        "T01",
+        "T06",
+        "T04",
+        "T05",
+        "T02",
+        "T03",
+        "T07",
+        "T12"
+      ],
+      "basis": true,
+      "target": null
+    },
+    {
+      "id": "TC-04",
+      "name": "Пауза в Ready і відновлення",
+      "kind": "Базовий шлях",
+      "precondition": "Підготовка проходить успішно.",
+      "setup": [],
+      "actions": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "pause"
+        },
+        {
+          "event": "resume"
+        },
+        {
+          "event": "send",
+          "now": 100
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": true,
+          "now": 101
+        }
+      ],
+      "expected": {
+        "phase": "Sent",
+        "attempts": 1,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": true,
+        "accepted": true
+      },
+      "transitions": [
+        "T01",
+        "T06",
+        "T02",
+        "T04",
+        "T05",
+        "T03",
+        "T07",
+        "T12"
+      ],
+      "basis": true,
+      "target": null
+    },
+    {
+      "id": "TC-05",
+      "name": "Застаріла відповідь не завершує поточну спробу",
+      "kind": "Базовий шлях / внутрішній перехід",
+      "precondition": "Після невдачі запускається друга спроба.",
+      "setup": [],
+      "actions": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": false,
+          "now": 100
+        },
+        {
+          "event": "send",
+          "now": 105
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": true,
+          "now": 105,
+          "expect": {
+            "phase": "WaitingResult",
+            "attempts": 2,
+            "retryAt": null
+          }
+        },
+        {
+          "event": "recordResult",
+          "a": 2,
+          "ok": true,
+          "now": 106
+        }
+      ],
+      "expected": {
+        "phase": "Sent",
+        "attempts": 2,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": true,
+        "accepted": true
+      },
+      "transitions": [
+        "T01",
+        "T06",
+        "T02",
+        "T03",
+        "T08",
+        "T11",
+        "T09",
+        "T07",
+        "T12"
+      ],
+      "basis": true,
+      "target": null
+    },
+    {
+      "id": "TC-06",
+      "name": "Внутрішнє перепланування повтору",
+      "kind": "Базовий шлях / внутрішній перехід",
+      "precondition": "Першу спробу відхилено; очікується повтор.",
+      "setup": [],
+      "actions": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": false,
+          "now": 100
+        },
+        {
+          "event": "scheduleRetry",
+          "at": 116,
+          "now": 108,
+          "expect": {
+            "phase": "RetryWait",
+            "attempts": 1,
+            "retryAt": 116
+          }
+        },
+        {
+          "event": "send",
+          "now": 116
+        },
+        {
+          "event": "recordResult",
+          "a": 2,
+          "ok": true,
+          "now": 117
+        }
+      ],
+      "expected": {
+        "phase": "Sent",
+        "attempts": 2,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": true,
+        "accepted": true
+      },
+      "transitions": [
+        "T01",
+        "T06",
+        "T02",
+        "T03",
+        "T08",
+        "T10",
+        "T11",
+        "T07",
+        "T12"
+      ],
+      "basis": true,
+      "target": null
+    },
+    {
+      "id": "TC-07",
+      "name": "На хвилину раніше retryAt",
+      "kind": "Граничне значення",
+      "precondition": "RetryWait; attempts=1; retryAt=105.",
+      "setup": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": false,
+          "now": 100
+        }
+      ],
+      "actions": [
+        {
+          "event": "send",
+          "now": 104
+        }
+      ],
+      "expected": {
+        "phase": "RetryWait",
+        "attempts": 1,
+        "retryAt": 105,
+        "resumeTo": null,
+        "finished": false,
+        "accepted": false
+      },
+      "transitions": [],
+      "basis": false,
+      "target": "Хибна умова T11: 104 < 105; переходу немає"
+    },
+    {
+      "id": "TC-08",
+      "name": "Точно в retryAt",
+      "kind": "Граничне значення",
+      "precondition": "RetryWait; attempts=1; retryAt=105.",
+      "setup": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": false,
+          "now": 100
+        }
+      ],
+      "actions": [
+        {
+          "event": "send",
+          "now": 105
+        }
+      ],
+      "expected": {
+        "phase": "WaitingResult",
+        "attempts": 2,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": false,
+        "accepted": true
+      },
+      "transitions": [
+        "T11"
+      ],
+      "basis": false,
+      "target": null
+    },
+    {
+      "id": "TC-09",
+      "name": "На хвилину пізніше retryAt",
+      "kind": "Граничне значення",
+      "precondition": "RetryWait; attempts=1; retryAt=105.",
+      "setup": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": false,
+          "now": 100
+        }
+      ],
+      "actions": [
+        {
+          "event": "send",
+          "now": 106
+        }
+      ],
+      "expected": {
+        "phase": "WaitingResult",
+        "attempts": 2,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": false,
+        "accepted": true
+      },
+      "transitions": [
+        "T11"
+      ],
+      "basis": false,
+      "target": null
+    },
+    {
+      "id": "TC-10",
+      "name": "Пауза активної спроби",
+      "kind": "Прихований шлях",
+      "precondition": "WaitingResult; attempts=1; awaiting=true.",
+      "setup": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        }
+      ],
+      "actions": [
+        {
+          "event": "pause"
+        }
+      ],
+      "expected": {
+        "phase": "WaitingResult",
+        "attempts": 1,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": false,
+        "accepted": false
+      },
+      "transitions": [],
+      "basis": false,
+      "target": "WaitingResult × pause"
+    },
+    {
+      "id": "TC-11",
+      "name": "Подвійне надсилання під час очікування",
+      "kind": "Прихований шлях",
+      "precondition": "WaitingResult; attempts=1.",
+      "setup": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        }
+      ],
+      "actions": [
+        {
+          "event": "send",
+          "now": 101
+        }
+      ],
+      "expected": {
+        "phase": "WaitingResult",
+        "attempts": 1,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": false,
+        "accepted": false
+      },
+      "transitions": [],
+      "basis": false,
+      "target": "WaitingResult × send"
+    },
+    {
+      "id": "TC-12",
+      "name": "Підготовка під час паузи",
+      "kind": "Прихований шлях",
+      "precondition": "Paused; resumeTo=Ready; attempts=0.",
+      "setup": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "pause"
+        }
+      ],
+      "actions": [
+        {
+          "event": "prepare"
+        }
+      ],
+      "expected": {
+        "phase": "Paused",
+        "attempts": 0,
+        "retryAt": null,
+        "resumeTo": "Ready",
+        "finished": false,
+        "accepted": false
+      },
+      "transitions": [],
+      "basis": false,
+      "target": "Paused × prepare"
+    },
+    {
+      "id": "TC-13",
+      "name": "Відновлення без паузи",
+      "kind": "Прихований шлях",
+      "precondition": "Ready; історії паузи немає.",
+      "setup": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        }
+      ],
+      "actions": [
+        {
+          "event": "resume"
+        }
+      ],
+      "expected": {
+        "phase": "Ready",
+        "attempts": 0,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": false,
+        "accepted": false
+      },
+      "transitions": [],
+      "basis": false,
+      "target": "Ready × resume"
+    },
+    {
+      "id": "TC-14",
+      "name": "Повторний callback після SENT",
+      "kind": "Прихований шлях",
+      "precondition": "Sent; запис збережено; attempts=1.",
+      "setup": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": true,
+          "now": 101
+        }
+      ],
+      "actions": [
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": false,
+          "now": 102
+        }
+      ],
+      "expected": {
+        "phase": "Sent",
+        "attempts": 1,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": true,
+        "accepted": false
+      },
+      "transitions": [],
+      "basis": false,
+      "target": "Sent × recordResult"
+    },
+    {
+      "id": "TC-15",
+      "name": "Некоректний вміст у черзі",
+      "kind": "Негативна охоронна умова",
+      "precondition": "Queued; validPayload=false.",
+      "setup": [
+        {
+          "event": "register",
+          "payload": false
+        }
+      ],
+      "actions": [
+        {
+          "event": "prepare"
+        }
+      ],
+      "expected": {
+        "phase": "Queued",
+        "attempts": 0,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": false,
+        "accepted": false
+      },
+      "transitions": [],
+      "basis": false,
+      "target": "T02 не виконується через validPayload=false"
+    },
+    {
+      "id": "TC-16",
+      "name": "Перепланування до початку спроби",
+      "kind": "Прихований шлях",
+      "precondition": "Ready; attempts=0; retryAt відсутній.",
+      "setup": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        }
+      ],
+      "actions": [
+        {
+          "event": "scheduleRetry",
+          "at": 116,
+          "now": 108
+        }
+      ],
+      "expected": {
+        "phase": "Ready",
+        "attempts": 0,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": false,
+        "accepted": false
+      },
+      "transitions": [],
+      "basis": false,
+      "target": "Ready × scheduleRetry"
+    },
+    {
+      "id": "TC-17",
+      "name": "Новий строк не пізніше now",
+      "kind": "Негативна охоронна умова",
+      "precondition": "RetryWait; retryAt=105; поточний час 108.",
+      "setup": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": false,
+          "now": 100
+        }
+      ],
+      "actions": [
+        {
+          "event": "scheduleRetry",
+          "at": 108,
+          "now": 108
+        }
+      ],
+      "expected": {
+        "phase": "RetryWait",
+        "attempts": 1,
+        "retryAt": 105,
+        "resumeTo": null,
+        "finished": false,
+        "accepted": false
+      },
+      "transitions": [],
+      "basis": false,
+      "target": "T10 не виконується: at > now хибне"
+    },
+    {
+      "id": "TC-18",
+      "name": "Четверта загальна спроба в новому запуску воркера",
+      "kind": "Лічильник загальних спроб",
+      "precondition": "Три локальні невдачі не є довічним лімітом Notification.",
+      "setup": [],
+      "actions": [
+        {
+          "event": "register"
+        },
+        {
+          "event": "prepare"
+        },
+        {
+          "event": "send",
+          "now": 100
+        },
+        {
+          "event": "recordResult",
+          "a": 1,
+          "ok": false,
+          "now": 100
+        },
+        {
+          "event": "send",
+          "now": 105
+        },
+        {
+          "event": "recordResult",
+          "a": 2,
+          "ok": false,
+          "now": 105
+        },
+        {
+          "event": "send",
+          "now": 110
+        },
+        {
+          "event": "recordResult",
+          "a": 3,
+          "ok": false,
+          "now": 110
+        },
+        {
+          "event": "send",
+          "now": 115
+        },
+        {
+          "event": "recordResult",
+          "a": 4,
+          "ok": true,
+          "now": 116
+        }
+      ],
+      "expected": {
+        "phase": "Sent",
+        "attempts": 4,
+        "retryAt": null,
+        "resumeTo": null,
+        "finished": true,
+        "accepted": true
+      },
+      "transitions": [
+        "T01",
+        "T06",
+        "T02",
+        "T03",
+        "T08",
+        "T11",
+        "T08",
+        "T11",
+        "T08",
+        "T11",
+        "T07",
+        "T12"
+      ],
+      "basis": false,
+      "target": null
+    }
+  ],
+  "bpmn_cases": [
+    {
+      "id": "SC-01",
+      "name": "Звичайне бронювання й приймання сервісом",
+      "given": "Дано: Право чинне, примірник доступний.",
+      "when": "Коли: Читач підтверджує; Commit=SAVED; callback успішний.",
+      "then": "Тоді: Резерв створено, підтвердження надіслано без очікування поштового сервісу; Notification завершується SENT.",
+      "expected": {
+        "booking": "SAVED",
+        "worker": "SENT",
+        "reserved": true,
+        "mainAttempts": 1,
+        "workerTries": 1
+      }
+    },
+    {
+      "id": "SC-02",
+      "name": "Відмова в праві читача",
+      "given": "Дано: Квиток/блокування/ліміт не дозволяють бронювання.",
+      "when": "Коли: Перевірка права дає false.",
+      "then": "Тоді: Надіслано відмову; нової пари резерв—повідомлення немає.",
+      "expected": {
+        "booking": "REFUSED",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "eligible": false
+    },
+    {
+      "id": "SC-03",
+      "name": "Немає примірника",
+      "given": "Дано: Право чинне, але доступного примірника немає.",
+      "when": "Коли: Пошук доступності дає false.",
+      "then": "Тоді: Читача повідомлено про відмову; нічого не збережено.",
+      "expected": {
+        "booking": "REFUSED",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "available": false
+    },
+    {
+      "id": "SC-04",
+      "name": "Читач не підтвердив умови",
+      "given": "Дано: Умови бронювання показано.",
+      "when": "Коли: Читач обирає скасування до збереження.",
+      "then": "Тоді: Процес завершується без нового Reservation; існуючі резерви не змінюються.",
+      "expected": {
+        "booking": "CANCELLED",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "confirmed": false
+    },
+    {
+      "id": "SC-05",
+      "name": "Конфлікт, повторний вибір і транспортний повтор",
+      "given": "Дано: Перший примірник зайнято конкурентним запитом.",
+      "when": "Коли: Commit=CONFLICT; читач повторює; другий Commit=SAVED; відповідь шлюзу спершу негативна, потім успішна.",
+      "then": "Тоді: Створено лише один новий резерв; обидва цикли проходять гілку повтору; Notification=SENT.",
+      "expected": {
+        "booking": "SAVED",
+        "worker": "SENT",
+        "reserved": true,
+        "mainAttempts": 2,
+        "workerTries": 2
+      },
+      "commits": [
+        "CONFLICT",
+        "SAVED"
+      ],
+      "retryRequests": [
+        true
+      ],
+      "responses": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": "SC-06",
+      "name": "Відмова від повторного вибору",
+      "given": "Дано: Атомарна операція повернула CONFLICT.",
+      "when": "Коли: Читач відмовляється повторювати.",
+      "then": "Тоді: Резерв і повідомлення не створені; надіслано завершення без бронювання.",
+      "expected": {
+        "booking": "CANCELLED",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "commits": [
+        "CONFLICT"
+      ],
+      "retryRequests": [
+        false
+      ]
+    },
+    {
+      "id": "SC-07",
+      "name": "Право змінилося перед commit",
+      "given": "Дано: Попередні перевірки пройдено.",
+      "when": "Коли: Після підтвердження Commit=DENIED.",
+      "then": "Тоді: Транзакція не створює пару; читач отримує відмову.",
+      "expected": {
+        "booking": "DENIED",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "commits": [
+        "DENIED"
+      ]
+    },
+    {
+      "id": "SC-08",
+      "name": "Помилка збереження",
+      "given": "Дано: Право й примірник дозволяють бронювання.",
+      "when": "Коли: Commit=ERROR.",
+      "then": "Тоді: Робочу транзакцію відкинуто; немає частково створеної пари.",
+      "expected": {
+        "booking": "ERROR",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "commits": [
+        "ERROR"
+      ]
+    },
+    {
+      "id": "SC-09",
+      "name": "Гарантований вихід із циклу вибору",
+      "given": "Дано: Читач щоразу хоче повторення.",
+      "when": "Коли: Три послідовні Commit повертають CONFLICT.",
+      "then": "Тоді: Після двох повторних виборів repeatCount=2; четвертого commit немає; процес закінчується без резерву.",
+      "expected": {
+        "booking": "CANCELLED",
+        "worker": null,
+        "reserved": false,
+        "mainAttempts": 3,
+        "workerTries": 0
+      },
+      "commits": [
+        "CONFLICT",
+        "CONFLICT",
+        "CONFLICT"
+      ],
+      "retryRequests": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "SC-10",
+      "name": "Переривний тайм-аут відповіді",
+      "given": "Дано: Резерв уже успішно збережено.",
+      "when": "Коли: Перша відповідь не надходить 30 с; після retryAt друга спроба успішна.",
+      "then": "Тоді: Межовий таймер скасовує перше очікування; одна фіксація невдачі, потім SENT; резерв чинний.",
+      "expected": {
+        "booking": "SAVED",
+        "worker": "SENT",
+        "reserved": true,
+        "mainAttempts": 1,
+        "workerTries": 2
+      },
+      "responses": [
+        "TIMEOUT",
+        true
+      ]
+    },
+    {
+      "id": "SC-11",
+      "name": "Три невдачі одного виклику воркера",
+      "given": "Дано: Резерв і Notification збережені.",
+      "when": "Коли: Шлюз повертає три негативні результати.",
+      "then": "Тоді: localTries=3; воркер завершується DEFERRED; RETRY залишається в БД для нового запуску; резерв не скасовано.",
+      "expected": {
+        "booking": "SAVED",
+        "worker": "DEFERRED",
+        "reserved": true,
+        "mainAttempts": 1,
+        "workerTries": 3
+      },
+      "responses": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "SC-12",
+      "name": "Повідомлення призупинене перед захопленням",
+      "given": "Дано: Після збереження, до початку воркера Notification переведено в Paused.",
+      "when": "Коли: Перевірка snapshot не дозволяє старт.",
+      "then": "Тоді: Виклик завершується NOT_READY без спроби; запис, історія паузи та резерв збережені.",
+      "expected": {
+        "booking": "SAVED",
+        "worker": "NOT_READY",
+        "reserved": true,
+        "mainAttempts": 1,
+        "workerTries": 0
+      },
+      "workerReady": false
+    }
+  ]
+}

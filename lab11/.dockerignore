@@ -1,0 +1,7 @@
+target
+.git
+.env
+evidence
+*.zip
+data/
+dist/

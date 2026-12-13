@@ -1,0 +1,40 @@
+@startuml
+title Університетська бібліотека · тестове розгортання
+top to bottom direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam componentStyle rectangle
+node "Клієнт" as user {
+  artifact "Браузер" as client
+}
+node "GitLab Runner\nзаплановане виконання" as ci {
+  component "Maven · JUnit · JaCoCo" as mvn
+  component "Docker Compose · smoke" as check
+  mvn --> check : verify
+}
+node "Docker Engine · мережа Compose" as host {
+  node "web · Nginx" as web {
+    artifact "HTML / CSS / JS" as spa
+  }
+  node "app · Java 21" as api {
+    artifact "library-api.jar\nWORKER_ENABLED=false" as rest
+  }
+  node "worker · Java 21" as worker {
+    artifact "library-api.jar\nWORKER_ENABLED=true" as poll
+    component "Демоадаптер MessageGateway" as gateway
+    poll --> gateway : submit
+  }
+  database "db · PostgreSQL 16" as db
+  storage "library-data" as volume
+}
+client --> spa : HTTP 8088 → 80
+spa --> rest : /api та /health · 8080
+check ..> rest : HTTP 8080
+rest --> db : JDBC 5432
+poll --> db : черга та таймери · 5432
+db --> volume : дані
+note right of poll
+  Спільний образ з app.
+  Порт worker не опубліковано.
+end note
+@enduml

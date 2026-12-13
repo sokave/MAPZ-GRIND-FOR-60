@@ -1,0 +1,7 @@
+﻿Стан;prepare();send();pause();resume();recordResult(a, ok);scheduleRetry(at)
+Queued;T02 → Ready [validPayload];—;T04 → Paused;—;—;—
+Ready;—;T03 → WaitingResult;T04 → Paused;—;—;—
+Paused;—;—;—;T05 → H → збережений підстан;—;—
+WaitingResult;—;—;—;—;"T07 → Sent [current ∧ ok]; T08 → RetryWait [current ∧ ¬ok]; T09 внутрішній [stale]";—
+RetryWait;—;T11 → WaitingResult [now ≥ retryAt];—;—;—;T10 внутрішній [at > now]
+Sent;—;—;—;—;—;—

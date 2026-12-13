@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "processes": [
+    "app",
+    "worker"
+  ],
+  "database": "PostgreSQL 16.4",
+  "manualProcessRequest": false,
+  "savedPair": {
+    "code": "SAVED",
+    "mainAttempts": 1,
+    "reservationId": "97ef2606-cdab-4769-9b0a-c041f0ca056d",
+    "notificationId": "d9962efa-291a-4562-b3cc-d49ca00b8879"
+  },
+  "finalNotification": {
+    "id": "d9962efa-291a-4562-b3cc-d49ca00b8879",
+    "snapshot": {
+      "phase": "Sent",
+      "attempts": 1,
+      "retryAt": null,
+      "resumeTo": null,
+      "prepared": true,
+      "awaiting": false,
+      "finished": true,
+      "payload": true
+    },
+    "state": "SENT"
+  },
+  "sentAudit": true
+}

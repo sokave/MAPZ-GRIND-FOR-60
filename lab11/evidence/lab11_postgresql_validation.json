@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "postgresql": "16.4",
+  "mode": "native PostgreSQL + Java 21, without Docker",
+  "jdbc_integration": "PASS",
+  "http_smoke": "PASS",
+  "application_restart": "PASS"
+}
