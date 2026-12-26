@@ -1,8 +1,0 @@
-target/
-.env
-.m2/
-*.log
-.idea/
-.vscode/
-data/
-dist/
