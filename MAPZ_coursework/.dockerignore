@@ -1,0 +1,17 @@
+target
+.git
+.env
+evidence
+*.zip
+data/
+dist/
+coursework/build
+coursework/evidence
+coursework/docs
+.m2
+lab*/
+*.p12
+*.pfx
+*.jks
+*.key
+*.pem

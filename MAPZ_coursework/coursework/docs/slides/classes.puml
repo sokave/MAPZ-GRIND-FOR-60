@@ -1,0 +1,60 @@
+@startuml
+' Збережено 12 типів та всі 14 зв’язків models/lab02_classes.puml.
+' У відсіках показано вибрані поля й операції.
+hide circle
+hide empty members
+skinparam defaultFontName Montserrat
+skinparam defaultFontSize 18
+skinparam classFontSize 19
+skinparam classAttributeFontSize 17
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #FFF6DF
+skinparam classBorderColor #1E3B8B
+skinparam classFontColor #1E3B8B
+skinparam classFontStyle bold
+skinparam ArrowColor #1E3B8B
+skinparam ArrowFontBackgroundColor #F5E8C6
+skinparam ArrowFontSize 16
+skinparam backgroundColor #F5E8C6
+skinparam nodesep 56
+skinparam ranksep 68
+skinparam shadowing false
+abstract class Person
+class Reader
+class Librarian
+class Administrator
+class LibraryCard
+class Catalogue
+class Edition
+class Copy {
+  -state: CopyState
+}
+class Reservation #C3D7F5 {
+  ~fulfill(loan: Loan)
+}
+class Loan {
+  +close(on: Date)
+}
+class Notification #C3D7F5 {
+  -phase
+  -resumeTo
+  +send()
+}
+interface Renewable
+Person <|-- Reader
+Person <|-- Librarian
+Person <|-- Administrator
+Renewable <|.. Loan
+Librarian -[hidden]right- Reader
+Reader -[hidden]right- Copy
+Reader "1" *-- "0..1" LibraryCard
+Catalogue "0..1" o-- "0..*" Edition
+Edition "1" -- "0..*" Copy
+Reader "1" -- "0..*" Reservation
+Copy "1" -- "0..*" Reservation
+Reservation "1" -- "1" Notification
+Reader "1" -- "0..*" Loan
+Copy "1" -- "0..*" Loan
+Librarian "1" -- "0..*" Loan
+Reservation "0..1      " -- "0..1" Loan
+@enduml

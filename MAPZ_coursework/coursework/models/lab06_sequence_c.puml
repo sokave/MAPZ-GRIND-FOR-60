@@ -1,0 +1,57 @@
+@startuml
+title UC12 · одна спроба надсилання та її результат
+hide footbox
+skinparam shadowing false
+skinparam sequenceParticipantBackgroundColor #E1F2F1
+skinparam sequenceArrowColor #24576D
+skinparam maxMessageSize 200
+database "store : JdbcLibraryStore" as Store
+control "w : NotificationWorker" as W
+entity "n : Notification" as N
+participant "sink : Consumer" as Sink
+actor "Сервіс сповіщень\nMessageGateway" as G
+participant "wait : Awaiter" as Wait
+W -> N ++ : C01 send()
+N -> Sink ++ : C02 accept(command)
+Sink -> G ++ : C03 submit(command)
+G --> Sink -- : future без очікування відповіді
+Sink --> N -- : void
+N --> W -- : true, T03 або T11
+W -> Store ++ : C04 save(n)
+Store --> W -- : void
+create participant "t : DeliveryAttempt" as T
+W -> T ++ : C05 DeliveryAttempt(n, future)
+T -> N ++ : C06 snapshot()
+N --> T -- : номер спроби
+T --> W -- : t
+par завершення запиту провайдером
+  opt результат став доступним
+    G -->> Wait : C07 результат через future
+  end
+else очікування з локальним таймером
+  W -> T ++ : C08 await(awaiter)
+  T -> Wait ++ : C09 await(future, 30 s)
+  alt відповідь отримано
+    Wait --> T : true або false
+  else тайм-аут, помилка чи переривання
+    Wait --> T : виняток, ok = false
+  end
+  deactivate Wait
+  T -> T ++ : C10 complete(ok)
+  opt перший результат
+    T -> N ++ : C11 recordResult(number, ok)
+    opt поточний номер і успіх
+      N -> N ++ : C12 finish()
+      N --> N -- : T12
+    end
+    N --> T -- : T07 / T08 / T09
+  end
+  T --> T -- : прийнято чи відхилено
+  T --> W -- : void
+  W -> T : C13 close()
+  T --> W : void
+  destroy T
+end
+W -> Store ++ : C14 save(n)
+Store --> W -- : void
+@enduml

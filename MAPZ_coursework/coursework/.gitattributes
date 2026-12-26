@@ -1,0 +1,9 @@
+*.puml text eol=lf
+*.als text eol=lf
+*.vdmsl text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
+*.py text eol=lf
+*.in text eol=lf
+*.bpmn text eol=lf
+*.html text eol=lf

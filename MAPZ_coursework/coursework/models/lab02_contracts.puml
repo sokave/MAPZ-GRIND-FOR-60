@@ -1,0 +1,74 @@
+@startuml
+title Операції учасників взаємодій · проєкція реалізації
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor #F4FAFB
+skinparam classHeaderBackgroundColor #D3ECE9
+skinparam classBorderColor #24576D
+class PrototypeController {
+  -p: PrototypeStore
+  -core: JdbcLibraryStore
+  -worker: NotificationWorker
+  --
+  +cancel(id: String, r: HttpServletRequest): Object
+  +process(id: String, r: HttpServletRequest): Object
+  -require(condition: Boolean): void
+}
+class PrototypeStore {
+  -db: JdbcTemplate
+  -tx: TransactionTemplate
+  -clock: Clock
+  --
+  +cancel(reservation: String, reader: String, staff: Boolean, actor: String): void
+  -ensure(b: Boolean, message: String): void
+  -q(sql: String, args: Object...): List<Map<String,Object>>
+  +audit(actor: String, action: String, entity: String, entityId: String, result: String, details: String): void
+}
+class JdbcLibraryStore {
+  -db: JdbcTemplate
+  -tx: TransactionTemplate
+  -clock: Clock
+  --
+  +processNotice(id: String, worker: NotificationWorker): Result
+  +processNext(worker: NotificationWorker): Result
+  +recoverWaiting(): Integer
+  +reserve(reader: String, copy: String): Commit
+  -save(n: Notification): void
+}
+class NotificationWorker {
+  -gateway: MessageGateway
+  -waiter: Waiter
+  -awaiter: Awaiter
+  --
+  +process(n: Notification): Result
+  +process(n: Notification, checkpoint: Consumer<Notification>): Result
+}
+class DeliveryAttempt {
+  -notice: Notification
+  -number: long
+  -future: CompletableFuture<Boolean>
+  -complete: AtomicBoolean
+  --
+  +await(awaiter: Awaiter): void
+  +complete(ok: Boolean): Boolean
+  +close(): void
+}
+interface MessageGateway {
+  +submit(command: DeliveryCommand): CompletableFuture<Boolean>
+}
+interface Waiter {
+  +until(due: Instant): void
+}
+interface Awaiter {
+  +await(f: CompletableFuture<Boolean>, timeout: Duration): Boolean
+}
+PrototypeController --> PrototypeStore
+PrototypeController --> JdbcLibraryStore
+PrototypeController --> NotificationWorker
+JdbcLibraryStore --> NotificationWorker
+NotificationWorker --> DeliveryAttempt
+NotificationWorker --> MessageGateway
+NotificationWorker --> Waiter
+NotificationWorker --> Awaiter
+DeliveryAttempt --> Awaiter
+@enduml

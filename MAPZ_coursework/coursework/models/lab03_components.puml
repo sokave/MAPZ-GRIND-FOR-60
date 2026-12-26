@@ -1,0 +1,44 @@
+@startuml
+title Бібліотека · контракти компонентів
+skinparam shadowing false
+skinparam componentStyle uml2
+skinparam componentBackgroundColor #E6F3F4
+skinparam componentBorderColor #27576A
+skinparam ArrowColor #385672
+component "Портал\nweb" as Web
+package "Один артефакт library-api.jar" {
+ component "Контролери\nLibraryController, PrototypeController" as API
+ component "Бронювання\nBookingProcess" as Booking
+ component "Зберігання\nJdbcLibraryStore, PrototypeStore" as Store
+ component "Сповіщення\nNotificationWorker, DeliveryAttempt" as Worker
+ component "Предметна модель\ndomain" as Domain
+ component "Адаптер шлюзу\nLibraryApp.worker" as Adapter
+ interface "HTTP API" as Http
+ interface "execute" as BookingAPI
+ interface "Port" as Port
+ interface "JDBC-операції" as Repository
+ interface "process" as Processing
+ interface "Notification" as N
+ interface "MessageGateway" as Gate
+}
+database "PostgreSQL 16" as DB
+Web ..> Http : потребує
+Http -- API
+API ..> BookingAPI
+BookingAPI -- Booking
+Booking ..> Port : commit
+Port -- API : адаптер
+API ..> Repository
+Repository -- Store
+Store ..> Processing : processNext
+Processing -- Worker
+Worker ..> N
+N -- Domain
+Worker ..> Gate
+Gate -- Adapter
+Store --> DB : SQL / JDBC
+note bottom of DB
+  notifications — черга після commit
+  notification_timers — час початку очікування
+end note
+@enduml

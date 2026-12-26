@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+title Університетська бібліотека — C4: контейнери
+Person(visitor, "Відвідувач каталогу", "Переглядає каталог")
+Person(reader, "Читач", "Керує своїми операціями")
+Person(librarian, "Бібліотекар", "Обслуговує фонд")
+Person(admin, "Адміністратор", "Керує записами")
+System_Boundary(library, "Система університетської бібліотеки") {
+  Container(web, "Вебпортал", "HTML, CSS, JavaScript; Nginx", "Єдиний інтерфейс із доступом за ролями")
+  Container(api, "Library API", "Java 21, Spring Boot", "Модульний моноліт; права, каталог, книговидача; атомарне збереження резерву і сповіщення")
+  Container(worker, "Воркер сповіщень", "Java 21, Spring Scheduler", "Фоновий процес того самого артефакту; підготовка, повтори, тайм-аут")
+  ContainerDb(db, "База бібліотеки", "PostgreSQL", "Каталог, читачі, резерви, позички; збережені Notification як вихідна черга")
+}
+System_Ext(gateway, "Сервіс сповіщень", "У Compose замінений локальним демоадаптером")
+Rel(visitor, web, "Користується каталогом", "HTTP 8088")
+Rel(reader, web, "Керує власними операціями", "HTTP 8088")
+Rel(librarian, web, "Веде фонд", "HTTP 8088")
+Rel(admin, web, "Керує ролями", "HTTP 8088")
+Rel(web, api, "Викликає операції бібліотеки", "HTTP 8080 / JSON")
+Rel(api, db, "Зберігає пару атомарно", "JDBC 5432")
+Rel(worker, db, "Опитує чергу і пише результат", "JDBC 5432")
+Rel(worker, gateway, "submit → майбутня відповідь", "Проєкт — HTTPS / JSON")
+SHOW_LEGEND()
+@enduml

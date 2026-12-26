@@ -1,0 +1,16 @@
+target/
+.env
+.m2/
+*.log
+.idea/
+.vscode/
+data/
+dist/
+__pycache__/
+*.pyc
+/evidence/
+*.pfx
+*.jks
+*.key
+*.pem
+*.p12

@@ -1,0 +1,459 @@
+{
+  "alloy_jar_sha256": "6b8c1cb5bc93bedfc7c61435c4e1ab6e688a242dc702a394628d9a9801edb78d",
+  "solver": "glucose",
+  "alloy_manifest_version": [
+    "6.2.0.202501090817\r"
+  ],
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+  "models": {
+    "static": {
+      "source": "lab08_model_static.als",
+      "sha256": "8a6498def673a9653c31ae02cf79c1cc67dda61e3e157344d6253128df50481a",
+      "seconds": 1.075,
+      "solver": "glucose",
+      "commands": 6
+    },
+    "static_fixed": {
+      "source": "lab08_model_static_fixed.als",
+      "sha256": "a04b10a6054c5d6b33508f05d75f888f47bd0e4d02c749ff1cac223fb413a0f2",
+      "seconds": 0.734,
+      "solver": "glucose",
+      "commands": 2
+    },
+    "dynamic": {
+      "source": "lab08_model_dynamic.als",
+      "sha256": "619c66e91c24a131b6dc4b70568e408bcd8d51cae88b1072e7105c5b82125aa6",
+      "seconds": 37.565,
+      "solver": "glucose",
+      "commands": 18
+    },
+    "mutant": {
+      "source": "lab08_model_mutant.als",
+      "sha256": "640160bb737f0095056457b3df41aa9edf1b24206040ed8d68432378a6be7aab",
+      "seconds": 1.715,
+      "solver": "glucose",
+      "commands": 1
+    }
+  },
+  "seconds": 41.13,
+  "results": [
+    {
+      "model": "static",
+      "name": "ReservationWithNotification",
+      "kind": "run",
+      "scope": 4,
+      "bitwidth": 5,
+      "max_steps": -1,
+      "command": "run ReservationWithNotification for 4 but 5 Int,\n  exactly 1 Reader, exactly 1 Librarian, exactly 1 LibraryCard,\n  exactly 1 Catalogue, exactly 1 Edition, exactly 1 Copy,\n  exactly 1 Reservation, exactly 1 Notification",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 3,
+      "xml": [
+        "lab08_static_reservation_with_notification_00.xml",
+        "lab08_static_reservation_with_notification_01.xml",
+        "lab08_static_reservation_with_notification_02.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "static",
+      "name": "HistoryOfSameCopy",
+      "kind": "run",
+      "scope": 5,
+      "bitwidth": 5,
+      "max_steps": -1,
+      "command": "run HistoryOfSameCopy for 5 but 5 Int,\n  exactly 1 Reader, exactly 1 Librarian, exactly 1 LibraryCard,\n  exactly 1 Catalogue, exactly 1 Edition, exactly 1 Copy,\n  exactly 2 Reservation, exactly 2 Notification",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 3,
+      "xml": [
+        "lab08_static_history_of_same_copy_00.xml",
+        "lab08_static_history_of_same_copy_01.xml",
+        "lab08_static_history_of_same_copy_02.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "static",
+      "name": "CardsAreNotShared",
+      "kind": "check",
+      "scope": 5,
+      "bitwidth": 5,
+      "max_steps": -1,
+      "command": "check CardsAreNotShared for 5 but 5 Int",
+      "expected_sat": false,
+      "sat": false,
+      "solutions": 0,
+      "xml": [],
+      "ok": true
+    },
+    {
+      "model": "static",
+      "name": "NotificationsAreNotShared",
+      "kind": "check",
+      "scope": 5,
+      "bitwidth": 5,
+      "max_steps": -1,
+      "command": "check NotificationsAreNotShared for 5 but 5 Int",
+      "expected_sat": false,
+      "sat": false,
+      "solutions": 0,
+      "xml": [],
+      "ok": true
+    },
+    {
+      "model": "static",
+      "name": "NoDoubleActiveReservation",
+      "kind": "check",
+      "scope": 5,
+      "bitwidth": 5,
+      "max_steps": -1,
+      "command": "check NoDoubleActiveReservation for 5 but 5 Int",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 3,
+      "xml": [
+        "lab08_static_no_double_active_reservation_00.xml",
+        "lab08_static_no_double_active_reservation_01.xml",
+        "lab08_static_no_double_active_reservation_02.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "static",
+      "name": "StaffAlsoReader",
+      "kind": "run",
+      "scope": 3,
+      "bitwidth": 5,
+      "max_steps": -1,
+      "command": "run StaffAlsoReader { some Reader & Librarian } for 3 but 5 Int",
+      "expected_sat": false,
+      "sat": false,
+      "solutions": 0,
+      "xml": [],
+      "ok": true
+    },
+    {
+      "model": "static_fixed",
+      "name": "NoDoubleActiveReservation",
+      "kind": "check",
+      "scope": 5,
+      "bitwidth": 5,
+      "max_steps": -1,
+      "command": "check NoDoubleActiveReservation for 5 but 5 Int",
+      "expected_sat": false,
+      "sat": false,
+      "solutions": 0,
+      "xml": [],
+      "ok": true
+    },
+    {
+      "model": "static_fixed",
+      "name": "FixedHistory",
+      "kind": "run",
+      "scope": 5,
+      "bitwidth": 5,
+      "max_steps": -1,
+      "command": "run FixedHistory { HistoryOfSameCopy } for 5 but 5 Int,\n  exactly 1 Reader, exactly 1 Librarian, exactly 1 LibraryCard,\n  exactly 1 Catalogue, exactly 1 Edition, exactly 1 Copy,\n  exactly 2 Reservation, exactly 2 Notification",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_static_fixed_fixed_history_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "Safety",
+      "kind": "check",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 12,
+      "command": "check Safety for 2 but 4 Int, 12 steps",
+      "expected_sat": false,
+      "sat": false,
+      "solutions": 0,
+      "xml": [],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "ReachQueued",
+      "kind": "run",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 8,
+      "command": "run ReachQueued { eventually some n: Notification | n.phase = Queued } for 2 but 4 Int, 8 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_dynamic_reach_queued_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "ReachReady",
+      "kind": "run",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 8,
+      "command": "run ReachReady { eventually some n: Notification | n.phase = Ready } for 2 but 4 Int, 8 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_dynamic_reach_ready_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "ReachPaused",
+      "kind": "run",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 8,
+      "command": "run ReachPaused { eventually some n: Notification | n.phase = Paused } for 2 but 4 Int, 8 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_dynamic_reach_paused_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "ReachWaitingResult",
+      "kind": "run",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 8,
+      "command": "run ReachWaitingResult { eventually some n: Notification | n.phase = WaitingResult } for 2 but 4 Int, 8 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_dynamic_reach_waiting_result_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "ReachRetryWait",
+      "kind": "run",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 8,
+      "command": "run ReachRetryWait { eventually some n: Notification | n.phase = RetryWait } for 2 but 4 Int, 8 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_dynamic_reach_retry_wait_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "ReachSent",
+      "kind": "run",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 8,
+      "command": "run ReachSent { eventually some n: Notification | n.phase = Sent } for 2 but 4 Int, 8 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_dynamic_reach_sent_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "RestoreQueued",
+      "kind": "run",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 8,
+      "command": "run RestoreQueued {\n  some n: Notification | eventually (\n    n.phase = Paused and n.resumeTo = Queued and n.phase' = Queued)\n} for 2 but 4 Int, 8 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_dynamic_restore_queued_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "RestoreReady",
+      "kind": "run",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 8,
+      "command": "run RestoreReady {\n  some n: Notification | eventually (\n    n.phase = Paused and n.resumeTo = Ready and n.phase' = Ready)\n} for 2 but 4 Int, 8 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_dynamic_restore_ready_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "FullScenario",
+      "kind": "run",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 14,
+      "command": "run FullScenario for 2 but 4 Int, 14 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_dynamic_full_scenario_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "SentIsTerminal",
+      "kind": "check",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 10,
+      "command": "check SentIsTerminal for 2 but 4 Int, 10 steps",
+      "expected_sat": false,
+      "sat": false,
+      "solutions": 0,
+      "xml": [],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "RetryRespectsDeadline",
+      "kind": "check",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 10,
+      "command": "check RetryRespectsDeadline for 2 but 4 Int, 10 steps",
+      "expected_sat": false,
+      "sat": false,
+      "solutions": 0,
+      "xml": [],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "HistoryIsRestored",
+      "kind": "check",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 10,
+      "command": "check HistoryIsRestored for 2 but 4 Int, 10 steps",
+      "expected_sat": false,
+      "sat": false,
+      "solutions": 0,
+      "xml": [],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "ReservationPersists",
+      "kind": "check",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 10,
+      "command": "check ReservationPersists for 2 but 4 Int, 10 steps",
+      "expected_sat": false,
+      "sat": false,
+      "solutions": 0,
+      "xml": [],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "DeliveryWithoutAssumptions",
+      "kind": "check",
+      "scope": 1,
+      "bitwidth": 4,
+      "max_steps": 8,
+      "command": "check DeliveryWithoutAssumptions for 1 but 4 Int, 8 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_dynamic_delivery_without_assumptions_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "DeliveryWithWorkers",
+      "kind": "check",
+      "scope": 1,
+      "bitwidth": 4,
+      "max_steps": 10,
+      "command": "check DeliveryWithWorkers for 1 but 4 Int, 10 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_dynamic_delivery_with_workers_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "DeliveryAfterRecovery",
+      "kind": "check",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 12,
+      "command": "check DeliveryAfterRecovery for 2 but 4 Int, 12 steps",
+      "expected_sat": false,
+      "sat": false,
+      "solutions": 0,
+      "xml": [],
+      "ok": true
+    },
+    {
+      "model": "dynamic",
+      "name": "FairSuccessfulRun",
+      "kind": "run",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 12,
+      "command": "run FairSuccessfulRun {\n  WorkerFairness and ServiceRecovers and\n  eventually (some n: Registered | n.payload = Valid and n.phase = Sent)\n} for 2 but 4 Int, 12 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_dynamic_fair_successful_run_00.xml"
+      ],
+      "ok": true
+    },
+    {
+      "model": "mutant",
+      "name": "Safety",
+      "kind": "check",
+      "scope": 2,
+      "bitwidth": 4,
+      "max_steps": 8,
+      "command": "check Safety for 2 but 4 Int, 8 steps",
+      "expected_sat": true,
+      "sat": true,
+      "solutions": 1,
+      "xml": [
+        "lab08_mutant_safety_00.xml"
+      ],
+      "ok": true
+    }
+  ]
+}

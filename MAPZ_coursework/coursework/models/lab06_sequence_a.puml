@@ -1,0 +1,47 @@
+@startuml
+title UC12 · обробка одного запису черги
+hide footbox
+skinparam shadowing false
+skinparam sequenceParticipantBackgroundColor #E1F2F1
+skinparam sequenceArrowColor #24576D
+skinparam maxMessageSize 225
+actor "Бібліотекар" as Staff
+boundary "api : PrototypeController" as API
+database "store : JdbcLibraryStore" as Store
+control "w : NotificationWorker" as W
+entity "n : Notification" as N
+participant "clock : Waiter" as T
+Staff -> API ++ : A01 process(id, request)
+API -> Store ++ : A02 processNotice(id, worker)
+note over Store : SELECT FOR UPDATE
+Store -> W ++ : A03 process(n, checkpoint)
+W -> N ++ : A04 phase()
+N --> W -- : phase
+opt phase = Queued
+  W -> N ++ : A05 prepare()
+  N --> W -- : prepared
+end
+W -> N ++ : A06 phase()
+N --> W -- : phase
+alt Ready або RetryWait
+  W -> N ++ : A07 bindDispatcher(sink)
+  N --> W -- : void
+  loop localTries < 3 і немає остаточного результату
+    opt phase = RetryWait
+      W -> N ++ : A08 snapshot()
+      N --> W -- : retryAt у знімку
+      W -> T ++ : A09 until(retryAt)
+      T --> W -- : строк настав
+    end
+    ref over Store,N : C · одна спроба та фіксація результату
+    W -> N ++ : A10 phase()
+    N --> W -- : phase
+    note over W : Sent завершує цикл.\nПісля трьох відмов — DEFERRED.
+  end
+else обробка недоступна
+  note right of W : NOT_READY, спроб немає
+end
+W --> Store -- : Result(status, workerTries)
+Store --> API -- : Result після commit
+API --> Staff -- : статус і кількість спроб
+@enduml

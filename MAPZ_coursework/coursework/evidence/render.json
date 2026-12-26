@@ -1,0 +1,77 @@
+{
+  "tool": "PlantUML version 1.2026.10 / a00edda [2026-11-11 11:04:35 UTC]",
+  "models": {
+    "lab01_usecase.puml": {
+      "puml": "749a54f48a43ea18eab1105864d11f1fa2c308bc3f87f554bdebce056ac861ad",
+      "svg": "a26bb6d46dc08a65bd5dbb348510e271b4a24cb3d8aac1324c54e6845e0b1b1a"
+    },
+    "lab02_classes.puml": {
+      "puml": "59ffce21aef20a2e12ef53e2e778e11c7a68948c45db4ff0b893a438a84881f3",
+      "svg": "74783b8abfd8e10a7843295fd2abd5a9d68d9f7dd19a24a56e83f3b5d87ad984"
+    },
+    "lab02_contracts.puml": {
+      "puml": "c7a901134bdc3024617fdca4f1e1e36b528a0062a7d31a7996ed4e0af3f98918",
+      "svg": "ba304bc41f23d9d87c269ed94603e2cbb32a593445a920d13e50c13c1c727b0f"
+    },
+    "lab02_enums.puml": {
+      "puml": "15e36c6c25c1a5363df99540512ae9c5e31537e6d2ffd5095f430999020dca28",
+      "svg": "9d6e42692d2b7289a7040e00bc7636e7cc512d8463cc6325196e83aee0f06ad1"
+    },
+    "lab03_components.puml": {
+      "puml": "57cca3f2d3d40cd8efd151d6c3cc4496794bc706a3bd2f1386a814cab5cdfeb0",
+      "svg": "390872dfb9ae202c1f166700aca1f0034e80322b6dbb98d13347d14fd00df0d0"
+    },
+    "lab03_deployment.puml": {
+      "puml": "67bf3e6ae68a228aa946d0bf918b0108b143921d158fe9a41daa7b713bba538a",
+      "svg": "8517b6d9cea682d628f44b857caea5c9683c3337f95c53d6900a8a0e11b3f885"
+    },
+    "lab03_objects.puml": {
+      "puml": "179ec2056d6f4def99a33a12fcafcd0f444725a7f8d21f8d1f0da1c8e691f119",
+      "svg": "6e34b7ae66127023f10662442741ac297ac3b15aa6a99d9ea72b7e20e6ac3814"
+    },
+    "lab04_activity.puml": {
+      "puml": "d7dd096255c109bcdf28dfc2f37d5f38d2c2217491c7c63bc282b536bc9d90f3",
+      "svg": "3c42cf158cd6b4da9c5c2430670b6e1b42c5d4bf00d02f49522329650262bd73"
+    },
+    "lab04_commit.puml": {
+      "puml": "7c85296b0b727cab1c974b25db6e6d0047f65f2f60011c9f9b5ff7064282ef0b",
+      "svg": "838f98e580b2bbb5946c8d88c29b4874b26edaf23eca5be8f15fb811319aaade"
+    },
+    "lab04_precheck.puml": {
+      "puml": "c18baa767f4cd5b55fab104e1754fa3b40a67f4a6067354a9aef25beb126b6fa",
+      "svg": "9ac19844db63e008a558dc2a6d14eb0c056827b44500dafdcbcbbf9126cb1f68"
+    },
+    "lab05_notification_state.puml": {
+      "puml": "c94d804cf4b8822bd2bcd679c82392ef3c5652744ba5c98140c681c41f692cc1",
+      "svg": "0be37420253e406d0516f767fd2e3f6e2e71145ddbf374778c250439b5f0a0b0"
+    },
+    "lab06_sequence_a.puml": {
+      "puml": "8c0ce43d11cb883ef4c4eb8b806ac802ca90b4605ea57afe27e81fee4ba3f24e",
+      "svg": "9eb25846fc80fbb425138536271614154873b7feb3d1ee46db7ec3588ffad2ce"
+    },
+    "lab06_sequence_b.puml": {
+      "puml": "0919ec6225e47b860c2d278f435e539e49897b057423f55a16c0b3d3cee060e9",
+      "svg": "9615f120b1d63d2a1587fb37720dffd83822f8d2bd2799ad022743b9e72b1fd7"
+    },
+    "lab06_sequence_c.puml": {
+      "puml": "a739b14efcce550c22bc0ae0951af29e7582cfc2698e3bc3c12bde4e527e6d90",
+      "svg": "6dc66b0ed4446727b86c8e8c0fc4af695d7953495fdc535520462c7539326d87"
+    },
+    "lab09_containers.puml": {
+      "puml": "ff2dee1ea20031fec81731e7a03ea3e9c709ca094201a2bd837a6668b5d9c3eb",
+      "svg": "bf97942d8654a9c2d189e75f8f22f06174ea0a8632832983d37c9b3b675a3240"
+    },
+    "lab09_context.puml": {
+      "puml": "c54153785e39956b46e3cc9e86e63a27ac47bd5e48284e15310460ae1284dd0c",
+      "svg": "a443eba96276051d1703587ba478073230af8d995489ab05d445988c3baa53b7"
+    },
+    "lab09_modules.puml": {
+      "puml": "98da2a136465b979134e158de58f7d2cbdf5853556517d3d051c7ce8f9cc3ad5",
+      "svg": "727bd9aa402ad97393030d856649e92edeced1db33b05453f2b6ded16582d13c"
+    },
+    "lab10_states_numbered.puml": {
+      "puml": "c94d804cf4b8822bd2bcd679c82392ef3c5652744ba5c98140c681c41f692cc1",
+      "svg": "0be37420253e406d0516f767fd2e3f6e2e71145ddbf374778c250439b5f0a0b0"
+    }
+  }
+}

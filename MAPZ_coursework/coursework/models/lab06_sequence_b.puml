@@ -1,0 +1,44 @@
+@startuml
+title UC07 · скасування власного бронювання
+hide footbox
+skinparam shadowing false
+skinparam sequenceParticipantBackgroundColor #E1F2F1
+skinparam sequenceArrowColor #24576D
+skinparam maxMessageSize 260
+actor "Читач" as Reader
+boundary "api : PrototypeController" as API
+control "p : PrototypeStore" as P
+Reader -> API ++ : B01 cancel(id, request)
+API -> API ++ : B02 require(role ≠ VISITOR)
+API --> API -- : доступ дозволено
+API -> P ++ : B03 cancel(id, reader, false, actor)
+group Транзакція
+  P -> P ++ : B04 q(SELECT … FOR UPDATE, id)
+  P --> P -- : rows
+  P -> P ++ : B05 ensure(запис існує, …)
+  P --> P -- : void або виняток
+  alt запис відсутній
+    note right of P : Відкат без зміни фонду
+  else запис існує
+    P -> P ++ : B06 ensure(читач є власником, …)
+    P --> P -- : void або виняток
+    opt власник підтверджений
+      P -> P ++ : B07 ensure(state = ACTIVE, …)
+      P --> P -- : void або виняток
+    end
+    alt власний активний резерв
+      note over P #FFF1D3
+        UPDATE reservations → CANCELLED
+        DELETE active_reservations
+        UPDATE copies → AVAILABLE
+      end note
+      P -> P ++ : B08 audit(actor, …)
+      P --> P -- : void
+    else чужий або вже завершений
+      note right of P : Відкат, повідомлення збережено
+    end
+  end
+end
+P --> API -- : void або TransitionRejectedException
+API --> Reader -- : підтвердження або відмова
+@enduml

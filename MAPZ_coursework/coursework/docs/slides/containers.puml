@@ -1,0 +1,27 @@
+@startuml
+' Проєкція models/lab09_containers.puml. Зовнішні ролі показані на слайді 2.
+!include <C4/C4_Container>
+LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+skinparam backgroundColor #1E3B8B
+skinparam defaultFontName Montserrat
+skinparam defaultFontSize 17
+skinparam nodesep 40
+skinparam ranksep 44
+skinparam shadowing false
+UpdateElementStyle("container", $bgColor="#F5E8C6", $fontColor="#1E3B8B", $borderColor="#F5E8C6")
+UpdateElementStyle("external_system", $bgColor="#403C36", $fontColor="#F5E8C6", $borderColor="#F5E8C6")
+UpdateRelStyle("#F5E8C6","#F5E8C6")
+UpdateBoundaryStyle("system", $fontColor="#F5E8C6", $borderColor="#F5E8C6", $bgColor="#1E3B8B")
+System_Boundary(library, "Університетська бібліотека") {
+  Container(web, "Вебпортал", "Nginx")
+  Container(api, "Library API", "Java 21, Spring Boot")
+  Container(worker, "Обробник сповіщень", "Java 21, Spring Scheduler")
+  ContainerDb(db, "База бібліотеки", "PostgreSQL")
+}
+System_Ext(gateway, "Сервіс сповіщень")
+Rel(web, api, "Запит", "HTTP / JSON")
+Rel(api, db, "Зберігає резерв\nі сповіщення", "JDBC")
+Rel(worker, db, "Опитує чергу", "JDBC")
+Rel(worker, gateway, "Передає повідомлення", "HTTPS / JSON")
+@enduml

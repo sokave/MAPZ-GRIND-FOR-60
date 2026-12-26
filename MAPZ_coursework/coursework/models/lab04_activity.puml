@@ -1,0 +1,86 @@
+@startuml
+title UC03 · бронювання примірника
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam activityBackgroundColor #EDF6F7
+skinparam activityBorderColor #286577
+skinparam activityDiamondBackgroundColor #FFEEC4
+skinparam ArrowColor #355571
+skinparam swimlaneTitleBackgroundColor #DFECEE
+|Читач|
+|Вебпортал|
+|Сервіс бібліотеки|
+|Читач|
+start
+|Сервіс бібліотеки|
+:repeatCount := 0;
+repeat
+  |Читач|
+  :A01 Обрати примірник;
+  |Вебпортал|
+  :A02 Передати запит;
+  |Сервіс бібліотеки|
+  :A03 Перевірити право читача;
+  :A04 Порахувати активні резерви;
+  if (D1 Право чинне і резервів < 3?) then (так)
+    :A06 Перевірити доступність;
+    if (D2 Примірник вільний?) then (так)
+      |Вебпортал|
+      :A07 Показати умови отримання;
+    else (ні)
+      |Вебпортал|
+      :A05 Пояснити відмову;
+      stop
+    endif
+  else (ні)
+    |Вебпортал|
+    :A05 Пояснити відмову;
+    stop
+  endif
+  |Читач|
+  :A08 Прийняти рішення;
+  if (D3 Підтверджено?) then (так)
+  else (ні)
+    stop
+  endif
+  |Сервіс бібліотеки|
+  :A09 Атомарно зберегти\nрезерв і сповіщення;
+  if (D4 Конфлікт?) then (CONFLICT)
+     |Вебпортал|
+     :A10 Пояснити конфлікт;
+  else (інші коди)
+    |Сервіс бібліотеки|
+    switch (Результат)
+    case (SAVED)
+      |Сервіс бібліотеки|
+      :Reservation [ACTIVE]; <<object>>
+      fork
+        |Вебпортал|
+        :A14 Сформувати відповідь;
+        :A15 Передати номер і строк;
+      fork again
+        |Сервіс бібліотеки|
+        :A16 Визначити завдання черги;
+        :Notification [Queued]; <<object>>
+        :A17 Передати завдання воркеру; <<sendSignal>>
+      end fork
+      |Читач|
+      :A18 Переглянути результат;
+      stop
+    case (DENIED)
+      |Вебпортал|
+      :A12 Пояснити зміну права;
+      stop
+    case (ERROR)
+      |Вебпортал|
+      :A13 Повідомити про збій;
+      stop
+    endswitch
+  endif
+  |Читач|
+  :A11 Вирішити, чи повторити;
+  |Сервіс бібліотеки|
+  backward:repeatCount := repeatCount + 1;
+repeat while (D5 Згода і repeatCount < 2?) is (так) not (ні)
+stop
+@enduml

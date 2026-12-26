@@ -1,0 +1,39 @@
+@startuml
+' Проєкція models/lab05_notification_state.puml зі збереженням кодів T01–T12.
+skinparam backgroundColor #F5E8C6
+skinparam stateBackgroundColor #FFF6DF
+skinparam stateBorderColor #1E3B8B
+skinparam stateFontColor #1E3B8B
+skinparam ArrowColor #1E3B8B
+skinparam ArrowFontBackgroundColor #F5E8C6
+skinparam ArrowFontColor #403C36
+skinparam ArrowFontSize 18
+skinparam defaultFontSize 19
+skinparam shadowing false
+skinparam defaultFontName Montserrat
+skinparam ranksep 29
+skinparam nodesep 40
+hide empty description
+state "Підготовка" as Preparation {
+  [*] --> H
+  state H <<history>>
+  state "У черзі" as Queued
+  state "Готове" as Ready
+  H -left-> Queued : T06
+  Queued -left-> Ready : T02
+}
+state "Пауза" as Paused
+state "Очікування відповіді" as WaitingResult
+state "Очікування повтору" as RetryWait #C3D7F5
+state "Сервіс прийняв" as Sent
+[*] --> Preparation : T01
+Preparation -left-> Paused : T04\n 
+Paused -right-> H : T05
+Ready --> WaitingResult : T03
+WaitingResult : T09  Застаріла відповідь
+WaitingResult --> Sent : T07
+WaitingResult -left-> RetryWait : T08
+RetryWait : T10  Зміна часу повтору
+RetryWait -right-> WaitingResult : T11
+Sent --> [*] : T12
+@enduml

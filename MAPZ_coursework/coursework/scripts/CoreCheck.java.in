@@ -1,0 +1,113 @@
+import ua.ztu.mapz.library.MutableClock;
+import ua.ztu.mapz.library.domain.*;
+import ua.ztu.mapz.library.application.*;
+import java.util.*;
+import java.time.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
+public class CoreCheck {
+    static MutableClock clock;
+    static Notification n;
+    static boolean accepted;
+    static String id;
+    static int passed;
+    static void eq(Object x,Object y){
+        if(!Objects.equals(String.valueOf(x),String.valueOf(y)))
+            throw new AssertionError(id+" expected "+y+" but got "+x);
+    }
+    static void reset(String key){id=key;clock=new MutableClock(Instant.EPOCH);n=null;accepted=true;}
+    static void pass(){System.out.println("PASS "+id);passed++;}
+    static void register(boolean valid){n=new Notification(UUID.randomUUID(),"user@example.org",valid?"Резерв":"",clock);}
+    static Object field(String f){
+        var s=n.snapshot();
+        return switch(f){
+            case "accepted" -> accepted; case "phase" -> s.phase(); case "resumeTo" -> s.resumeTo();
+            case "prepared" -> s.prepared(); case "finished" -> s.finished(); case "awaiting" -> s.awaiting();
+            case "attempts" -> s.attempts(); case "payload" -> s.payload();
+            case "retryAt" -> s.retryAt()==null?null:s.retryAt().getEpochSecond()/60;
+            default -> throw new IllegalArgumentException(f);
+        };
+    }
+    static void fire(NotificationEvent ev,long a,boolean ok,Instant at){
+        var before=n.snapshot(); int t=n.trace().size();
+        int[] callbacks={0};
+        n.observe(new Notification.StateObserver(){
+            public void entered(NotificationPhase p){callbacks[0]++;}
+            public void exited(NotificationPhase p){callbacks[0]++;}
+        });
+        accepted=n.fire(ev,a,ok,at);
+        var trace=n.trace().subList(t,n.trace().size());
+        if(!accepted||trace.equals(List.of("T09"))) eq(n.snapshot(),before);
+        if(!accepted||trace.equals(List.of("T09"))||trace.equals(List.of("T10")))eq(callbacks[0],0);
+        n.validate();
+    }
+    static void hidden(NotificationPhase phase,NotificationEvent event){
+        reset(phase+"/"+event);register(true);clock.minute(100);
+        if(phase!=NotificationPhase.Queued)n.prepare();
+        if(phase==NotificationPhase.Paused)n.pause();
+        if(Set.of(NotificationPhase.WaitingResult,NotificationPhase.Sent,NotificationPhase.RetryWait).contains(phase))n.send();
+        if(phase==NotificationPhase.Sent||phase==NotificationPhase.RetryWait)n.recordResult(1,phase==NotificationPhase.Sent);
+        eq(n.phase(),phase);n.clearTrace(); fire(event,1,true,clock.instant().plusSeconds(600));
+        eq(accepted,false);eq(n.trace().size(),0);
+    }
+    static void booking(boolean eligible,boolean available,boolean confirmed,boolean ready,
+            List<String> commits,List<Boolean> retries,List<String> responses,
+            String code,String rounds,String active,String outcome,String tries){
+        var r=new Reader(UUID.randomUUID(),"Читач","user@example.org",clock);
+        r.activateCard("R-1",LocalDate.of(2030,1,1));
+        var e=new Edition(UUID.randomUUID(),"Книга","Автор",Set.of(),null,false,null);
+        int[] counters={0,0,0,0};
+        var result=new BookingProcess().execute(new BookingProcess.Port(){
+            public boolean eligible(){return eligible;}
+            public boolean available(){return available;}
+            public boolean confirmed(){return confirmed;}
+            public boolean retryRequested(){return retries.get(Math.min(counters[0]-1,retries.size()-1));}
+            public BookingProcess.Commit commit(){
+                var value=BookingProcess.Code.valueOf(commits.get(counters[0]++));
+                if(value!=BookingProcess.Code.SAVED)return new BookingProcess.Commit(value,null,null);
+                var hold=r.reserve(new Copy("C-42","A",true,e));n=hold.notification();
+                return new BookingProcess.Commit(value,hold.id().toString(),n.id().toString());
+            }
+            public void confirmToReader(BookingProcess.Commit pair){eq(n.id(),pair.notificationId());counters[1]++;}
+            public void signalWorker(BookingProcess.Commit pair){eq(n.snapshot().attempts(),0);counters[2]++;}
+        });
+        eq(result.code(),code);eq(result.mainAttempts(),rounds);
+        eq(counters[1],n==null?0:1);eq(counters[2],counters[1]);
+        if(n==null){eq(outcome,"null");eq(tries,0);}
+        else{
+            if(!ready)n.pause();
+            MessageGateway g=cmd->{
+                String response=responses.get(counters[3]++);
+                return response.equals("timeout")?new CompletableFuture<>():CompletableFuture.completedFuture(Boolean.parseBoolean(response));
+            };
+            var worker=new NotificationWorker(g,clock::until,(f,t)->{
+                eq(t,Duration.ofSeconds(30));if(!f.isDone())throw new TimeoutException();return f.get();
+            });
+            var w=worker.process(n);eq(w.status(),outcome);eq(w.workerTries(),tries);eq(counters[3],tries);n.validate();
+        }
+        eq(r.activeReservations()==1,active);
+    }
+    static void exhaustive(){
+        // All decisions after a conflict, including the third consecutive conflict.
+        int count=0;
+        var choices=List.of("SAVED","DENIED","ERROR","STOP","NEXT");
+        for(String a:choices)for(String b:choices)for(String c:choices){
+            var v=List.of(a,b,c);int k=0;
+            while(k<2&&v.get(k).equals("NEXT"))k++;
+            String end=v.get(k);String expected=Set.of("STOP","NEXT").contains(end)?"CANCELLED":end;
+            boolean save=end.equals("SAVED");
+            reset("D5 "+v);
+            booking(true,true,true,true,v.stream().map(x->Set.of("STOP","NEXT").contains(x)?"CONFLICT":x).toList(),
+                v.stream().map(x->x.equals("NEXT")).toList(),List.of("true"),
+                expected,""+(k+1),""+save,save?"SENT":"null",save?"1":"0");
+            count++;
+        }
+        System.out.println("PASS D5 vectors: "+count+" / 125, at most 3 attempts");
+    }
+    public static void main(String[] args){
+        System.out.println("Java "+Runtime.version()+" | domain + application | in-memory ports");
+        // INSERT_CASES
+        eq(passed,30);
+        System.out.println("PASS model cases: "+passed+" / 30");
+    }
+}

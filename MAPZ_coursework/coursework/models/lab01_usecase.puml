@@ -1,0 +1,49 @@
+@startuml
+left to right direction
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam nodesep 20
+skinparam ranksep 20
+skinparam ArrowFontSize 12
+skinparam usecaseBackgroundColor #E8F4F4
+skinparam usecaseBorderColor #22646B
+skinparam ArrowColor #425771
+skinparam packageStyle rectangle
+actor "Відвідувач\nкаталогу" as Visitor
+actor "Читач" as Reader
+actor "Бібліотекар" as Librarian
+actor "Адміністратор" as Admin
+actor "Сервіс\nсповіщень" as Notify
+Reader --|> Visitor
+rectangle "Система університетської бібліотеки" {
+ usecase "UC01\nШукати видання" as UC01
+ usecase "UC02\nПереглянути опис" as UC02
+ usecase "UC03\nЗабронювати\nпримірник" as UC03
+ usecase "UC04\nПеревірити\nправо читача" as UC04
+ usecase "UC05\nЗавантажити\nелектронну версію" as UC05
+ usecase "UC06\nПродовжити\nтермін позички" as UC06
+ usecase "UC07\nСкасувати\nбронювання" as UC07
+ usecase "UC08\nОформити видачу\nпримірника" as UC08
+ usecase "UC09\nЗареєструвати\nповернення" as UC09
+ usecase "UC10\nКерувати каталогом" as UC10
+ usecase "UC11\nКерувати обліковими\nзаписами" as UC11
+ usecase "UC12\nСповістити читача" as UC12
+}
+Visitor -- UC01
+Visitor -- UC02
+Reader -- UC03
+Reader -- UC05
+Reader -- UC06
+Reader -- UC07
+Librarian -- UC08
+Librarian -- UC09
+Librarian -- UC10
+Admin -- UC11
+UC12 -- Notify
+UC03 ..> UC04 : <<include>>
+UC03 ..> UC12 : <<include>>
+UC06 ..> UC04 : <<include>>
+UC08 ..> UC04 : <<include>>
+UC05 ..> UC02 : <<extend>>
+@enduml

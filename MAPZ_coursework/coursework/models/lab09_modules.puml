@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_TOP_DOWN()
+HIDE_STEREOTYPE()
+title Library API · статичні залежності модулів одного JAR
+Container_Boundary(api, "library-api.jar · app і worker") {
+ Component(PortalFacade, "Вхід і запуск", "app", "Контролери та планувальник")
+ Component(Loans, "Бронювання", "application", "BookingProcess та його порт")
+ Component(DataAccess, "Зберігання", "infrastructure", "JdbcLibraryStore і PrototypeStore")
+ Component(Notifications, "Сповіщення", "application", "NotificationWorker, DeliveryAttempt та MessageGateway")
+ Component(DomainModel, "Предметні типи", "domain", "Особи, каталог, резерви, позички та стани сповіщень")
+}
+ContainerDb(db, "db", "PostgreSQL 16", "Резерви й черга")
+Rel(PortalFacade, Loans, "execute / реалізує Port")
+Rel(PortalFacade, DataAccess, "reserve, cancel, processNext")
+Rel(PortalFacade, Notifications, "Створює обробник")
+Rel(PortalFacade, DomainModel, "Події та ролі")
+Rel(DataAccess, Loans, "Повертає Commit")
+Rel(DataAccess, Notifications, "process та контрольні точки")
+Rel(DataAccess, DomainModel, "Відновлює стан")
+Rel(Notifications, DomainModel, "send та recordResult")
+Rel(DataAccess, db, "Транзакції", "JDBC 5432")
+@enduml

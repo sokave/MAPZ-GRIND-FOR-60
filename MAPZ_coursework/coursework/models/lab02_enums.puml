@@ -1,0 +1,54 @@
+@startuml
+title Значення типів предметної моделі
+skinparam shadowing false
+skinparam classBackgroundColor #EFF8F8
+skinparam classBorderColor #31677A
+skinparam classAttributeIconSize 0
+enum CardStatus {
+  ACTIVE
+  BLOCKED
+  EXPIRED
+}
+enum CopyState {
+  AVAILABLE
+  RESERVED
+  LOANED
+  WITHDRAWN
+}
+enum ReservationState {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+  FULFILLED
+}
+enum Role {
+  READER
+  LIBRARIAN
+  ADMINISTRATOR
+}
+enum MessageState {
+  PENDING
+  SENT
+  RETRY
+}
+enum NotificationPhase {
+  Queued
+  Ready
+  Paused
+  WaitingResult
+  RetryWait
+  Sent
+}
+enum NotificationEvent {
+  PREPARE
+  SEND
+  PAUSE
+  RESUME
+  RECORD_RESULT
+  SCHEDULE_RETRY
+}
+Role -[hidden]down- NotificationEvent
+CardStatus -[hidden]down- NotificationPhase
+CopyState -[hidden]down- MessageState
+NotificationPhase ..> MessageState : state()
+@enduml

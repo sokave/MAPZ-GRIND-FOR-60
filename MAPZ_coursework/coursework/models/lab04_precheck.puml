@@ -1,0 +1,23 @@
+@startuml
+title UC03 · A03–A04 · попередня перевірка
+skinparam shadowing false
+skinparam activityBackgroundColor #EDF6F7
+skinparam activityBorderColor #286577
+skinparam activityDiamondBackgroundColor #FFEEC4
+start
+:A03 Знайти читача та строк квитка;
+if (R1 Є запис, доступ дозволено,\nvalidUntil ≥ today і немає позначки боргу?) then (так)
+  :A04 Порахувати активні резерви;
+  if (R2 Кількість < 3?) then (так)
+    if (R3 Немає прострочених позичок?) then (так)
+      :Передати D1 значення true;
+      stop
+    else (ні)
+    endif
+  else (ні)
+  endif
+else (ні)
+endif
+:Передати D1 значення false;
+stop
+@enduml

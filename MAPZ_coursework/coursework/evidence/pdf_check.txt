@@ -1,0 +1,4 @@
+PASS figure 2.7, page 29, vector BPMN with 75 captions
+PASS pages, text bounds, all chapter and appendix headings, and 48 linked contents entries
+PASS 114 pages, 61 main pages, 18 diagrams, 52 tables, 9 appendices and 24 references
+PASS cover and both abstracts. Report is an unsigned working copy.

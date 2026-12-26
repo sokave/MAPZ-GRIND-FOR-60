@@ -1,0 +1,854 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="library_lab10" targetNamespace="https://example.org/library/lab10" exporter="Library model generator">
+  <bpmn:message id="msg_request" name="Запит бронювання" />
+  <bpmn:message id="msg_offer" name="Умови бронювання" />
+  <bpmn:message id="msg_decision" name="Рішення читача" />
+  <bpmn:message id="msg_confirmation" name="Бронювання підтверджено" />
+  <bpmn:message id="msg_rejected" name="Відмова" />
+  <bpmn:message id="msg_cancelled" name="Завершення без резерву" />
+  <bpmn:message id="msg_error" name="Помилка збереження" />
+  <bpmn:message id="msg_work" name="Збережене повідомлення до обробки" />
+  <bpmn:message id="msg_submit" name="Запит до шлюзу" />
+  <bpmn:message id="msg_callback" name="Результат поточної спроби" />
+  <bpmn:collaboration id="collaboration">
+    <bpmn:participant id="pool_reader" name="Читач" />
+    <bpmn:participant id="pool_library" name="Сервіс бібліотеки" processRef="booking_process" />
+    <bpmn:participant id="pool_worker" name="Фоновий воркер сповіщень" processRef="worker_process" />
+    <bpmn:participant id="pool_gateway" name="Зовнішній сервіс сповіщень" />
+    <bpmn:messageFlow id="m_request" sourceRef="pool_reader" targetRef="start_booking" messageRef="msg_request" />
+    <bpmn:messageFlow id="m_offer" sourceRef="offer" targetRef="pool_reader" messageRef="msg_offer" />
+    <bpmn:messageFlow id="m_decision" sourceRef="pool_reader" targetRef="confirm" messageRef="msg_decision" />
+    <bpmn:messageFlow id="m_confirmation" sourceRef="send_confirmation" targetRef="pool_reader" messageRef="msg_confirmation" />
+    <bpmn:messageFlow id="m_rejected" sourceRef="end_rejected" targetRef="pool_reader" messageRef="msg_rejected" />
+    <bpmn:messageFlow id="m_cancelled" sourceRef="end_cancelled" targetRef="pool_reader" messageRef="msg_cancelled" />
+    <bpmn:messageFlow id="m_error" sourceRef="end_error" targetRef="pool_reader" messageRef="msg_error" />
+    <bpmn:messageFlow id="m_work" sourceRef="wake_worker" targetRef="start_worker" messageRef="msg_work" />
+    <bpmn:messageFlow id="m_submit" sourceRef="submit" targetRef="pool_gateway" messageRef="msg_submit" />
+    <bpmn:messageFlow id="m_callback" sourceRef="pool_gateway" targetRef="await_result" messageRef="msg_callback" />
+  </bpmn:collaboration>
+  <bpmn:process id="booking_process" name="Бронювання примірника" isExecutable="false">
+    <bpmn:documentation>repeatCount=0; maxRepeats=2. Commit під блокуванням повторно перевіряє право, ліміт і примірник; створює Reservation і Notification однією транзакцією. UserTask виконує читач через форму вебпорталу.</bpmn:documentation>
+    <bpmn:laneSet id="booking_lanes">
+      <bpmn:lane id="lane_portal" name="Вебпортал / взаємодія з читачем">
+        <bpmn:flowNodeRef>offer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>confirm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_confirm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>retry_choice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_retry</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>form_confirmation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>send_confirmation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end_cancelled</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_lending" name="Сервіс книговидачі">
+        <bpmn:flowNodeRef>start_booking</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>init_budget</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>entry_merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>check_reader</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_eligible</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>find_copy</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_available</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>commit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g_commit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>increment</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>and_fork</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>load_notice</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>wake_worker</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>and_join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end_booking</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end_rejected</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end_error</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start_booking" name="Запит бронювання">
+      <bpmn:outgoing>f_start</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="start_booking_definition" messageRef="msg_request" />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="init_budget" name="Ініціалізувати бюджет повторів">
+      <bpmn:incoming>f_start</bpmn:incoming>
+      <bpmn:outgoing>f_init</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="entry_merge" name="Вхід / повтор" gatewayDirection="Converging">
+      <bpmn:incoming>f_init</bpmn:incoming>
+      <bpmn:incoming>f_retry_back</bpmn:incoming>
+      <bpmn:outgoing>f_entry</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="check_reader" name="Перевірити право й ліміт читача">
+      <bpmn:incoming>f_entry</bpmn:incoming>
+      <bpmn:outgoing>f_check</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="g_eligible" name="Право чинне й резервів &lt; 3?" gatewayDirection="Diverging" default="f_eligible_no">
+      <bpmn:incoming>f_check</bpmn:incoming>
+      <bpmn:outgoing>f_eligible_yes</bpmn:outgoing>
+      <bpmn:outgoing>f_eligible_no</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="find_copy" name="Знайти доступний примірник">
+      <bpmn:incoming>f_eligible_yes</bpmn:incoming>
+      <bpmn:outgoing>f_find</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="g_available" name="Є доступний примірник?" gatewayDirection="Diverging" default="f_available_no">
+      <bpmn:incoming>f_find</bpmn:incoming>
+      <bpmn:outgoing>f_available_yes</bpmn:outgoing>
+      <bpmn:outgoing>f_available_no</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="offer" name="Надіслати умови бронювання" messageRef="msg_offer">
+      <bpmn:incoming>f_available_yes</bpmn:incoming>
+      <bpmn:outgoing>f_offer</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="confirm" name="Підтвердити умови або скасувати">
+      <bpmn:incoming>f_offer</bpmn:incoming>
+      <bpmn:outgoing>f_confirm_input</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="g_confirm" name="Читач підтвердив?" gatewayDirection="Diverging" default="f_confirm_no">
+      <bpmn:incoming>f_confirm_input</bpmn:incoming>
+      <bpmn:outgoing>f_confirm_yes</bpmn:outgoing>
+      <bpmn:outgoing>f_confirm_no</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="commit" name="Атомарно зберегти резерв і Notification">
+      <bpmn:incoming>f_confirm_yes</bpmn:incoming>
+      <bpmn:outgoing>f_commit</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="g_commit" name="Результат транзакції?" gatewayDirection="Diverging" default="f_commit_error">
+      <bpmn:incoming>f_commit</bpmn:incoming>
+      <bpmn:outgoing>f_commit_saved</bpmn:outgoing>
+      <bpmn:outgoing>f_commit_conflict</bpmn:outgoing>
+      <bpmn:outgoing>f_commit_denied</bpmn:outgoing>
+      <bpmn:outgoing>f_commit_error</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="retry_choice" name="Обрати інший примірник або завершити">
+      <bpmn:incoming>f_commit_conflict</bpmn:incoming>
+      <bpmn:outgoing>f_retry_input</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="g_retry" name="Повторити й repeatCount &lt; 2?" gatewayDirection="Diverging" default="f_retry_no">
+      <bpmn:documentation>Бюджет діє всередині одного виклику execute. Початкове значення repeatCount = 0. Вебадаптер повертає retryRequested = false.</bpmn:documentation>
+      <bpmn:incoming>f_retry_input</bpmn:incoming>
+      <bpmn:outgoing>f_retry_yes</bpmn:outgoing>
+      <bpmn:outgoing>f_retry_no</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="increment" name="Збільшити repeatCount на 1">
+      <bpmn:incoming>f_retry_yes</bpmn:incoming>
+      <bpmn:outgoing>f_retry_back</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:parallelGateway id="and_fork" name="Паралельне завершення" gatewayDirection="Diverging">
+      <bpmn:incoming>f_commit_saved</bpmn:incoming>
+      <bpmn:outgoing>f_fork_ui</bpmn:outgoing>
+      <bpmn:outgoing>f_fork_notice</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:serviceTask id="form_confirmation" name="Сформувати підтвердження">
+      <bpmn:incoming>f_fork_ui</bpmn:incoming>
+      <bpmn:outgoing>f_ui_send</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="send_confirmation" name="Надіслати номер і строк резерву" messageRef="msg_confirmation">
+      <bpmn:incoming>f_ui_send</bpmn:incoming>
+      <bpmn:outgoing>f_ui_join</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:serviceTask id="load_notice" name="Взяти збережене повідомлення">
+      <bpmn:incoming>f_fork_notice</bpmn:incoming>
+      <bpmn:outgoing>f_notice_wake</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="wake_worker" name="Передати збережене завдання воркеру" messageRef="msg_work">
+      <bpmn:documentation>Логічний сигнал означає видимість запису notifications після commit. Обробка шлюзом не входить до локального AND.</bpmn:documentation>
+      <bpmn:incoming>f_notice_wake</bpmn:incoming>
+      <bpmn:outgoing>f_notice_join</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:parallelGateway id="and_join" name="Обидві локальні гілки завершені" gatewayDirection="Converging">
+      <bpmn:incoming>f_ui_join</bpmn:incoming>
+      <bpmn:incoming>f_notice_join</bpmn:incoming>
+      <bpmn:outgoing>f_join_end</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:endEvent id="end_booking" name="Бронювання завершено">
+      <bpmn:incoming>f_join_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="end_rejected" name="Відмова: читача повідомлено">
+      <bpmn:incoming>f_eligible_no</bpmn:incoming>
+      <bpmn:incoming>f_available_no</bpmn:incoming>
+      <bpmn:incoming>f_commit_denied</bpmn:incoming>
+      <bpmn:messageEventDefinition id="end_rejected_definition" messageRef="msg_rejected" />
+    </bpmn:endEvent>
+    <bpmn:endEvent id="end_cancelled" name="Завершено без нового резерву">
+      <bpmn:incoming>f_confirm_no</bpmn:incoming>
+      <bpmn:incoming>f_retry_no</bpmn:incoming>
+      <bpmn:messageEventDefinition id="end_cancelled_definition" messageRef="msg_cancelled" />
+    </bpmn:endEvent>
+    <bpmn:endEvent id="end_error" name="Помилка: резерв не створено">
+      <bpmn:incoming>f_commit_error</bpmn:incoming>
+      <bpmn:messageEventDefinition id="end_error_definition" messageRef="msg_error" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_start" sourceRef="start_booking" targetRef="init_budget" />
+    <bpmn:sequenceFlow id="f_init" sourceRef="init_budget" targetRef="entry_merge" />
+    <bpmn:sequenceFlow id="f_entry" sourceRef="entry_merge" targetRef="check_reader" />
+    <bpmn:sequenceFlow id="f_check" sourceRef="check_reader" targetRef="g_eligible" />
+    <bpmn:sequenceFlow id="f_eligible_yes" sourceRef="g_eligible" targetRef="find_copy" name="так">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">eligible</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_eligible_no" sourceRef="g_eligible" targetRef="end_rejected" name="ні" />
+    <bpmn:sequenceFlow id="f_find" sourceRef="find_copy" targetRef="g_available" />
+    <bpmn:sequenceFlow id="f_available_yes" sourceRef="g_available" targetRef="offer" name="так">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">available</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_available_no" sourceRef="g_available" targetRef="end_rejected" name="ні" />
+    <bpmn:sequenceFlow id="f_offer" sourceRef="offer" targetRef="confirm" />
+    <bpmn:sequenceFlow id="f_confirm_input" sourceRef="confirm" targetRef="g_confirm" />
+    <bpmn:sequenceFlow id="f_confirm_yes" sourceRef="g_confirm" targetRef="commit" name="так">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">confirmed</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_confirm_no" sourceRef="g_confirm" targetRef="end_cancelled" name="ні" />
+    <bpmn:sequenceFlow id="f_commit" sourceRef="commit" targetRef="g_commit" />
+    <bpmn:sequenceFlow id="f_commit_saved" sourceRef="g_commit" targetRef="and_fork" name="SAVED">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">commitResult = 'SAVED'</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_commit_conflict" sourceRef="g_commit" targetRef="retry_choice" name="CONFLICT">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">commitResult = 'CONFLICT'</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_commit_denied" sourceRef="g_commit" targetRef="end_rejected" name="DENIED">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">commitResult = 'DENIED'</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_commit_error" sourceRef="g_commit" targetRef="end_error" name="ERROR" />
+    <bpmn:sequenceFlow id="f_retry_input" sourceRef="retry_choice" targetRef="g_retry" />
+    <bpmn:sequenceFlow id="f_retry_yes" sourceRef="g_retry" targetRef="increment" name="так">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">retryRequested and repeatCount &lt; 2</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="f_retry_no" sourceRef="g_retry" targetRef="end_cancelled" name="ні / ліміт" />
+    <bpmn:sequenceFlow id="f_retry_back" sourceRef="increment" targetRef="entry_merge" />
+    <bpmn:sequenceFlow id="f_fork_ui" sourceRef="and_fork" targetRef="form_confirmation" />
+    <bpmn:sequenceFlow id="f_ui_send" sourceRef="form_confirmation" targetRef="send_confirmation" />
+    <bpmn:sequenceFlow id="f_ui_join" sourceRef="send_confirmation" targetRef="and_join" />
+    <bpmn:sequenceFlow id="f_fork_notice" sourceRef="and_fork" targetRef="load_notice" />
+    <bpmn:sequenceFlow id="f_notice_wake" sourceRef="load_notice" targetRef="wake_worker" />
+    <bpmn:sequenceFlow id="f_notice_join" sourceRef="wake_worker" targetRef="and_join" />
+    <bpmn:sequenceFlow id="f_join_end" sourceRef="and_join" targetRef="end_booking" />
+  </bpmn:process>
+  <bpmn:process id="worker_process" name="Один запуск воркера" isExecutable="false">
+    <bpmn:documentation>Коректне збережене повідомлення; localTries=0, maxLocalTries=3. prepare виконується тільки для Queued, після нього snapshot перечитується. canStart означає Ready або RetryWait за виключного володіння обробкою; start_attempt для RetryWait виконує awaitDue перед send, включно з першим повтором нового запуску. start_attempt і submit є двома частинами однієї спроби send/dispatch, без подвійного надсилання. Один власник обробки на повідомлення; callback корелюється за id та номером спроби. DEFERRED зберігає RETRY для нового запуску; не є гарантією SENT за постійної відмови.</bpmn:documentation>
+    <bpmn:startEvent id="start_worker" name="Завдання з вихідної черги">
+      <bpmn:documentation>У конфігурації Compose запис вибирає WorkerTick.poll через processNext. Базова затримка між запусками становить 1000 мс.</bpmn:documentation>
+      <bpmn:outgoing>w_start</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="start_worker_definition" messageRef="msg_work" />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="prepare" name="Захопити роботу; snapshot; підготувати Queued">
+      <bpmn:incoming>w_start</bpmn:incoming>
+      <bpmn:outgoing>w_prepare</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="g_ready" name="Поточна фаза дозволяє старт?" gatewayDirection="Diverging" default="w_ready_no">
+      <bpmn:incoming>w_prepare</bpmn:incoming>
+      <bpmn:outgoing>w_ready_yes</bpmn:outgoing>
+      <bpmn:outgoing>w_ready_no</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="end_not_ready" name="NOT_READY: стан не змінюється">
+      <bpmn:incoming>w_ready_no</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="start_attempt" name="Дочекатися строку за потреби; почати спробу">
+      <bpmn:incoming>w_ready_yes</bpmn:incoming>
+      <bpmn:incoming>w_retry</bpmn:incoming>
+      <bpmn:outgoing>w_attempt</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="submit" name="Надіслати поточну спробу шлюзу" messageRef="msg_submit">
+      <bpmn:incoming>w_attempt</bpmn:incoming>
+      <bpmn:outgoing>w_submit</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:receiveTask id="await_result" name="Дочекатися поточного результату" messageRef="msg_callback">
+      <bpmn:incoming>w_submit</bpmn:incoming>
+      <bpmn:outgoing>w_receive</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:boundaryEvent id="timeout" name="Тайм-аут 30 с" attachedToRef="await_result" cancelActivity="true">
+      <bpmn:outgoing>w_timeout</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="timeout_definition">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT30S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:exclusiveGateway id="g_result" name="Сервіс прийняв?" gatewayDirection="Diverging" default="w_result_no">
+      <bpmn:incoming>w_receive</bpmn:incoming>
+      <bpmn:outgoing>w_result_yes</bpmn:outgoing>
+      <bpmn:outgoing>w_result_no</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="record_success" name="Зафіксувати SENT">
+      <bpmn:incoming>w_result_yes</bpmn:incoming>
+      <bpmn:outgoing>w_success_end</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="end_sent" name="Повідомлення прийнято сервісом">
+      <bpmn:incoming>w_success_end</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="failure_merge" name="Відмова або тайм-аут" gatewayDirection="Converging">
+      <bpmn:incoming>w_result_no</bpmn:incoming>
+      <bpmn:incoming>w_timeout</bpmn:incoming>
+      <bpmn:outgoing>w_failure_merge</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="record_failure" name="Зафіксувати RETRY; retryAt = now + 5 хв">
+      <bpmn:incoming>w_failure_merge</bpmn:incoming>
+      <bpmn:outgoing>w_failure</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="g_budget" name="localTries &lt; 3?" gatewayDirection="Diverging" default="w_budget_no">
+      <bpmn:documentation>localTries обнуляється для нового виклику process. Загальний лічильник Notification.attempts зберігається.</bpmn:documentation>
+      <bpmn:incoming>w_failure</bpmn:incoming>
+      <bpmn:outgoing>w_budget_yes</bpmn:outgoing>
+      <bpmn:outgoing>w_budget_no</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateCatchEvent id="retry_timer" name="Дочекатися retryAt">
+      <bpmn:incoming>w_budget_yes</bpmn:incoming>
+      <bpmn:outgoing>w_retry</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="retry_timer_definition">
+        <bpmn:timeDate xsi:type="bpmn:tFormalExpression">${retryAt}</bpmn:timeDate>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="end_deferred" name="DEFERRED: запис залишається в черзі">
+      <bpmn:incoming>w_budget_no</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="w_start" sourceRef="start_worker" targetRef="prepare" />
+    <bpmn:sequenceFlow id="w_prepare" sourceRef="prepare" targetRef="g_ready" />
+    <bpmn:sequenceFlow id="w_ready_yes" sourceRef="g_ready" targetRef="start_attempt" name="так">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">canStart</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="w_ready_no" sourceRef="g_ready" targetRef="end_not_ready" name="ні" />
+    <bpmn:sequenceFlow id="w_attempt" sourceRef="start_attempt" targetRef="submit" />
+    <bpmn:sequenceFlow id="w_submit" sourceRef="submit" targetRef="await_result" />
+    <bpmn:sequenceFlow id="w_receive" sourceRef="await_result" targetRef="g_result" />
+    <bpmn:sequenceFlow id="w_result_yes" sourceRef="g_result" targetRef="record_success" name="так">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">ok</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="w_result_no" sourceRef="g_result" targetRef="failure_merge" name="ні" />
+    <bpmn:sequenceFlow id="w_success_end" sourceRef="record_success" targetRef="end_sent" />
+    <bpmn:sequenceFlow id="w_timeout" sourceRef="timeout" targetRef="failure_merge" />
+    <bpmn:sequenceFlow id="w_failure_merge" sourceRef="failure_merge" targetRef="record_failure" />
+    <bpmn:sequenceFlow id="w_failure" sourceRef="record_failure" targetRef="g_budget" />
+    <bpmn:sequenceFlow id="w_budget_yes" sourceRef="g_budget" targetRef="retry_timer" name="так">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">localTries &lt; 3</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="w_budget_no" sourceRef="g_budget" targetRef="end_deferred" name="ні" />
+    <bpmn:sequenceFlow id="w_retry" sourceRef="retry_timer" targetRef="start_attempt" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="library_diagram">
+    <bpmndi:BPMNPlane id="library_plane" bpmnElement="collaboration">
+      <bpmndi:BPMNShape id="pool_reader_di" bpmnElement="pool_reader" isHorizontal="true" bioc:stroke="#253E50" bioc:fill="#E7F1F4">
+        <dc:Bounds x="60" y="20" width="2840" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pool_library_di" bpmnElement="pool_library" isHorizontal="true" bioc:stroke="#253E50" bioc:fill="#FFFFFF">
+        <dc:Bounds x="60" y="170" width="2840" height="780" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pool_worker_di" bpmnElement="pool_worker" isHorizontal="true" bioc:stroke="#253E50" bioc:fill="#FFFFFF">
+        <dc:Bounds x="60" y="1080" width="2840" height="590" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="pool_gateway_di" bpmnElement="pool_gateway" isHorizontal="true" bioc:stroke="#253E50" bioc:fill="#E7F1F4">
+        <dc:Bounds x="60" y="1740" width="2840" height="70" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_portal_di" bpmnElement="lane_portal" isHorizontal="true" bioc:stroke="#253E50" bioc:fill="#FFFFFF">
+        <dc:Bounds x="90" y="170" width="2810" height="360" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_lending_di" bpmnElement="lane_lending" isHorizontal="true" bioc:stroke="#253E50" bioc:fill="#FFFFFF">
+        <dc:Bounds x="90" y="530" width="2810" height="420" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_booking_di" bpmnElement="start_booking" bioc:stroke="#006A61" bioc:fill="#ECFAF6">
+        <dc:Bounds x="158" y="647" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="126" y="714" width="119" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="init_budget_di" bpmnElement="init_budget" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="224" y="625" width="164" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="entry_merge_di" bpmnElement="entry_merge" isMarkerVisible="true" bioc:stroke="#815414" bioc:fill="#FFF7DD">
+        <dc:Bounds x="413" y="640" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="388" y="608" width="100" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="check_reader_di" bpmnElement="check_reader" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="486" y="625" width="164" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_eligible_di" bpmnElement="g_eligible" isMarkerVisible="true" bioc:stroke="#815414" bioc:fill="#FFF7DD">
+        <dc:Bounds x="693" y="640" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="653" y="595" width="110" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="find_copy_di" bpmnElement="find_copy" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="783" y="625" width="164" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_available_di" bpmnElement="g_available" isMarkerVisible="true" bioc:stroke="#815414" bioc:fill="#FFF7DD">
+        <dc:Bounds x="985" y="640" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1025" y="602" width="156" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="offer_di" bpmnElement="offer" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="1068" y="320" width="164" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="confirm_di" bpmnElement="confirm" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="1268" y="320" width="164" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_confirm_di" bpmnElement="g_confirm" isMarkerVisible="true" bioc:stroke="#815414" bioc:fill="#FFF7DD">
+        <dc:Bounds x="1475" y="335" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1443" y="310" width="114" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="commit_di" bpmnElement="commit" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="1608" y="625" width="164" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_commit_di" bpmnElement="g_commit" isMarkerVisible="true" bioc:stroke="#815414" bioc:fill="#FFF7DD">
+        <dc:Bounds x="1870" y="640" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1757" y="601" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="retry_choice_di" bpmnElement="retry_choice" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="1740" y="320" width="164" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_retry_di" bpmnElement="g_retry" isMarkerVisible="true" bioc:stroke="#815414" bioc:fill="#FFF7DD">
+        <dc:Bounds x="1965" y="335" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1854" y="406" width="123" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="increment_di" bpmnElement="increment" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="2017" y="785" width="186" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="and_fork_di" bpmnElement="and_fork" bioc:stroke="#815414" bioc:fill="#FFF7DD">
+        <dc:Bounds x="2135" y="640" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2095" y="718" width="130" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="form_confirmation_di" bpmnElement="form_confirmation" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="2223" y="320" width="164" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="send_confirmation_di" bpmnElement="send_confirmation" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="2433" y="320" width="164" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="load_notice_di" bpmnElement="load_notice" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="2223" y="625" width="164" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="wake_worker_di" bpmnElement="wake_worker" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="2433" y="625" width="164" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="and_join_di" bpmnElement="and_join" bioc:stroke="#815414" bioc:fill="#FFF7DD">
+        <dc:Bounds x="2645" y="640" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2610" y="718" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_booking_di" bpmnElement="end_booking" bioc:stroke="#006A61" bioc:fill="#E7FAF1">
+        <dc:Bounds x="2772" y="647" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2738" y="718" width="104" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_rejected_di" bpmnElement="end_rejected" bioc:stroke="#253E50" bioc:fill="#FFFFFF">
+        <dc:Bounds x="833" y="807" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="776" y="858" width="151" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_cancelled_di" bpmnElement="end_cancelled" bioc:stroke="#253E50" bioc:fill="#FFFFFF">
+        <dc:Bounds x="1627" y="342" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1565" y="394" width="161" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_error_di" bpmnElement="end_error" bioc:stroke="#253E50" bioc:fill="#FFFFFF">
+        <dc:Bounds x="1877" y="807" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1810" y="858" width="171" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_worker_di" bpmnElement="start_worker" bioc:stroke="#006A61" bioc:fill="#ECFAF6">
+        <dc:Bounds x="158" y="1302" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="117" y="1379" width="146" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="prepare_di" bpmnElement="prepare" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="263" y="1276" width="194" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_ready_di" bpmnElement="g_ready" isMarkerVisible="true" bioc:stroke="#815414" bioc:fill="#FFF7DD">
+        <dc:Bounds x="555" y="1295" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="516" y="1360" width="129" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_not_ready_di" bpmnElement="end_not_ready" bioc:stroke="#253E50" bioc:fill="#FFFFFF">
+        <dc:Bounds x="562" y="1154" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="618" y="1161" width="223" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_attempt_di" bpmnElement="start_attempt" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="726" y="1276" width="208" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="submit_di" bpmnElement="submit" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="1020" y="1276" width="190" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="await_result_di" bpmnElement="await_result" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="1320" y="1276" width="210" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="timeout_di" bpmnElement="timeout" bioc:stroke="#784820" bioc:fill="#FFF7E5">
+        <dc:Bounds x="1482" y="1346" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1519" y="1392" width="109" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_result_di" bpmnElement="g_result" isMarkerVisible="true" bioc:stroke="#815414" bioc:fill="#FFF7DD">
+        <dc:Bounds x="1695" y="1295" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1648" y="1263" width="145" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="record_success_di" bpmnElement="record_success" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="1945" y="1178" width="200" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_sent_di" bpmnElement="end_sent" bioc:stroke="#006A61" bioc:fill="#E7FAF1">
+        <dc:Bounds x="2272" y="1200" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2325" y="1208" width="199" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="failure_merge_di" bpmnElement="failure_merge" isMarkerVisible="true" bioc:stroke="#815414" bioc:fill="#FFF7DD">
+        <dc:Bounds x="1695" y="1469" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1648" y="1536" width="144" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="record_failure_di" bpmnElement="record_failure" bioc:stroke="#17495D" bioc:fill="#EFF7F8">
+        <dc:Bounds x="1950" y="1450" width="190" height="88" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="g_budget_di" bpmnElement="g_budget" isMarkerVisible="true" bioc:stroke="#815414" bioc:fill="#FFF7DD">
+        <dc:Bounds x="2265" y="1469" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2230" y="1536" width="120" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="retry_timer_di" bpmnElement="retry_timer" bioc:stroke="#784820" bioc:fill="#FFF7E5">
+        <dc:Bounds x="2577" y="1476" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2635" y="1487" width="132" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_deferred_di" bpmnElement="end_deferred" bioc:stroke="#253E50" bioc:fill="#FFFFFF">
+        <dc:Bounds x="2577" y="1297" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2626" y="1302" width="209" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f_start_di" bpmnElement="f_start" bioc:stroke="#253E50">
+        <di:waypoint x="194" y="665" />
+        <di:waypoint x="224" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_init_di" bpmnElement="f_init" bioc:stroke="#253E50">
+        <di:waypoint x="388" y="665" />
+        <di:waypoint x="413" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_entry_di" bpmnElement="f_entry" bioc:stroke="#253E50">
+        <di:waypoint x="463" y="665" />
+        <di:waypoint x="486" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_check_di" bpmnElement="f_check" bioc:stroke="#253E50">
+        <di:waypoint x="650" y="665" />
+        <di:waypoint x="693" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_eligible_yes_di" bpmnElement="f_eligible_yes" bioc:stroke="#253E50">
+        <di:waypoint x="743" y="665" />
+        <di:waypoint x="783" y="665" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="738" y="642" width="34" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_eligible_no_di" bpmnElement="f_eligible_no" bioc:stroke="#253E50">
+        <di:waypoint x="718" y="690" />
+        <di:waypoint x="718" y="825" />
+        <di:waypoint x="833" y="825" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="685" y="750" width="27" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_find_di" bpmnElement="f_find" bioc:stroke="#253E50">
+        <di:waypoint x="947" y="665" />
+        <di:waypoint x="985" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_available_yes_di" bpmnElement="f_available_yes" bioc:stroke="#253E50">
+        <di:waypoint x="1010" y="640" />
+        <di:waypoint x="1010" y="465" />
+        <di:waypoint x="1150" y="465" />
+        <di:waypoint x="1150" y="400" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1066" y="441" width="40" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_available_no_di" bpmnElement="f_available_no" bioc:stroke="#253E50">
+        <di:waypoint x="1010" y="690" />
+        <di:waypoint x="1010" y="762" />
+        <di:waypoint x="851" y="762" />
+        <di:waypoint x="851" y="807" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1016" y="719" width="32" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_offer_di" bpmnElement="f_offer" bioc:stroke="#253E50">
+        <di:waypoint x="1232" y="360" />
+        <di:waypoint x="1268" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_confirm_input_di" bpmnElement="f_confirm_input" bioc:stroke="#253E50">
+        <di:waypoint x="1432" y="360" />
+        <di:waypoint x="1475" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_confirm_yes_di" bpmnElement="f_confirm_yes" bioc:stroke="#253E50">
+        <di:waypoint x="1500" y="385" />
+        <di:waypoint x="1500" y="567" />
+        <di:waypoint x="1690" y="567" />
+        <di:waypoint x="1690" y="625" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1456" y="456" width="37" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_confirm_no_di" bpmnElement="f_confirm_no" bioc:stroke="#253E50">
+        <di:waypoint x="1525" y="360" />
+        <di:waypoint x="1627" y="360" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1560" y="338" width="28" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_commit_di" bpmnElement="f_commit" bioc:stroke="#253E50">
+        <di:waypoint x="1772" y="665" />
+        <di:waypoint x="1870" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_commit_saved_di" bpmnElement="f_commit_saved" bioc:stroke="#253E50">
+        <di:waypoint x="1920" y="665" />
+        <di:waypoint x="2135" y="665" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2049" y="643" width="58" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_commit_conflict_di" bpmnElement="f_commit_conflict" bioc:stroke="#253E50">
+        <di:waypoint x="1895" y="640" />
+        <di:waypoint x="1895" y="455" />
+        <di:waypoint x="1822" y="455" />
+        <di:waypoint x="1822" y="400" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1824" y="471" width="78" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_commit_denied_di" bpmnElement="f_commit_denied" bioc:stroke="#253E50">
+        <di:waypoint x="1882.5" y="677.5" />
+        <di:waypoint x="1828" y="732" />
+        <di:waypoint x="1828" y="825" />
+        <di:waypoint x="869" y="825" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1634" y="802" width="68" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_commit_error_di" bpmnElement="f_commit_error" bioc:stroke="#253E50">
+        <di:waypoint x="1895" y="690" />
+        <di:waypoint x="1895" y="807" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1901" y="753" width="49" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_retry_input_di" bpmnElement="f_retry_input" bioc:stroke="#253E50">
+        <di:waypoint x="1904" y="360" />
+        <di:waypoint x="1965" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_retry_yes_di" bpmnElement="f_retry_yes" bioc:stroke="#253E50">
+        <di:waypoint x="1990" y="385" />
+        <di:waypoint x="1990" y="825" />
+        <di:waypoint x="2017" y="825" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1995" y="552" width="39" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_retry_no_di" bpmnElement="f_retry_no" bioc:stroke="#253E50">
+        <di:waypoint x="1990" y="335" />
+        <di:waypoint x="1990" y="265" />
+        <di:waypoint x="1700" y="265" />
+        <di:waypoint x="1700" y="360" />
+        <di:waypoint x="1663" y="360" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1799" y="242" width="73" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_retry_back_di" bpmnElement="f_retry_back" bioc:stroke="#253E50">
+        <di:waypoint x="2110" y="865" />
+        <di:waypoint x="2110" y="914" />
+        <di:waypoint x="438" y="914" />
+        <di:waypoint x="438" y="690" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_fork_ui_di" bpmnElement="f_fork_ui" bioc:stroke="#253E50">
+        <di:waypoint x="2160" y="640" />
+        <di:waypoint x="2160" y="360" />
+        <di:waypoint x="2223" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_ui_send_di" bpmnElement="f_ui_send" bioc:stroke="#253E50">
+        <di:waypoint x="2387" y="360" />
+        <di:waypoint x="2433" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_ui_join_di" bpmnElement="f_ui_join" bioc:stroke="#253E50">
+        <di:waypoint x="2597" y="360" />
+        <di:waypoint x="2670" y="360" />
+        <di:waypoint x="2670" y="640" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_fork_notice_di" bpmnElement="f_fork_notice" bioc:stroke="#253E50">
+        <di:waypoint x="2185" y="665" />
+        <di:waypoint x="2223" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_notice_wake_di" bpmnElement="f_notice_wake" bioc:stroke="#253E50">
+        <di:waypoint x="2387" y="665" />
+        <di:waypoint x="2433" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_notice_join_di" bpmnElement="f_notice_join" bioc:stroke="#253E50">
+        <di:waypoint x="2597" y="665" />
+        <di:waypoint x="2645" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f_join_end_di" bpmnElement="f_join_end" bioc:stroke="#253E50">
+        <di:waypoint x="2695" y="665" />
+        <di:waypoint x="2772" y="665" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_start_di" bpmnElement="w_start" bioc:stroke="#253E50">
+        <di:waypoint x="194" y="1320" />
+        <di:waypoint x="263" y="1320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_prepare_di" bpmnElement="w_prepare" bioc:stroke="#253E50">
+        <di:waypoint x="457" y="1320" />
+        <di:waypoint x="555" y="1320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_ready_yes_di" bpmnElement="w_ready_yes" bioc:stroke="#253E50">
+        <di:waypoint x="605" y="1320" />
+        <di:waypoint x="726" y="1320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="645" y="1297" width="37" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_ready_no_di" bpmnElement="w_ready_no" bioc:stroke="#253E50">
+        <di:waypoint x="580" y="1295" />
+        <di:waypoint x="580" y="1190" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="589" y="1237" width="24" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_attempt_di" bpmnElement="w_attempt" bioc:stroke="#253E50">
+        <di:waypoint x="934" y="1320" />
+        <di:waypoint x="1020" y="1320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_submit_di" bpmnElement="w_submit" bioc:stroke="#253E50">
+        <di:waypoint x="1210" y="1320" />
+        <di:waypoint x="1320" y="1320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_receive_di" bpmnElement="w_receive" bioc:stroke="#253E50">
+        <di:waypoint x="1530" y="1320" />
+        <di:waypoint x="1695" y="1320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_result_yes_di" bpmnElement="w_result_yes" bioc:stroke="#253E50">
+        <di:waypoint x="1745" y="1320" />
+        <di:waypoint x="1850" y="1320" />
+        <di:waypoint x="1850" y="1218" />
+        <di:waypoint x="1945" y="1218" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1780" y="1297" width="40" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_result_no_di" bpmnElement="w_result_no" bioc:stroke="#253E50">
+        <di:waypoint x="1720" y="1345" />
+        <di:waypoint x="1720" y="1469" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1727" y="1395" width="28" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_success_end_di" bpmnElement="w_success_end" bioc:stroke="#253E50">
+        <di:waypoint x="2145" y="1218" />
+        <di:waypoint x="2272" y="1218" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_timeout_di" bpmnElement="w_timeout" bioc:stroke="#253E50">
+        <di:waypoint x="1500" y="1382" />
+        <di:waypoint x="1500" y="1494" />
+        <di:waypoint x="1695" y="1494" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_failure_merge_di" bpmnElement="w_failure_merge" bioc:stroke="#253E50">
+        <di:waypoint x="1745" y="1494" />
+        <di:waypoint x="1950" y="1494" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_failure_di" bpmnElement="w_failure" bioc:stroke="#253E50">
+        <di:waypoint x="2140" y="1494" />
+        <di:waypoint x="2265" y="1494" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_budget_yes_di" bpmnElement="w_budget_yes" bioc:stroke="#253E50">
+        <di:waypoint x="2315" y="1494" />
+        <di:waypoint x="2577" y="1494" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2420" y="1470" width="40" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_budget_no_di" bpmnElement="w_budget_no" bioc:stroke="#253E50">
+        <di:waypoint x="2290" y="1469" />
+        <di:waypoint x="2290" y="1370" />
+        <di:waypoint x="2595" y="1370" />
+        <di:waypoint x="2595" y="1333" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2425" y="1346" width="30" height="28" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="w_retry_di" bpmnElement="w_retry" bioc:stroke="#253E50">
+        <di:waypoint x="2595" y="1512" />
+        <di:waypoint x="2595" y="1625" />
+        <di:waypoint x="830" y="1625" />
+        <di:waypoint x="830" y="1364" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_request_di" bpmnElement="m_request" bioc:stroke="#145987">
+        <di:waypoint x="446" y="90" />
+        <di:waypoint x="446" y="366" />
+        <di:waypoint x="176" y="366" />
+        <di:waypoint x="176" y="647" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_offer_di" bpmnElement="m_offer" bioc:stroke="#145987">
+        <di:waypoint x="1150" y="320" />
+        <di:waypoint x="1150" y="222" />
+        <di:waypoint x="948" y="222" />
+        <di:waypoint x="948" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_decision_di" bpmnElement="m_decision" bioc:stroke="#145987">
+        <di:waypoint x="1170" y="90" />
+        <di:waypoint x="1170" y="222" />
+        <di:waypoint x="1350" y="222" />
+        <di:waypoint x="1350" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_confirmation_di" bpmnElement="m_confirmation" bioc:stroke="#145987">
+        <di:waypoint x="2515" y="320" />
+        <di:waypoint x="2515" y="222" />
+        <di:waypoint x="2750" y="222" />
+        <di:waypoint x="2750" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_rejected_di" bpmnElement="m_rejected" bioc:stroke="#145987">
+        <di:waypoint x="838.3" y="812.3" />
+        <di:waypoint x="775" y="749" />
+        <di:waypoint x="775" y="475" />
+        <di:waypoint x="520" y="475" />
+        <di:waypoint x="520" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_cancelled_di" bpmnElement="m_cancelled" bioc:stroke="#145987">
+        <di:waypoint x="1645" y="342" />
+        <di:waypoint x="1645" y="220" />
+        <di:waypoint x="1430" y="220" />
+        <di:waypoint x="1430" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_error_di" bpmnElement="m_error" bioc:stroke="#145987">
+        <di:waypoint x="1913" y="825" />
+        <di:waypoint x="1956" y="825" />
+        <di:waypoint x="1956" y="482" />
+        <di:waypoint x="2182" y="482" />
+        <di:waypoint x="2182" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_work_di" bpmnElement="m_work" bioc:stroke="#145987">
+        <di:waypoint x="2515" y="705" />
+        <di:waypoint x="2515" y="997" />
+        <di:waypoint x="176" y="997" />
+        <di:waypoint x="176" y="1302" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_submit_di" bpmnElement="m_submit" bioc:stroke="#145987">
+        <di:waypoint x="1115" y="1364" />
+        <di:waypoint x="1115" y="1540" />
+        <di:waypoint x="905" y="1540" />
+        <di:waypoint x="905" y="1740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="m_callback_di" bpmnElement="m_callback" bioc:stroke="#145987">
+        <di:waypoint x="1650" y="1740" />
+        <di:waypoint x="1650" y="1540" />
+        <di:waypoint x="1370" y="1540" />
+        <di:waypoint x="1370" y="1364" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

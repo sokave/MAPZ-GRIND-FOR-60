@@ -1,0 +1,59 @@
+@startuml
+title Резерв чинний після невдалої спроби надсилання · 10:05 UTC
+skinparam shadowing false
+skinparam objectBackgroundColor #EDF7F7
+skinparam objectBorderColor #21566E
+skinparam ArrowColor #36576C
+object "<u>reader1 : Reader</u>" as reader1 {
+  id = 00000000-0000-0000-0000-000000000001
+  fullName = "Олена Коваль"
+  email = "reader@example.org"
+  roles = {READER}
+  joinedOn = 2023-09-01
+  blocked = false
+  reservationLimit = 3
+  loanLimit = 5
+}
+object "<u>card1 : LibraryCard</u>" as card1 {
+  number = "LIB-2023-0042"
+  validUntil = 2027-08-31
+  status = ACTIVE
+}
+object "<u>hold1 : Reservation</u>" as hold1 {
+  id = 00000000-0000-0000-0000-000000000002
+  createdAt = 2026-10-23T10:00:00Z
+  expiresAt = 2026-10-25T10:00:00Z
+  state = ACTIVE
+}
+object "<u>copy42 : Copy</u>" as copy42 {
+  inventoryNo = "BK-0042"
+  state = RESERVED
+  location = "Абонемент 1"
+  circulating = true
+}
+object "<u>book1 : Edition</u>" as book1 {
+  id = 00000000-0000-0000-0000-000000000003
+  title = "Лісова пісня"
+  author = "Леся Українка"
+  keywords = {"драма", "поезія"}
+  downloadAllowed = false
+}
+object "<u>notice1 : Notification</u>" as notice1 #FFF3D6 {
+  id = 00000000-0000-0000-0000-000000000004
+  recipient = "reader@example.org"
+  text = "Підтверджено резерв …0002"
+  phase = RetryWait
+  state = RETRY
+  attempts = 1
+  retryAt = 2026-10-23T10:10:00Z
+  resumeTo = null
+  prepared = true
+  awaiting = false
+  finished = false
+}
+reader1 *-right- card1
+reader1 -down- hold1
+hold1 -right- copy42
+copy42 -down- book1
+hold1 -down- notice1
+@enduml

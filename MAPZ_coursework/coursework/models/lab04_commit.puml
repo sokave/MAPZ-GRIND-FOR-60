@@ -1,0 +1,38 @@
+@startuml
+title UC03 · A09 · транзакція резервування
+skinparam shadowing false
+skinparam activityBackgroundColor #EDF6F7
+skinparam activityBorderColor #286577
+skinparam activityDiamondBackgroundColor #FFEEC4
+start
+:Відкрити транзакцію і заблокувати читача;
+if (C1 Читач існує?) then (так)
+  :Заблокувати примірник;
+  if (C2 Є примірник зі станом AVAILABLE?) then (так)
+    if (C3 Повторна перевірка права успішна?) then (так)
+      :Записати резерв і зайняти примірник;
+      :Додати Notification у фазі Queued;
+      switch (C4 Результат запису)
+       case (успіх)
+        :Зафіксувати обидва записи · SAVED;
+        stop
+       case (порушення цілісності)
+        :Відкотити транзакцію · CONFLICT;
+        stop
+       case (інша помилка)
+        :Відкотити транзакцію · ERROR;
+        stop
+      endswitch
+    else (ні)
+      :Завершити без запису · DENIED;
+      stop
+    endif
+  else (ні)
+    :Завершити без запису · CONFLICT;
+    stop
+  endif
+else (ні)
+  :Завершити без запису · DENIED;
+  stop
+endif
+@enduml

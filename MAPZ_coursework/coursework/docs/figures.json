@@ -1,0 +1,104 @@
+[
+  {
+    "chapter": 1,
+    "number": "1.1",
+    "name": "lab01_usecase",
+    "title": "Варіанти використання системи бібліотеки"
+  },
+  {
+    "chapter": 2,
+    "number": "2.1",
+    "name": "lab02_classes",
+    "title": "Предметні класи та обмеження резервування"
+  },
+  {
+    "chapter": 2,
+    "number": "2.2",
+    "name": "lab02_enums",
+    "title": "Стани, події та ролі"
+  },
+  {
+    "chapter": 2,
+    "number": "2.3",
+    "name": "lab02_contracts",
+    "title": "Серверні контракти й тимчасовий адаптер"
+  },
+  {
+    "chapter": 2,
+    "number": "2.4",
+    "name": "lab03_objects",
+    "title": "Чинне бронювання у фазі повторного надсилання"
+  },
+  {
+    "chapter": 2,
+    "number": "2.5",
+    "name": "lab03_components",
+    "title": "Компоненти бібліотеки та їхні інтерфейси"
+  },
+  {
+    "chapter": 2,
+    "number": "2.6",
+    "name": "lab03_deployment",
+    "title": "Тестове розгортання у Docker Compose"
+  },
+  {
+    "chapter": 2,
+    "number": "2.8",
+    "name": "lab04_activity",
+    "title": "Діяльність бронювання з повторним вибором"
+  },
+  {
+    "chapter": 2,
+    "number": "2.9",
+    "name": "lab04_precheck",
+    "title": "Деталізація перевірок A03–A04"
+  },
+  {
+    "chapter": 2,
+    "number": "2.10",
+    "name": "lab04_commit",
+    "title": "Деталізація атомарного оформлення A09"
+  },
+  {
+    "chapter": 2,
+    "number": "2.11",
+    "name": "lab05_notification_state",
+    "title": "Життєвий цикл сповіщення та переходи T01–T12"
+  },
+  {
+    "chapter": 2,
+    "number": "2.12",
+    "name": "lab06_sequence_a",
+    "title": "Обробка одного запису черги"
+  },
+  {
+    "chapter": 2,
+    "number": "2.13",
+    "name": "lab06_sequence_b",
+    "title": "Скасування активного резерву"
+  },
+  {
+    "chapter": 2,
+    "number": "2.14",
+    "name": "lab06_sequence_c",
+    "title": "Одна спроба доставки з тайм-аутом"
+  },
+  {
+    "chapter": 3,
+    "number": "3.1",
+    "name": "lab09_context",
+    "title": "Контекст бібліотечної системи"
+  },
+  {
+    "chapter": 3,
+    "number": "3.2",
+    "name": "lab09_containers",
+    "title": "Контейнери та інтеграція зі шлюзом"
+  },
+  {
+    "chapter": 3,
+    "number": "3.3",
+    "name": "lab09_modules",
+    "title": "Залежності модулів серверного застосунку"
+  }
+]

@@ -1,0 +1,10 @@
+PASS 18 rendered sources, 17 PlantUML blocks, T01-T12 alias, formal sources, 24 headings
+PASS 17 local SVG images match the offline gallery
+PASS numbered tables and figures, 9 appendices and 24 references in order of first use
+PASS 192 local Markdown links
+PASS 5 actors, 12 use cases, Java member names, enum literals, 32 sequence IDs
+PASS WMC, DIT, NOC, CBO, RFC, four flow graphs, module metrics, 16 rules and 13 changes
+PASS archived results only: Alloy 4 SHA-256 matches and 27 expected outcomes; VDMJ 17 recorded checks
+PASS BPMN references, 4 pools, 18 tasks, 12/12 transitions and 20/20 XOR outputs covered by matrices
+PASS 33 traceability rows, 30 JUnit method mappings, 94 archived test cases, build paths
+Scope: static file and archived result checks. No CI, external solvers, Docker or Maven started.
